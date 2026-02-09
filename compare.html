@@ -1,0 +1,566 @@
+<!Doctype html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Compare Products</title>
+        <style>
+            pre {
+                margin: 0;
+                padding: 0;
+            }
+            td {
+                border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            .module {
+                text-align: right;
+                font-size: 20px;
+                font-weight: bold;
+            }
+            .module td {
+                position: relative;
+            }
+            .module td div {
+                position: absolute;
+                right: 0;
+                transform: translateX(50%);
+            }
+            .type {
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .space {
+                margin: 0;
+                padding: 0;
+                width: 1px;
+                background-color:  rgba(0, 0, 0, 0.4);
+            }
+            .redFont {
+                color: red;
+            }
+            .warnFont {
+                color: orange;
+            }
+        </style>
+    </head>
+
+    <body>
+        <table>
+            <!-- module -->
+            <tr class="module" ><td><div >基础</div></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>系统</td></tr>
+            <tr>
+                <td>SystemInfo getSystemInfoSync()</td><td class="space"></td><td>SystemInfo getSystemInfoSync()</td>
+            </tr>
+            <tr>
+                <td>
+                    void getSystemInfo({<pre>
+    success?: (res: SystemInfo) => void,
+    fail?: () => void,
+    commplete?: () => void </pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void getSystemInfo({<pre>
+    success?: (res: SystemInfo) => void,
+    fail?: () => void,
+    commplete?: () => void </pre>
+                    })
+                </td>
+            </tr>
+            <!-- type -->
+            <tr class="type" ><td>生命周期</td></tr>
+            <tr>
+                <td>onShow()</td><td class="space"></td><td>onShow()</td>
+            </tr>
+            <tr>
+                <td>onHide()</td><td class="space"></td><td>onHide()</td>
+            </tr>
+            <tr>
+                <td>offShow()</td><td class="space"></td><td>offShow()</td>
+            </tr>
+            <tr>
+                <td>offHide()</td><td class="space"></td><td>offHide()</td>
+            </tr>
+            <tr>
+                <td>getLaunchOptionsSync()</td><td class="space"></td><td>getLaunchOptionsSync()</td>
+            </tr>
+            <tr class="warnFont">
+                <td>exitApplication()</td><td class="space"></td><td>exitMiniProgram()</td>
+            </tr>
+
+            <tr class="type" ><td>应用级事件</td></tr>
+            <tr><td>onError()</td>    <td class="space"></td>    <td>onError()</td></tr>
+            <tr><td>offError()</td>    <td class="space"></td>    <td>offError()</td></tr>
+            <tr><td>onAudioInterruptionBegin()</td>    <td class="space"></td>    <td>onAudioInterruptionBegin()</td></tr>
+            <tr><td>onAudioInterruptionEnd()</td>    <td class="space"></td>    <td>onAudioInterruptionEnd()</td></tr>
+            <tr><td>offAudioInterruptionBegin()</td>    <td class="space"></td>    <td>offAudioInterruptionBegin()</td></tr>
+            <tr><td>offAudioInterruptionEnd()</td>    <td class="space"></td>    <td>offAudioInterruptionEnd()</td></tr>
+
+            <tr class="type" ><td>触摸事件</td></tr>
+            <tr><td>onTouchStart()</td>    <td class="space"></td>    <td>onTouchStart()</td></tr>
+            <tr><td>onTouchMove()</td>    <td class="space"></td>    <td>onTouchMove()</td></tr>
+            <tr><td>onTouchEnd()</td>    <td class="space"></td>    <td>onTouchEnd()</td></tr>
+            <tr><td>onTouchCancel()</td>    <td class="space"></td>    <td>onTouchCancel()</td></tr>
+            <tr><td>offTouchStart()</td>    <td class="space"></td>    <td>offTouchStart()</td></tr>
+            <tr><td>offTouchMove()</td>    <td class="space"></td>    <td>offTouchMove()</td></tr>
+            <tr><td>offTouchEnd()</td>    <td class="space"></td>    <td>offTouchEnd()</td></tr>
+            <tr><td>offTouchCancel()</td>    <td class="space"></td>    <td>offTouchCancel()</td></tr>
+
+            <tr class="type" ><td>性能</td></tr>
+            <tr><td>getPerformance()</td>    <td class="space"></td>    <td>getPerformance()</td></tr>
+            <tr><td>Performance.now()</td>    <td class="space"></td>    <td>Performance.now()</td></tr>
+            <tr><td>triggerGC()</td>    <td class="space"></td>    <td>triggerGC()</td></tr>
+
+            <tr class="type" ><td>分包加载</td></tr>
+            <tr><td>loadSubpackage()</td>    <td class="space"></td>    <td>loadSubpackage()</td></tr>
+            <tr><td>LoadSubpackageTask.onProgressUpdate()</td>    <td class="space"></td>    <td>LoadSubpackageTask.onProgressUpdate()</td></tr>
+
+            <tr class="type" ><td>调试</td></tr>
+            <tr><td>setEnableDebug()</td>    <td class="space"></td>    <td>setEnableDebug()</td></tr>
+            <tr class="redFont" ><td>console</td>    <td class="space"></td>    <td>getLogManager()</td></tr>
+            <tr class="warnFont" ><td>console.debug()</td>    <td class="space"></td>    <td>LogManager.debug()</td></tr>
+            <tr class="warnFont" ><td>console.info()</td>    <td class="space"></td>    <td>LogManager.info()</td></tr>
+            <tr class="warnFont" ><td>console.log()</td>    <td class="space"></td>    <td>LogManager.log()</td></tr>
+            <tr class="warnFont" ><td>console.warn()</td>    <td class="space"></td>    <td>LogManager.warn()</td></tr>
+            <tr class="redFont" ><td>console.error()</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <tr class="type" ><td>定时器</td></tr>
+            <tr><td>setTimeout()</td>    <td class="space"></td>    <td>setTimeout()</td></tr>
+            <tr><td>setInterval()</td>    <td class="space"></td>    <td>setInterval()</td></tr>
+            <tr><td>clearTimeout()</td>    <td class="space"></td>    <td>clearTimeout()</td></tr>
+            <tr><td>clearInterval()</td>    <td class="space"></td>    <td>clearInterval()</td></tr>
+
+            <tr class="module" ><td>渲染</td></tr>
+            <tr class="type" ><td>画布</td></tr>
+            <tr><td>createCanvas()</td>    <td class="space"></td>    <td>createCanvas()</td></tr>
+            <tr><td>Canvas.getContext()</td>    <td class="space"></td>    <td>Canvas.getContext()</td></tr>
+            <tr><td>Canvas.toDataURL()</td>    <td class="space"></td>    <td>Canvas.toDataURL()</td></tr>
+            <tr><td>Canvas.toTempFilePath()</td>    <td class="space"></td>    <td>Canvas.toTempFilePath()</td></tr>
+            <tr><td>Canvas.toTempFilePathSync()</td>    <td class="space"></td>    <td>Canvas.toTempFilePathSync()</td></tr>
+
+            <tr class="type" ><td>画布</td></tr>
+            <tr><td>setPreferredFramesPerSecond()</td>    <td class="space"></td>    <td>setPreferredFramesPerSecond()</td></tr>
+            <tr><td>requestAnimationFrame()</td>    <td class="space"></td>    <td>requestAnimationFrame()</td></tr>
+            <tr><td>cancelAnimationFrame()</td>    <td class="space"></td>    <td>cancelAnimationFrame()</td></tr>
+
+            <tr class="type" ><td>字体</td></tr>
+            <tr><td>loadFont()</td>    <td class="space"></td>    <td>loadFont()</td></tr>
+            <tr><td>getTextLineHeight()</td>    <td class="space"></td>    <td>getTextLineHeight()</td></tr>
+
+            <tr class="type" ><td>图片</td></tr>
+            <tr><td>createImage()</td>    <td class="space"></td>    <td>createImage()</td></tr>
+
+            <tr class="module" ><td>界面</td></tr>
+            <tr class="type" ><td>键盘</td></tr>
+            <tr><td>updateKeyboard()</td>    <td class="space"></td>    <td>updateKeyboard()</td></tr>
+            <tr><td>showKeyboard()</td>    <td class="space"></td>    <td>showKeyboard()</td></tr>
+            <tr><td>onKeyboardInput()</td>    <td class="space"></td>    <td>onKeyboardInput()</td></tr>
+            <tr><td>onKeyboardConfirm()</td>    <td class="space"></td>    <td>onKeyboardConfirm()</td></tr>
+            <tr><td>onKeyboardConfirm()</td>    <td class="space"></td>    <td>onKeyboardConfirm()</td></tr>
+            <tr><td>onKeyboardComplete()</td>    <td class="space"></td>    <td>onKeyboardComplete()</td></tr>
+            <tr><td>offKeyboardInput()</td>    <td class="space"></td>    <td>offKeyboardInput()</td></tr>
+            <tr><td>offKeyboardConfirm()</td>    <td class="space"></td>    <td>offKeyboardConfirm()</td></tr>
+            <tr><td>offKeyboardComplete()</td>    <td class="space"></td>    <td>offKeyboardComplete
+            <tr><td>hideKeyboard()</td>    <td class="space"></td>    <td>hideKeyboard()</td></tr>
+
+            <tr class="type" ><td>窗口</td></tr>
+            <tr><td>onWindowResize()</td>    <td class="space"></td>    <td>onWindowResize()</td></tr>
+            <tr><td>offWindowResize()</td>    <td class="space"></td>    <td>offWindowResize()</td></tr>
+
+            <tr class="module" ><td>网络</td></tr>
+            <tr class="type" ><td>网络请求</td></tr>
+            <tr class="warnFont" >
+                <td>
+                    <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/XMLHttpRequest">XMLHttpRequest Web 标准</a> 适配过 wx.Request
+                    <pre>
+web 标准差异部分
+XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/</span>)
+    method: 支持列表[get, GET, post, POST, put, PUT, delete, DELETE]
+<span class="redFont"></span>XMLHttpRequest.responseXML 不支持</span>
+                    </pre>
+                </td>
+                <td class="space"></td>
+                <td>request()</td>
+            </tr>
+
+            <tr class="type" ><td>下载</td></tr>
+            <tr><td>downloadFile()</td>    <td class="space"></td>    <td>downloadFile()</td></tr>
+            <tr><td>DownloadTask.abort()</td>    <td class="space"></td>    <td>DownloadTask.abort()</td></tr>
+            <tr><td>DownloadTask.onProgressUpdate()</td>    <td class="space"></td>    <td>DownloadTask.onProgressUpdate()</td></tr>
+            <tr class="redFont" ><td>DownloadTask.offProgressUpdate()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>DownloadTask.onHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>DownloadTask.offHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <tr class="type" ><td>上传</td></tr>
+            <tr><td>uploadFile()</td>    <td class="space"></td>    <td>uploadFile()</td></tr>
+            <tr><td>UploadTask.abort()</td>    <td class="space"></td>    <td>UploadTask.abort()</td></tr>
+            <tr><td>UploadTask.onProgressUpdate()</td>    <td class="space"></td>    <td>UploadTask.onProgressUpdate()</td></tr>
+            <tr class="redFont" ><td>UploadTask.offProgressUpdate()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>UploadTask.onHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>UploadTask.offHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <tr class="type" ><td>WebSocket</td></tr>
+            <tr class="warnFont" >
+                <td>
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket">Web 标准</a> 适配过 wx.WebSocket
+                    <pre>
+web 标准差异部分
+WebSocket(url, protocols, <span class="redFont">caFilePath, extensions</span>)
+string caFilePath: [可选] 配置 wss 支持的自定义证书路径
+Object extensions: [可选] 扩展数据，具体说明见下图
+    Object header: [可选] HTTP Header, Header 中不能设置 Referer, 默认为 {}
+    boolean tcpNoDelay: [可选] 建立 TCP 连接的时候的 TCP_NODELAY 设置，默认为 false
+    boolean perMessageDeflate: [可选] 是否开启压缩扩展，默认为 false
+    number timeout: [可选] 超时时间，单位为毫秒，默认为 60000
+                    </pre>
+                </td>
+                <td class="space"></td>
+                <td>connectSocket()</td>
+            </tr>
+
+            <tr class="type" ><td>UDP 通信</td></tr>
+            <tr><td>createUDPSocket()</td>    <td class="space"></td>    <td>createUDPSocket()</td></tr>
+            <tr><td>UDPSocket.bind()</td>    <td class="space"></td>    <td>UDPSocket.bind()</td></tr>
+            <tr><td>UDPSocket.close()</td>    <td class="space"></td>    <td>UDPSocket.close()</td></tr>
+            <tr class="redFont" ><td>UDPSocket.connect()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr><td>UDPSocket.onClose()</td>    <td class="space"></td>    <td>UDPSocket.onClose()</td></tr>
+            <tr><td>UDPSocket.offClose()</td>    <td class="space"></td>    <td>UDPSocket.offClose</td></tr>
+            <tr><td>UDPSocket.onError()</td>    <td class="space"></td>    <td>UDPSocket.onError</td></tr>
+            <tr><td>UDPSocket.offError()</td>    <td class="space"></td>    <td>UDPSocket.offError</td></tr>
+            <tr><td>UDPSocket.onListening()</td>    <td class="space"></td>    <td>UDPSocket.onListening</td></tr>
+            <tr><td>UDPSocket.offListening()</td>    <td class="space"></td>    <td>UDPSocket.offListening</td></tr>
+            <tr><td>UDPSocket.onMessage()</td>    <td class="space"></td>    <td>UDPSocket.onMessage</td></tr>
+            <tr><td>UDPSocket.offMessage()</td>    <td class="space"></td>    <td>UDPSocket.offMessage</td></tr>
+            <tr><td>UDPSocket.send()</td>    <td class="space"></td>    <td>UDPSocket.send</td></tr>
+            <tr class="redFont" ><td>UDPSocket.setTTL()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>UDPSocket.write()</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <tr class="module" ><td>数据缓存</td></tr>
+            <tr class="type" ><td>localStorage</td></tr>
+            <tr class="warnFont" >
+                <td>
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/LocalStorage">Web 标准</a> 适配过 wx.stroage
+                    <pre>
+web 标准差异部分
+localStorage.currentSize    当前占用的字符个数
+localStorage.limitSize      存储字符的最大数量，默认 `10MB`
+                    </pre>
+                </td>
+                <td class="space"></td>
+                <td>
+                    <pre>
+clearStorage()
+clearStorageSync()
+getStorage()
+getStorageSync()
+getStorageInfo()
+getStorageInfoSync()
+removeStorage()
+removeStorageSync()
+setStorage()
+setStorageSync()
+                    </pre>
+                </td>
+            </tr>
+
+            <tr class="module" ><td>媒体</td></tr>
+            <tr class="type" ><td>音频</td></tr>
+            <tr class="redFont" ><td>setInnerAudioOption()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr><td>createInnerAudioContext()</td>    <td class="space"></td>    <td>createInnerAudioContext()</td></tr>
+            <tr><td>InnerAudioContext.play()</td>    <td class="space"></td>    <td>InnerAudioContext.play()</td></tr>
+            <tr><td>InnerAudioContext.pause()</td>    <td class="space"></td>    <td>InnerAudioContext.pause()</td></tr>
+            <tr><td>InnerAudioContext.stop()</td>    <td class="space"></td>    <td>InnerAudioContext.stop()</td></tr>
+            <tr><td>InnerAudioContext.seek()</td>    <td class="space"></td>    <td>InnerAudioContext.seek()</td></tr>
+            <tr><td>InnerAudioContext.destroy()</td>    <td class="space"></td>    <td>InnerAudioContext.destroy()</td></tr>
+            <tr><td>InnerAudioContext.onCanplay()</td>    <td class="space"></td>    <td>InnerAudioContext.onCanplay()</td></tr>
+            <tr><td>InnerAudioContext.offCanplay()</td>    <td class="space"></td>    <td>InnerAudioContext.offCanplay()</td></tr>
+            <tr><td>InnerAudioContext.onPlay()</td>    <td class="space"></td>    <td>InnerAudioContext.onPlay()</td></tr>
+            <tr><td>InnerAudioContext.offPlay()</td>    <td class="space"></td>    <td>InnerAudioContext.offPlay()</td></tr>
+            <tr><td>InnerAudioContext.onPause()</td>    <td class="space"></td>    <td>InnerAudioContext.onPause()</td></tr>
+            <tr><td>InnerAudioContext.offPause()</td>    <td class="space"></td>    <td>InnerAudioContext.offPause()</td></tr>
+            <tr><td>InnerAudioContext.onStop()</td>    <td class="space"></td>    <td>InnerAudioContext.onStop()</td></tr>
+            <tr><td>InnerAudioContext.offStop()</td>    <td class="space"></td>    <td>InnerAudioContext.offStop()</td></tr>
+            <tr><td>InnerAudioContext.onEnded()</td>    <td class="space"></td>    <td>InnerAudioContext.onEnded()</td></tr>
+            <tr><td>InnerAudioContext.offEnded()</td>    <td class="space"></td>    <td>InnerAudioContext.offEnded()</td></tr>
+            <tr><td>InnerAudioContext.onTimeUpdate()</td>    <td class="space"></td>    <td>InnerAudioContext.onTimeUpdate</td></tr>
+            <tr><td>InnerAudioContext.offTimeUpdate()</td>    <td class="space"></td>    <td>InnerAudioContext.offTimeUpdate</td></tr>
+            <tr><td>InnerAudioContext.onError()</td>    <td class="space"></td>    <td>InnerAudioContext.onError</td></tr>
+            <tr><td>InnerAudioContext.offError()</td>    <td class="space"></td>    <td>InnerAudioContext.offError</td></tr>
+            <tr><td>InnerAudioContext.onWaiting()</td>    <td class="space"></td>    <td>InnerAudioContext.onWaiting</td></tr>
+            <tr><td>InnerAudioContext.offWaiting()</td>    <td class="space"></td>    <td>InnerAudioContext.offWaiting</td></tr>
+            <tr><td>InnerAudioContext.onSeeking()</td>    <td class="space"></td>    <td>InnerAudioContext.onSeeking</td></tr>
+            <tr><td>InnerAudioContext.offSeeking()</td>    <td class="space"></td>    <td>InnerAudioContext.offSeeking</td></tr>
+            <tr><td>InnerAudioContext.onSeeked()</td>    <td class="space"></td>    <td>InnerAudioContext.onSeeked</td></tr>
+            <tr><td>InnerAudioContext.offSeeked()</td>    <td class="space"></td>    <td>InnerAudioContext.offSeeked</td></tr>
+
+            <tr class="type" ><td>Video</td></tr>
+            <tr>
+                <td>
+                    <code style="white-space: pre; display: block;">
+Video {
+    autoplay: false,
+    currentTime: 0,
+    defaultPlaybackRate: 1.0,
+    duration: NaN,
+    ended: false,
+    error: null,
+    live: false,
+    loop: false,
+    muted: false,
+    obeyMuteSwitch: false,
+    paused: false,
+    playbackRate: 1.0,
+    played: null,
+    instanceID: 0,
+    preload: 'metadata',
+    seeking: false,
+    src: '',
+    videoHeight: 0,
+    videoWidth: 0,
+    volume: 1,
+}
+                    </code>
+                </td>
+                <td class="space"></td>
+                <td>
+                    <code style="white-space: pre; display: block;">
+Video {
+    x: 0,
+    y: 0,
+    width: 300,
+    height: 150,
+    src: '',
+    poster: '',
+    initialTime: 0,
+    playbackRate: 1.0,
+    live: 0,
+    objectFit: "contain",
+    controls: true,
+    autoplay: false,
+    loop: false,
+    muted: false,
+}
+                    </code>
+                </td>
+            </tr>
+            <tr><td>createVideo()</td>    <td class="space"></td>    <td>createVideo()</td></tr>
+            <tr><td>Video.onEnded()</td>    <td class="space"></td>    <td>Video.onEnded()</td></tr>
+            <tr><td>Video.offEnded()</td>    <td class="space"></td>    <td>Video.offEnded()</td></tr>
+            <tr><td>Video.onError()</td>    <td class="space"></td>    <td>Video.onError()</td></tr>
+            <tr><td>Video.offError()</td>    <td class="space"></td>    <td>Video.offError()</td></tr>
+            <tr><td>Video.onPlay()</td>    <td class="space"></td>    <td>Video.onPlay()</td></tr>
+            <tr><td>Video.offPlay()</td>    <td class="space"></td>    <td>Video.offPlay()</td></tr>
+            <tr><td>Video.onPause()</td>    <td class="space"></td>    <td>Video.onPause()</td></tr>
+            <tr><td>Video.offPause()</td>    <td class="space"></td>    <td>Video.offPause()</td></tr>
+            <tr><td>Video.onTimeUpdate()</td>    <td class="space"></td>    <td>Video.onTimeUpdate()</td></tr>
+            <tr><td>Video.offTimeUpdate()</td>    <td class="space"></td>    <td>Video.offTimeUpdate()</td></tr>
+            <tr><td>Video.onWaiting()</td>    <td class="space"></td>    <td>Video.onWaiting()</td></tr>
+            <tr><td>Video.offWaiting()</td>    <td class="space"></td>    <td>Video.offWaiting()</td></tr>
+            <tr><td>Video.destroy()</td>    <td class="space"></td>    <td>Video.destroy()</td></tr>
+            <tr><td>Video.play()</td>    <td class="space"></td>    <td>Video.play()</td></tr>
+            <tr><td>Video.pause()</td>    <td class="space"></td>    <td>Video.pause()</td></tr>
+            <tr><td>Video.stop()</td>    <td class="space"></td>    <td>Video.stop()</td></tr>
+
+
+            <tr class="redFont" ><td>Video.onAbort()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offAbort()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onCanplay()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offCanplay()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onDuratioffChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offDuratioffChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onLoadStart()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offLoadStart()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onLoadedMetadata()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offLoadedMetadata()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onLoadedData()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offLoadedData()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onPlaying()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offPlaying()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onProgress()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offProgress()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onRateChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offRateChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onResize()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offResize()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onSeeking()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offSeeking()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onSeeked()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offSeeked()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.onVolumeChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>Video.offVolumeChange()</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <tr class="module" ><td>位置</td></tr>
+            <tr class="type" ><td>location</td></tr>
+            <tr><td>void getLocation()</td>    <td class="space"></td>    <td>void getLocation()</td></tr>
+
+            <tr class="module" ><td>文件系统</td></tr>
+            <tr class="type" ><td>FileSystemManager</td></tr>
+            <tr><td>FileSystemManager getFileSystemManager()</td>    <td class="space"></td>    <td>FileSystemManager getFileSystemManager()</td></tr>
+            <tr><td>FileSystemManager.access()</td>    <td class="space"></td>    <td>FileSystemManager.access()</td></tr>
+            <tr><td>FileSystemManager.accessSync()</td>    <td class="space"></td>    <td>FileSystemManager.accessSync()</td></tr>
+            <tr><td>FileSystemManager.appendFile()</td>    <td class="space"></td>    <td>FileSystemManager.appendFile()</td></tr>
+            <tr><td>FileSystemManager.appendFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.appendFileSync()</td></tr>
+            <tr><td>FileSystemManager.copyFile()</td>    <td class="space"></td>    <td>FileSystemManager.copyFile()</td></tr>
+            <tr><td>FileSystemManager.copyFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.copyFileSync()</td></tr>
+            <tr><td>FileSystemManager.getFileInfo()</td>    <td class="space"></td>    <td>FileSystemManager.getFileInfo()</td></tr>
+            <tr><td>FileSystemManager.mkdir()</td>    <td class="space"></td>    <td>FileSystemManager.mkdir()</td></tr>
+            <tr><td>FileSystemManager.mkdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.mkdirSync()</td></tr>
+            <tr><td>FileSystemManager.readdir()</td>    <td class="space"></td>    <td>FileSystemManager.readdir()</td></tr>
+            <tr><td>FileSystemManager.readdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.readdirSync()</td></tr>
+            <tr><td>FileSystemManager.readFile()</td>    <td class="space"></td>    <td>FileSystemManager.readFile()</td></tr>
+            <tr><td>FileSystemManager.readFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.readFileSync()</td></tr>
+            <tr><td>FileSystemManager.rename()</td>    <td class="space"></td>    <td>FileSystemManager.rename()</td></tr>
+            <tr><td>FileSystemManager.renameSync()</td>    <td class="space"></td>    <td>FileSystemManager.renameSync()</td></tr>
+            <tr><td>FileSystemManager.rmdir()</td>    <td class="space"></td>    <td>FileSystemManager.rmdir()</td></tr>
+            <tr><td>FileSystemManager.rmdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.rmdirSync()</td></tr>
+            <tr><td>FileSystemManager.saveFile()</td>    <td class="space"></td>    <td>FileSystemManager.saveFile()</td></tr>
+            <tr><td>FileSystemManager.saveFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.saveFileSync()</td></tr>
+            <tr>
+                <td>
+                    FileSystemManager.stat({<br /><pre>
+    path: string,
+    <span class="redFont">recursive: boolean</span>,
+    success: function({<span class="redFont">stats: Stats | Object</span>}),
+    complete: function</pre>})
+                </td>
+                <td class="space"></td>    
+                <td>
+                    FileSystemManager.stat({<br /><pre>
+    path: string,
+    success: function({<span class="redFont">stat: Stats</span>}),
+    complete: function</pre>})
+                </td>
+            </tr>
+            <tr>
+                <td>Stats | Object FileSystemManager.statSync(path: string<span class="redFont">, recursive: boolean</span>)</td>    
+                <td class="space"></td>    
+                <td>Stats FileSystemManager.statSync(path: string)</td></tr>
+            <tr>
+                <td>
+                    <pre>
+Stats {
+    isDirectory(): boolean,
+    isFile(): boolean,
+    size: number,
+    mode: string,
+    lastAccessedTime: number,
+    lastModifiedTime: number,
+}
+                    </pre>
+                </td>
+                <td class="space"></td>    
+                <td>
+                    <pre>
+Stats {
+    isDirectory(): boolean,
+    isFile(): boolean,
+    size: number,
+    mode: string,
+    lastAccessedTime: number,
+    lastModifiedTime: number,
+}
+                    </pre>
+                </td>
+            </tr>
+
+            <tr><td>FileSystemManager.unlink()</td>    <td class="space"></td>    <td>FileSystemManager.unlink()</td></tr>
+            <tr><td>FileSystemManager.unlinkSync()</td>    <td class="space"></td>    <td>FileSystemManager.unlinkSync()</td></tr>
+            <tr><td>FileSystemManager.unzip()</td>    <td class="space"></td>    <td>FileSystemManager.unzip()</td></tr>
+            <tr><td>FileSystemManager.writeFile()</td>    <td class="space"></td>    <td>FileSystemManager.writeFile()</td></tr>
+            <tr><td>FileSystemManager.writeFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.writeFileSync()</td></tr>
+
+            <!-- module -->
+            <tr class="module" ><td>权限</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>authorize</td></tr>
+            <tr><td>authorize()</td>    <td class="space"></td>    <td>authorize()</td></tr>
+
+            <!-- module -->
+            <tr class="module" ><td>设备</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>电量</td></tr>
+            <tr><td>getBatteryInfo()</td>    <td class="space"></td>    <td>getBatteryInfo()</td></tr>
+            <tr><td>getBatteryInfoSync()</td>    <td class="space"></td>    <td>getBatteryInfoSync()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>剪切板</td></tr>
+            <tr><td>setClipboardData()</td>    <td class="space"></td>    <td>setClipboardData()</td></tr>
+            <tr><td>getClipboardData()</td>    <td class="space"></td>    <td>getClipboardData()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>网络</td></tr>
+            <tr><td>onNetworkStatusChange()</td>    <td class="space"></td>    <td>onNetworkStatusChange()</td></tr>
+            <tr class="redFont"><td>offNetworkStatusChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr><td>getNetworkType()</td>    <td class="space"></td>    <td>getNetworkType()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>屏幕</td></tr>
+            <tr><td>setScreenBrightness()</td>    <td class="space"></td>    <td>setScreenBrightness()</td></tr>
+            <tr><td>getScreenBrightness()</td>    <td class="space"></td>    <td>getScreenBrightness()</td></tr>
+            <tr><td>setKeepScreenOn()</td>    <td class="space"></td>    <td>setKeepScreenOn()</td></tr>
+            <tr class="redFont" ><td>onUserCaptureScreen()</td>    <td class="space"></td>    <td>-</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>加速剂</td></tr>
+            <tr><td>startAccelerometer()</td>    <td class="space"></td>    <td>startAccelerometer()</td></tr>
+            <tr><td>stopAccelerometer()</td>    <td class="space"></td>    <td>stopAccelerometer()</td></tr>
+            <tr><td>onAccelerometerChange()</td>    <td class="space"></td>    <td>onAccelerometerChange()</td></tr>
+            <tr class="redFont" ><td>offAccelerometerChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>罗盘</td></tr>
+            <tr><td>startCompass()</td>    <td class="space"></td>    <td>startCompass()</td></tr>
+            <tr><td>stopCompass()</td>    <td class="space"></td>    <td>stopCompass()</td></tr>
+            <tr><td>onCompassChange()</td>    <td class="space"></td>    <td>onCompassChange()</td></tr>
+            <tr class="redFont" ><td>offCompassChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>转屏</td></tr>
+            <tr><td>onDeviceOrientationChange()</td>    <td class="space"></td>    <td>onDeviceOrientationChange()</td></tr>
+            <tr><td>offDeviceOrientationChange()</td>    <td class="space"></td>    <td>offDeviceOrientationChange()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>振动</td></tr>
+            <tr><td>vibrateShort()</td>    <td class="space"></td>    <td>vibrateShort()</td></tr>
+            <tr><td>vibrateLong()</td>    <td class="space"></td>    <td>vibrateLong()</td></tr>
+
+            <!-- module -->
+            <tr class="module" ><td>Worker</td></tr>
+            <tr>
+                <td>Worker createWorker(scriptPath: string)</td>    
+                <td class="space"></td>    
+                <td>
+                    Worker createWorker(<pre>
+    scriptPath: string<span class="redFont">,
+    options?: {useExperimentalWorker?: boolean | undefined}</span></pre>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Worker {<pre>
+    onMessage(({ message: <span class="redFont">Object</span>}) => void): void
+    postMessage(message: <span class="redFont">Object</span>): void
+    terminate(): void</pre>
+                    }
+                </td>    
+                <td class="space"></td>    
+                <td>
+                    Worker {<pre>
+    onMessage(({ message: <span class="redFont">any</span>}) => void): void
+    postMessage(message: <span class="redFont">any</span>): void
+    terminate(): void</pre>
+                    }
+                </td>   
+            </tr>
+            <tr class="redFont" ><td>-</td>    <td class="space"></td>    <td>onProcessKilled(callback: function)</td></tr>
+
+            <!-- module -->
+            <tr class="module" ><td>其它</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>功能状态</td></tr>
+            <tr class="redFont" ><td>getFeature()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>getFeature()</td>    <td class="space"></td>    <td>-</td></tr>
+
+
+
+        </table>
+    </body>
+
+</html>
