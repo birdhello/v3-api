@@ -9,31 +9,45 @@
                 margin: 0;
                 padding: 0;
             }
+            tr {
+                margin: 0;
+                padding: 0;
+            }
             td {
+                margin: 0;
+                padding: 5px;
                 border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                line-height: 30px;
+                vertical-align: top;
+            }
+            pre {
+                margin: 0;
+                padding: 0;
+                line-height: normal;
             }
             .module {
                 text-align: right;
                 font-size: 20px;
                 font-weight: bold;
+                background-color: rgba(0, 0, 0, 0.07);
             }
-            .module td {
-                position: relative;
-            }
-            .module td div {
-                position: absolute;
-                right: 0;
+            .module td span {
                 transform: translateX(50%);
+                display: inline-block;
             }
             .type {
                 font-size: 16px;
                 font-weight: bold;
+                background-color: rgba(0, 0, 0, 0.025);
             }
             .space {
-                margin: 0;
                 padding: 0;
                 width: 1px;
                 background-color:  rgba(0, 0, 0, 0.4);
+            }
+            .empty {
+                padding: 0;
+                width: 1px;
             }
             .redFont {
                 color: red;
@@ -45,13 +59,15 @@
     </head>
 
     <body>
-        <table>
+        <table style="border-collapse: collapse;">
             <!-- module -->
-            <tr class="module" ><td><div >基础</div></td></tr>
+            <tr class="module"><td><span>基础</span></td><td class="empty"></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>系统</td></tr>
+            <tr class="type" ><td>系统</td><td class="empty"></td><td></td></tr>
             <tr>
-                <td>SystemInfo getSystemInfoSync()</td><td class="space"></td><td>SystemInfo getSystemInfoSync()</td>
+                <td>SystemInfo getSystemInfoSync()</td>
+                <td class="space"></td>
+                <td>SystemInfo getSystemInfoSync()</td>
             </tr>
             <tr>
                 <td>
@@ -70,56 +86,245 @@
                     })
                 </td>
             </tr>
+            <tr>
+                <td>
+                    SystemInfo {<pre>
+    brand: string;
+    model: string;
+    pixelRatio: number;
+    screenWidth: number;
+    screenHeight: number;
+    windowWidth: number;
+    windowHeight: number;
+    language: string;
+    system: string;
+    platform: string;
+    <span class="warnFont">coreVersion: string;</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">notificationAuthorized: boolean;</span>
+    <span class="redFont">cameraAuthorized: boolean;</span>
+    <span class="redFont">locationAuthorized: boolean;</span>
+    <span class="redFont">microphoneAuthorized: boolean;</span>
+    <span class="redFont">locationEnabled: boolean;</span>
+    <span class="redFont">wifiEnabled: boolean;</span>
+    <span class="redFont">safeArea: Object;</span>
+    <span class="redFont">statusBarHeight: number;</span></pre>
+                    }
+                </td>
+                <td class="space"></td>
+                <td>
+                    SystemInfo {<pre>
+    brand: string;
+    model: string;
+    pixelRatio: number;
+    screenWidth: number;
+    screenHeight: number;
+    windowWidth: number;
+    windowHeight: number;
+    language: string;
+    system: string;
+    platform: string;
+    <span class="warnFont">SDKVersion: string;</span>
+    <span class="redFont">version: string;</span>
+    <span class="redFont">fontSizeSetting: string;</span>
+    <span class="redFont">benchmarkLevel: number;</span>
+    <span class="redFont">battery: number;</span>
+    <span class="redFont">wifiSignal: number;</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span>
+    <span class="redFont">-</span></pre>
+                    }
+                </td>
+            </tr>
             <!-- type -->
-            <tr class="type" ><td>生命周期</td></tr>
-            <tr>
-                <td>onShow()</td><td class="space"></td><td>onShow()</td>
+            <tr class="type" ><td>生命周期</td><td class="empty"></td><td></td></tr>
+            <tr class="warnFont">
+                <td>onShow(showCallback: () => void)</td>
+                <td class="space"></td>
+                <td>
+                    onShow(showCallback: ({<pre class="redFont">
+    scene: string;
+    query: any;
+    shareTicket: string</pre>}
+                    ) => void)
+                </td>
+            </tr>
+            <tr><td>onHide(hideCallback: () => void)</td><td class="space"></td><td>onHide(hideCallback: () => void)</td></tr>
+            <tr class="warnFont">
+                <td>offShow(showCallback: function)</td>
+                <td class="space"></td>
+                <td>offShow(showCallback: function)</td>
             </tr>
             <tr>
-                <td>onHide()</td><td class="space"></td><td>onHide()</td>
+                <td>offHide(hideCallback: function)</td><td class="space"></td><td>offHide(hideCallback: function)</td>
             </tr>
             <tr>
-                <td>offShow()</td><td class="space"></td><td>offShow()</td>
+                <td>LaunchOption getLaunchOptionsSync()</td>
+                <td class="space"></td>
+                <td>LaunchOption getLaunchOptionsSync()</td>
             </tr>
-            <tr>
-                <td>offHide()</td><td class="space"></td><td>offHide()</td>
-            </tr>
-            <tr>
-                <td>getLaunchOptionsSync()</td><td class="space"></td><td>getLaunchOptionsSync()</td>
+            <tr class="redFont">
+                <td>LaunchOption: undefined | string | JSON</td>
+                <td class="space"></td>
+                <td>
+                    LaunchOption {<pre>
+    scene: number;
+    query: any;
+    isSticky: boolean;
+    shareTicket: string;</pre>
+                    }
+                </td>
             </tr>
             <tr class="warnFont">
-                <td>exitApplication()</td><td class="space"></td><td>exitMiniProgram()</td>
+                <td>
+                    exitApplication({<pre>
+    <span class="redFont">data: string | Object,</span>
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    exitMiniProgram({<pre>
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
             </tr>
 
-            <tr class="type" ><td>应用级事件</td></tr>
-            <tr><td>onError()</td>    <td class="space"></td>    <td>onError()</td></tr>
-            <tr><td>offError()</td>    <td class="space"></td>    <td>offError()</td></tr>
-            <tr><td>onAudioInterruptionBegin()</td>    <td class="space"></td>    <td>onAudioInterruptionBegin()</td></tr>
-            <tr><td>onAudioInterruptionEnd()</td>    <td class="space"></td>    <td>onAudioInterruptionEnd()</td></tr>
-            <tr><td>offAudioInterruptionBegin()</td>    <td class="space"></td>    <td>offAudioInterruptionBegin()</td></tr>
-            <tr><td>offAudioInterruptionEnd()</td>    <td class="space"></td>    <td>offAudioInterruptionEnd()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>应用级事件</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>onError(({message: string, stack: string})=>void)</td>
+                <td class="space"></td>
+                <td>onError(({message: string, stack: string})=>void)</td>
+            </tr>
+            <tr>
+                <td>offError(function)</td>
+                <td class="space"></td>
+                <td>offError(function)</td>
+            </tr>
+            <tr><td>onAudioInterruptionBegin(() => void)</td>    <td class="space"></td>    <td>onAudioInterruptionBegin(() => void)</td></tr>
+            <tr><td>onAudioInterruptionEnd(() => void)</td>    <td class="space"></td>    <td>onAudioInterruptionEnd(() => viod)</td></tr>
+            <tr><td>offAudioInterruptionBegin(function)</td>    <td class="space"></td>    <td>offAudioInterruptionBegin(function)</td></tr>
+            <tr><td>offAudioInterruptionEnd(function)</td>    <td class="space"></td>    <td>offAudioInterruptionEnd(function)</td></tr>
 
-            <tr class="type" ><td>触摸事件</td></tr>
-            <tr><td>onTouchStart()</td>    <td class="space"></td>    <td>onTouchStart()</td></tr>
-            <tr><td>onTouchMove()</td>    <td class="space"></td>    <td>onTouchMove()</td></tr>
-            <tr><td>onTouchEnd()</td>    <td class="space"></td>    <td>onTouchEnd()</td></tr>
-            <tr><td>onTouchCancel()</td>    <td class="space"></td>    <td>onTouchCancel()</td></tr>
-            <tr><td>offTouchStart()</td>    <td class="space"></td>    <td>offTouchStart()</td></tr>
-            <tr><td>offTouchMove()</td>    <td class="space"></td>    <td>offTouchMove()</td></tr>
-            <tr><td>offTouchEnd()</td>    <td class="space"></td>    <td>offTouchEnd()</td></tr>
-            <tr><td>offTouchCancel()</td>    <td class="space"></td>    <td>offTouchCancel()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>触摸事件</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    onTouchStart((event: TouchEvent) => void)
+                </td>
+                <td class="space"></td>
+                <td>
+                    onTouchStart((event: TouchEvent) => void)
+                </td>
+            </tr>
+            <tr><td>onTouchMove((event: TouchEvent) => void)</td>    <td class="space"></td>    <td>onTouchMove((event: TouchEvent) => void)</td></tr>
+            <tr><td>onTouchEnd((event: TouchEvent) => void)</td>    <td class="space"></td>    <td>onTouchEnd((event: TouchEvent) => void)</td></tr>
+            <tr><td>onTouchCancel((event: TouchEvent) => void)</td>    <td class="space"></td>    <td>onTouchCancel((event: TouchEvent) => void)</td></tr>
+            <tr><td>offTouchStart(function)</td>    <td class="space"></td>    <td>offTouchStart(function)</td></tr>
+            <tr><td>offTouchMove(function)</td>    <td class="space"></td>    <td>offTouchMove(function)</td></tr>
+            <tr><td>offTouchEnd(function)</td>    <td class="space"></td>    <td>offTouchEnd(function)</td></tr>
+            <tr><td>offTouchCancel(function)</td>    <td class="space"></td>    <td>offTouchCancel(function)</td></tr>
+            <tr>
+                <td>
+                    TouchEvent {<pre>
+    timeStamp: number,
+    touches: Array<Touch>,
+    targetTouches: Array<Touch></pre>
+                    }
+                </td>
+                <td class="space"></td>
+                <td>
+                    TouchEvent {<pre>
+    <span class="redFont">type: string,</span>
+    timeStamp: number,
+    touches: Array<Touch>,
+    targetTouches: Array<Touch></pre>
+                    }
+                </td>
 
-            <tr class="type" ><td>性能</td></tr>
-            <tr><td>getPerformance()</td>    <td class="space"></td>    <td>getPerformance()</td></tr>
-            <tr><td>Performance.now()</td>    <td class="space"></td>    <td>Performance.now()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>性能</td><td class="empty"></td><td></td></tr>
+            <tr><td>Performance getPerformance()</td>    <td class="space"></td>    <td>Performance getPerformance()</td></tr>
+            <tr><td>Performance{ now: () => number }</td>    <td class="space"></td>    <td>Performance{ now: () => number }</td></tr>
             <tr><td>triggerGC()</td>    <td class="space"></td>    <td>triggerGC()</td></tr>
 
-            <tr class="type" ><td>分包加载</td></tr>
-            <tr><td>loadSubpackage()</td>    <td class="space"></td>    <td>loadSubpackage()</td></tr>
-            <tr><td>LoadSubpackageTask.onProgressUpdate()</td>    <td class="space"></td>    <td>LoadSubpackageTask.onProgressUpdate()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>分包加载</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    LoadSubpackageTask loadSubpackage({<pre>
+    name: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    LoadSubpackageTask loadSubpackage({<pre>
+    name: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    LoadSubpackageTask { <pre>
+    onProgressUpdate: ({
+        progress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number,
+    }) => void</pre>
+                    }
+                </td>
+                <td class="space"></td>
+                <td>
+                    LoadSubpackageTask { <pre>
+    onProgressUpdate: ({
+        progress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number,
+    }) => void</pre>
+                    }
+                </td>
 
-            <tr class="type" ><td>调试</td></tr>
-            <tr><td>setEnableDebug()</td>    <td class="space"></td>    <td>setEnableDebug()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>调试</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    setEnableDebug: ({<pre>
+        enableDebug: boolean,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void</pre>
+                    }) => void
+                </td>
+                <td class="space"></td>
+                <td>
+                    setEnableDebug: ({<pre>
+        enableDebug: boolean,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void</pre>
+                    }) => void
+                </td>
+            </tr>
             <tr class="redFont" ><td>console</td>    <td class="space"></td>    <td>getLogManager()</td></tr>
             <tr class="warnFont" ><td>console.debug()</td>    <td class="space"></td>    <td>LogManager.debug()</td></tr>
             <tr class="warnFont" ><td>console.info()</td>    <td class="space"></td>    <td>LogManager.info()</td></tr>
@@ -127,51 +332,277 @@
             <tr class="warnFont" ><td>console.warn()</td>    <td class="space"></td>    <td>LogManager.warn()</td></tr>
             <tr class="redFont" ><td>console.error()</td>    <td class="space"></td>    <td>-</td></tr>
 
-            <tr class="type" ><td>定时器</td></tr>
-            <tr><td>setTimeout()</td>    <td class="space"></td>    <td>setTimeout()</td></tr>
-            <tr><td>setInterval()</td>    <td class="space"></td>    <td>setInterval()</td></tr>
-            <tr><td>clearTimeout()</td>    <td class="space"></td>    <td>clearTimeout()</td></tr>
-            <tr><td>clearInterval()</td>    <td class="space"></td>    <td>clearInterval()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>定时器</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>setTimeout: ((...) => void, delay: number, ...) => timeoutID: number</td>
+                <td class="space"></td>
+                <td>setTimeout: ((...) => void, delay: number, ...) => timeoutID: number</td>
+            <tr>
+                <td>setInterval: ((...) => void, delay: number, ...) => intervalID: number</td>
+                <td class="space"></td>
+                <td>setInterval: ((...) => void, delay: number, ...) => intervalID: number</td>
+            </tr>
+            <tr><td>void clearTimeout(timeoutID)</td>    <td class="space"></td>    <td>void clearTimeout(timeoutID)</td></tr>
+            <tr><td>void clearInterval(intervalID)</td>    <td class="space"></td>    <td>void clearInterval(intervalID)</td></tr>
 
-            <tr class="module" ><td>渲染</td></tr>
-            <tr class="type" ><td>画布</td></tr>
-            <tr><td>createCanvas()</td>    <td class="space"></td>    <td>createCanvas()</td></tr>
-            <tr><td>Canvas.getContext()</td>    <td class="space"></td>    <td>Canvas.getContext()</td></tr>
-            <tr><td>Canvas.toDataURL()</td>    <td class="space"></td>    <td>Canvas.toDataURL()</td></tr>
-            <tr><td>Canvas.toTempFilePath()</td>    <td class="space"></td>    <td>Canvas.toTempFilePath()</td></tr>
-            <tr><td>Canvas.toTempFilePathSync()</td>    <td class="space"></td>    <td>Canvas.toTempFilePathSync()</td></tr>
+            <!-- module -->
+            <tr class="module" ><td><span>渲染</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>画布</td><td class="empty"></td><td></td></tr>
+            <tr><td>Canvas createCanvas()</td>    <td class="space"></td>    <td>Canvas createCanvas()</td></tr>
+            <tr><td>Canvas.width: number</td>    <td class="space"></td>    <td>Canvas.width: number</td></tr>
+            <tr><td>Canvas.height: number</td>    <td class="space"></td>    <td>Canvas.height: number</td></tr>
+            <tr>
+                <td>
+                    RenderingContext Canvas.getContext(<pre>
+    contextType: "2d" | "webgl" | "webgl2" |
+                 "experimental-webgl" | "experimental-webgl2",
+    contextAttributes?: {
+        <span class="redFont">alpha?: boolean,
+        depth?: boolean,
+        stencil?: boolean,</span>
+        preserveDrawingBuffer?: boolean
+        antialias?: boolean,
+        <span class="redFont">-</span>
+    }</pre>
+                    )
+                </td>
+                <td class="space"></td>
+                <td>
+                    RenderingContext Canvas.getContext(<pre>
+    contextType: "2d" | "webgl",
+    contextAttributes?: {
+        <span class="redFont">-,
+        -,
+        -,</span>
+        preserveDrawingBuffer?: boolean,
+        antialias?: boolean,
+        <span class="redFont">antialiasSamples?: number</span>
+    }</pre>
+                    )
+                </td>
+            </tr>
+            <tr>
+                <td>string Canvas.toDataURL(<span class="redFont">type?: string, encoderOptions?: string</span>)</td>
+                <td class="space"></td>
+                <td>string Canvas.toDataURL()</td>
+            </tr>
+            <tr>
+                <td>
+                    Canvas.toTempFilePath({<pre>
+    x?: number,
+    y?: number,
+    width?: number,
+    height?: number,
+    destWidth?: number,
+    destHeight?: number,
+    fileType?: string,
+    quality?: number,
+    success?: (res: { tempFilePath: string }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    Canvas.toTempFilePath({<pre>
+    x?: number,
+    y?: number,
+    width?: number,
+    height?: number,
+    destWidth?: number,
+    destHeight?: number,
+    fileType?: string,
+    quality?: number,
+    success?: (res: { tempFilePath: string }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    string Canvas.toTempFilePathSync({<pre>
+    x?: number,
+    y?: number,
+    width?: number,
+    height?: number,
+    destWidth?: number,
+    destHeight?: number,
+    fileType?: string,
+    quality?: number</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    string Canvas.toTempFilePathSync({<pre>
+    x?: number,
+    y?: number,
+    width?: number,
+    height?: number,
+    destWidth?: number,
+    destHeight?: number,
+    fileType?: string,
+    quality?: number</pre>
+                    })
+                </td>
+            </tr>
 
-            <tr class="type" ><td>画布</td></tr>
-            <tr><td>setPreferredFramesPerSecond()</td>    <td class="space"></td>    <td>setPreferredFramesPerSecond()</td></tr>
-            <tr><td>requestAnimationFrame()</td>    <td class="space"></td>    <td>requestAnimationFrame()</td></tr>
-            <tr><td>cancelAnimationFrame()</td>    <td class="space"></td>    <td>cancelAnimationFrame()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>画布</td><td class="empty"></td><td></td></tr>
+            <tr><td>void setPreferredFramesPerSecond(fps: number)</td>    <td class="space"></td>    <td>void setPreferredFramesPerSecond(fps: number)</td></tr>
+            <tr><td>requestAnimationFrame: (() => void) => rafID: number</td>    <td class="space"></td>    <td>requestAnimationFrame: (() => void) => rafID: number</td></tr>
+            <tr><td>void cancelAnimationFrame(rafID: number)</td>    <td class="space"></td>    <td>void cancelAnimationFrame(rafID: number)</td></tr>
 
-            <tr class="type" ><td>字体</td></tr>
-            <tr><td>loadFont()</td>    <td class="space"></td>    <td>loadFont()</td></tr>
-            <tr><td>getTextLineHeight()</td>    <td class="space"></td>    <td>getTextLineHeight()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>字体</td><td class="empty"></td><td></td></tr>
+            <tr><td>string loadFont(path: string)</td>    <td class="space"></td>    <td>string loadFont(path: string)</td></tr>
+            <tr>
+                <td>
+                    number getTextLineHeight({<pre>
+    fontStyle?: string,
+    fontWeight?: string,
+    fontSize?: number,
+    fontFamily: string,
+    text: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    number getTextLineHeight({<pre>
+    fontStyle?: string,
+    fontWeight?: string,
+    fontSize?: number,
+    fontFamily: string,
+    text: string,
+    success?: (<span class="redFont">lineHeight: number</span>) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
 
-            <tr class="type" ><td>图片</td></tr>
-            <tr><td>createImage()</td>    <td class="space"></td>    <td>createImage()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>图片</td><td class="empty"></td><td></td></tr>
+            <tr><td>Image createImage()</td>    <td class="space"></td>    <td>Image createImage()</td></tr>
+            <tr>
+                <td>
+                    Image {<pre>
+    src: string,
+    width: number,
+    height: number,
+    onload: () => void,
+    onerror: (e?: any) => void,</pre>
+                    }
+                </td>
+                <td class="space"></td>
+                <td>
+                    Image {<pre>
+    src: string,
+    width: number,
+    height: number,
+    onload: () => void,
+    onerror: (e?: any) => void,</pre>
+                    }
+                </td>
+            </tr>
 
-            <tr class="module" ><td>界面</td></tr>
-            <tr class="type" ><td>键盘</td></tr>
-            <tr><td>updateKeyboard()</td>    <td class="space"></td>    <td>updateKeyboard()</td></tr>
-            <tr><td>showKeyboard()</td>    <td class="space"></td>    <td>showKeyboard()</td></tr>
-            <tr><td>onKeyboardInput()</td>    <td class="space"></td>    <td>onKeyboardInput()</td></tr>
-            <tr><td>onKeyboardConfirm()</td>    <td class="space"></td>    <td>onKeyboardConfirm()</td></tr>
-            <tr><td>onKeyboardConfirm()</td>    <td class="space"></td>    <td>onKeyboardConfirm()</td></tr>
-            <tr><td>onKeyboardComplete()</td>    <td class="space"></td>    <td>onKeyboardComplete()</td></tr>
-            <tr><td>offKeyboardInput()</td>    <td class="space"></td>    <td>offKeyboardInput()</td></tr>
-            <tr><td>offKeyboardConfirm()</td>    <td class="space"></td>    <td>offKeyboardConfirm()</td></tr>
-            <tr><td>offKeyboardComplete()</td>    <td class="space"></td>    <td>offKeyboardComplete
-            <tr><td>hideKeyboard()</td>    <td class="space"></td>    <td>hideKeyboard()</td></tr>
+            <!-- module -->
+            <tr class="module" ><td><span>界面</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>键盘</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    void updateKeyboard({<pre>
+    value: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void updateKeyboard({<pre>
+    value: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    void showKeyboard({<pre>
+    defaultValue?: string,
+    maxLength?: number,
+    multiple?: boolean,
+    confirmHold?: boolean,
+    confirmType?: "send" | "search" | "next" | "go" | "done",
+    <span class="redFont">success?: () => void,
+    fail?: () => void,
+    complete?: () => void</span></pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void showKeyboard({<pre>
+    defaultValue?: string,
+    maxLength?: number,
+    multiple?: boolean,
+    confirmHold?: boolean,
+    confirmType?: "send" | "search" | "next" | "go" | "done"</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void onKeyboardInput( (value: string) => void )</td>    <td class="space"></td>    <td>void onKeyboardInput( (value: string) => void )</td></tr>
+            <tr><td>void onKeyboardConfirm( (value: string) => void )</td>    <td class="space"></td>    <td>void onKeyboardConfirm( (value: string) => void )</td></tr>
+            <tr><td>void onKeyboardConfirm( (value: string) => void )</td>    <td class="space"></td>    <td>void onKeyboardConfirm( (value: string) => void )</td></tr>
+            <tr><td>void onKeyboardComplete( (value: string) => void )</td>    <td class="space"></td>    <td>void onKeyboardComplete( (value: string) => void )</td></tr>
+            <tr><td>void offKeyboardInput(function)</td>    <td class="space"></td>    <td>void offKeyboardInput(function)</td></tr>
+            <tr><td>void offKeyboardConfirm(function)</td>    <td class="space"></td>    <td>void offKeyboardConfirm(function)</td></tr>
+            <tr><td>void offKeyboardComplete(function)</td>    <td class="space"></td>    <td>void offKeyboardComplete(function)</td></tr>
+            <tr>
+                <td>
+                    void hideKeyboard({<pre class="redFont">
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>void hideKeyboard()</td></tr>
 
-            <tr class="type" ><td>窗口</td></tr>
-            <tr><td>onWindowResize()</td>    <td class="space"></td>    <td>onWindowResize()</td></tr>
-            <tr><td>offWindowResize()</td>    <td class="space"></td>    <td>offWindowResize()</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>窗口</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    void onWindowResize(<pre>
+    windowResizeCallback: (
+        windowWidth: number,
+        windowHeight: number
+    ) => void</pre>
+                    )
+                </td>
+                <td class="space"></td>
+                <td>
+                    void onWindowResize(<pre>
+    windowResizeCallback: (
+        windowWidth: number,
+        windowHeight: number
+    ) => void</pre>
+                    )
+                </td>
+            </tr>
+            <tr><td>void offWindowResize(windowResizeCallback: function)</td>    <td class="space"></td>    <td>offWindowResize(windowResizeCallback: function)</td></tr>
 
-            <tr class="module" ><td>网络</td></tr>
-            <tr class="type" ><td>网络请求</td></tr>
+            <!-- module -->
+            <tr class="module" ><td><span>网络</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>网络请求</td><td class="empty"></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/XMLHttpRequest">XMLHttpRequest Web 标准</a> 适配过 wx.Request
@@ -183,26 +614,154 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
                     </pre>
                 </td>
                 <td class="space"></td>
-                <td>request()</td>
+                <td>
+                    Request request({<pre>
+    url: string,
+    method?: string,
+    data?: string | Object | ArrayBuffer,
+    header?: Object,
+    dataType?: "json" | "arraybuffer",
+    success?: (res: { data: any, statusCode: number, header: Object }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
             </tr>
 
-            <tr class="type" ><td>下载</td></tr>
-            <tr><td>downloadFile()</td>    <td class="space"></td>    <td>downloadFile()</td></tr>
-            <tr><td>DownloadTask.abort()</td>    <td class="space"></td>    <td>DownloadTask.abort()</td></tr>
-            <tr><td>DownloadTask.onProgressUpdate()</td>    <td class="space"></td>    <td>DownloadTask.onProgressUpdate()</td></tr>
-            <tr class="redFont" ><td>DownloadTask.offProgressUpdate()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>DownloadTask.onHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>DownloadTask.offHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>下载</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    DownloadTask downloadFile({<pre>
+    url: string,
+    header?: Object,
+    <span class="redFont">timeout?: number,</span>
+    filePath?: string,
+    success?: (res: {
+        tempFilePath: string;
+        <span class="redFont">filePath?: string;</span>
+        statusCode: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    DownloadTask downloadFile({<pre>
+    url: string,
+    header?: Object,
 
-            <tr class="type" ><td>上传</td></tr>
-            <tr><td>uploadFile()</td>    <td class="space"></td>    <td>uploadFile()</td></tr>
-            <tr><td>UploadTask.abort()</td>    <td class="space"></td>    <td>UploadTask.abort()</td></tr>
-            <tr><td>UploadTask.onProgressUpdate()</td>    <td class="space"></td>    <td>UploadTask.onProgressUpdate()</td></tr>
-            <tr class="redFont" ><td>UploadTask.offProgressUpdate()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>UploadTask.onHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>UploadTask.offHeadersReceived()</td>    <td class="space"></td>    <td>-</td></tr>
+    filePath?: string,
+    success?: (res: {
+        tempFilePath: string;
 
-            <tr class="type" ><td>WebSocket</td></tr>
+        statusCode: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void DownloadTask.abort()</td>    <td class="space"></td>    <td>void DownloadTask.abort()</td></tr>
+            <tr>
+                <td>
+                    void DownloadTask.onProgressUpdate(progressupdateCallback: ({<pre>
+    pprogress: number,
+    totalBytesWritten: number,
+    totalBytesExpectedToWrite: number</pre>
+                    }) => void)
+                </td>
+                <td class="space"></td>
+                <td>
+                    void DownloadTask.onProgressUpdate(({<pre>
+    pprogress: number,
+    totalBytesWritten: number,
+    totalBytesExpectedToWrite: number</pre>
+                    }) => void)
+                </td>
+            </tr>
+            <tr class="redFont" ><td>void DownloadTask.offProgressUpdate( progressupdateCallback: function)</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" >
+                <td>
+                    void DownloadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
+    header: Object</pre>
+                    }) => void)
+                </td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+            <tr class="redFont" ><td>void DownloadTask.offHeadersReceived( headersReceivedCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+
+            <!-- type -->
+            <tr class="type" ><td>上传</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    UploadTask uploadFile({<pre>
+    url: string,
+    filePath: string,
+    name: string,
+    header?: Object,
+    formData?: Object,
+    <span class="redFont">timeout?: number,</span>
+    success?: (res: { data: string, statusCode: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    UploadTask uploadFile({<pre>
+    url: string,
+    filePath: string,
+    name: string,
+    header?: Object,
+    formData?: Object,
+
+    success?: (res: { data: string, statusCode: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void UploadTask.abort()</td>    <td class="space"></td>    <td>void UploadTask.abort()</td></tr>
+            <tr>
+                <td>
+                    void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
+    progress: number,
+    totalBytesWritten: number,
+    totalBytesExpectedToWrite: number</pre>
+                    }) => void)
+                </td>
+                <td class="space"></td>
+                <td>
+                    void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
+    progress: number,
+    totalBytesWritten: number,
+    totalBytesExpectedToWrite: number</pre>
+                    }) => void)
+                </td>
+            </tr>
+            <tr class="redFont" >
+                <td>void UploadTask.offProgressUpdate( progressUpdateCallback: function )</td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+            <tr class="redFont" >
+                <td>
+                    void UploadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
+    header: Object</pre>
+                    }) => void)
+                </td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+            <tr class="redFont" >
+                <td>void UploadTask.offHeadersReceived( headersReceivedCallback: function )</td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>WebSocket</td><td class="empty"></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket">Web 标准</a> 适配过 wx.WebSocket
@@ -218,28 +777,170 @@ Object extensions: [可选] 扩展数据，具体说明见下图
                     </pre>
                 </td>
                 <td class="space"></td>
-                <td>connectSocket()</td>
+                <td>
+                    Socket connectSocket({<pre>
+    url: string,
+    protocols?: string[],
+    header?: Object,
+    method?: "GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "TRACE" | "CONNECT",
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
             </tr>
 
-            <tr class="type" ><td>UDP 通信</td></tr>
-            <tr><td>createUDPSocket()</td>    <td class="space"></td>    <td>createUDPSocket()</td></tr>
-            <tr><td>UDPSocket.bind()</td>    <td class="space"></td>    <td>UDPSocket.bind()</td></tr>
-            <tr><td>UDPSocket.close()</td>    <td class="space"></td>    <td>UDPSocket.close()</td></tr>
-            <tr class="redFont" ><td>UDPSocket.connect()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr><td>UDPSocket.onClose()</td>    <td class="space"></td>    <td>UDPSocket.onClose()</td></tr>
-            <tr><td>UDPSocket.offClose()</td>    <td class="space"></td>    <td>UDPSocket.offClose</td></tr>
-            <tr><td>UDPSocket.onError()</td>    <td class="space"></td>    <td>UDPSocket.onError</td></tr>
-            <tr><td>UDPSocket.offError()</td>    <td class="space"></td>    <td>UDPSocket.offError</td></tr>
-            <tr><td>UDPSocket.onListening()</td>    <td class="space"></td>    <td>UDPSocket.onListening</td></tr>
-            <tr><td>UDPSocket.offListening()</td>    <td class="space"></td>    <td>UDPSocket.offListening</td></tr>
-            <tr><td>UDPSocket.onMessage()</td>    <td class="space"></td>    <td>UDPSocket.onMessage</td></tr>
-            <tr><td>UDPSocket.offMessage()</td>    <td class="space"></td>    <td>UDPSocket.offMessage</td></tr>
-            <tr><td>UDPSocket.send()</td>    <td class="space"></td>    <td>UDPSocket.send</td></tr>
-            <tr class="redFont" ><td>UDPSocket.setTTL()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>UDPSocket.write()</td>    <td class="space"></td>    <td>-</td></tr>
+            <!-- type -->
+            <tr class="type" ><td>UDP 通信</td><td class="empty"></td><td></td></tr>
+            <tr class="warnFont">
+                <td>
+                    UDPSocket createUDPSocket({<pre>
+    type: "udp4" | "udp6",
+    reuseAddr?: boolean</pre>
+                    })
+                </td>    <td class="space"></td>
+                <td>UDPSocket createUDPSocket()</td>
+            </tr>
+            <tr>
+                <td>UDPSocket.bind: (port?: number) => port: number</td>
+                <td class="space"></td>
+                <td>UDPSocket.bind: (port?: number) => port: number</td>
+            </tr>
+            <tr><td>void UDPSocket.close()</td>    <td class="space"></td>    <td>void UDPSocket.close()</td></tr>
+            <tr class="redFont" >
+                <td>
+                    void UDPSocket.connect({<pre>
+    address: string,
+    port: number</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.onClose( closeCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void UDPSocket.onClose( closeCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.offClose( closeCallback: function )</td>
+                <td class="space"></td>
+                <td>void UDPSocket.offClose( closeCallback: function )</td>
+            </tr>
+            <tr>
+                <td>
+                    void UDPSocket.onError(errorCallback: (error: {<pre>
+    <span class="redFont">code: number,</span>
+    errMsg: string</pre>
+                    }) => void)
+                </td>
+                <td class="space"></td>
+                <td>
+                    void UDPSocket.onError(errorCallback: (error: {<pre>
 
-            <tr class="module" ><td>数据缓存</td></tr>
-            <tr class="type" ><td>localStorage</td></tr>
+    errMsg: string</pre>
+                    }) => void)
+                </td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.offError(errorCallback: function)</td>
+                <td class="space"></td>
+                <td>void UDPSocket.offError(errorCallback: function)</td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.onListening( listeningCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void UDPSocket.onListening( listeningCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.offListening( listeningCallback: function )</td>
+                <td class="space"></td>
+                <td>void UDPSocket.offListening( listeningCallback: function )</td>
+            </tr>
+            <tr>
+                <td>
+                    void UDPSocket.onMessage( messageCallback: ({<pre>
+    message: ArrayBuffer,
+    remoteInfo: {
+        address: string,
+        port: number,
+        family: "IPv4" | "IPv6",
+        size: number
+    }<span class="redFont">,
+    localInfo: {
+        address: string,
+        port: number,
+        family: "IPv4" | "IPv6"
+    }</span></pre>
+                    }) => void )
+                </td>
+                <td class="space"></td>
+                <td>
+                    void UDPSocket.onMessage( messageCallback: ({<pre>
+    message: ArrayBuffer,
+    remoteInfo: {
+        address: string,
+        port: number,
+        family: "IPv4" | "IPv6",
+        size: number
+
+
+
+
+
+    }</pre>
+                    }) => void )
+                </td>
+            </tr>
+            <tr>
+                <td>void UDPSocket.offMessage( messageCallback: function )</td>
+                <td class="space"></td>
+                <td>void UDPSocket.offMessage( messageCallback: function )</td>
+            </tr>
+            <tr>
+                <td>
+                    void UDPSocket.send({<pre>
+    address: string,
+    port: number,
+    message: string | ArrayBuffer,
+    offset?: number,
+    length?: number</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void UDPSocket.send({<pre>
+    address: string,
+    port: number,
+    message: string | ArrayBuffer,
+    offset?: number,
+    length?: number</pre>
+                    })
+                </td>
+            </tr>
+            <tr class="redFont" ><td>void UDPSocket.setTTL( ttl: number )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" >
+                <td>
+                    void UDPSocket.write({<pre>
+    address: string,
+    port: number,
+    message: string | ArrayBuffer,
+    offset?: number,
+    length?: number</pre>
+                    })
+                    <span style="font-size: 14px; color: gray;">
+                    // 用法与 send 方法相同，如果没有预先调用 connect 则与 send 无差异，如果预先调用了 connect,
+                    则不会使用传入的地址和端口参数（注意，即使预先调用了 connect 也需要在本接口填入地址和端口参数，不可省略）
+                    </span>
+                </td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+
+            <!-- module -->
+            <tr class="module" ><td><span>数据缓存</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>localStorage</td><td class="empty"></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/LocalStorage">Web 标准</a> 适配过 wx.stroage
@@ -252,172 +953,698 @@ localStorage.limitSize      存储字符的最大数量，默认 `10MB`
                 <td class="space"></td>
                 <td>
                     <pre>
-clearStorage()
-clearStorageSync()
-getStorage()
-getStorageSync()
-getStorageInfo()
-getStorageInfoSync()
-removeStorage()
-removeStorageSync()
-setStorage()
-setStorageSync()
+void clearStorage({
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+
+void clearStorageSync()
+
+void getStorage({
+    key: string,
+    success?: (res: { data: any }) => void,
+    fail?: () => void,
+    complete?: () => void
+})
+
+void getStorageSync( key: string )
+
+void getStorageInfo( ({
+    keys: string[],
+    currentSize: number,
+    limitSize: number
+}) => void )
+
+getStorageInfoSync: () => {
+    keys: string[],
+    currentSize: number,
+    limitSize: number
+}
+
+void removeStorage({
+    key: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+
+void removeStorageSync(key: string)
+
+void setStorage({
+    key: string,
+    data: any,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+
+void setStorageSync(key: string, data: any)
                     </pre>
                 </td>
             </tr>
 
-            <tr class="module" ><td>媒体</td></tr>
-            <tr class="type" ><td>音频</td></tr>
-            <tr class="redFont" ><td>setInnerAudioOption()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr><td>createInnerAudioContext()</td>    <td class="space"></td>    <td>createInnerAudioContext()</td></tr>
-            <tr><td>InnerAudioContext.play()</td>    <td class="space"></td>    <td>InnerAudioContext.play()</td></tr>
-            <tr><td>InnerAudioContext.pause()</td>    <td class="space"></td>    <td>InnerAudioContext.pause()</td></tr>
-            <tr><td>InnerAudioContext.stop()</td>    <td class="space"></td>    <td>InnerAudioContext.stop()</td></tr>
-            <tr><td>InnerAudioContext.seek()</td>    <td class="space"></td>    <td>InnerAudioContext.seek()</td></tr>
-            <tr><td>InnerAudioContext.destroy()</td>    <td class="space"></td>    <td>InnerAudioContext.destroy()</td></tr>
-            <tr><td>InnerAudioContext.onCanplay()</td>    <td class="space"></td>    <td>InnerAudioContext.onCanplay()</td></tr>
-            <tr><td>InnerAudioContext.offCanplay()</td>    <td class="space"></td>    <td>InnerAudioContext.offCanplay()</td></tr>
-            <tr><td>InnerAudioContext.onPlay()</td>    <td class="space"></td>    <td>InnerAudioContext.onPlay()</td></tr>
-            <tr><td>InnerAudioContext.offPlay()</td>    <td class="space"></td>    <td>InnerAudioContext.offPlay()</td></tr>
-            <tr><td>InnerAudioContext.onPause()</td>    <td class="space"></td>    <td>InnerAudioContext.onPause()</td></tr>
-            <tr><td>InnerAudioContext.offPause()</td>    <td class="space"></td>    <td>InnerAudioContext.offPause()</td></tr>
-            <tr><td>InnerAudioContext.onStop()</td>    <td class="space"></td>    <td>InnerAudioContext.onStop()</td></tr>
-            <tr><td>InnerAudioContext.offStop()</td>    <td class="space"></td>    <td>InnerAudioContext.offStop()</td></tr>
-            <tr><td>InnerAudioContext.onEnded()</td>    <td class="space"></td>    <td>InnerAudioContext.onEnded()</td></tr>
-            <tr><td>InnerAudioContext.offEnded()</td>    <td class="space"></td>    <td>InnerAudioContext.offEnded()</td></tr>
-            <tr><td>InnerAudioContext.onTimeUpdate()</td>    <td class="space"></td>    <td>InnerAudioContext.onTimeUpdate</td></tr>
-            <tr><td>InnerAudioContext.offTimeUpdate()</td>    <td class="space"></td>    <td>InnerAudioContext.offTimeUpdate</td></tr>
-            <tr><td>InnerAudioContext.onError()</td>    <td class="space"></td>    <td>InnerAudioContext.onError</td></tr>
-            <tr><td>InnerAudioContext.offError()</td>    <td class="space"></td>    <td>InnerAudioContext.offError</td></tr>
-            <tr><td>InnerAudioContext.onWaiting()</td>    <td class="space"></td>    <td>InnerAudioContext.onWaiting</td></tr>
-            <tr><td>InnerAudioContext.offWaiting()</td>    <td class="space"></td>    <td>InnerAudioContext.offWaiting</td></tr>
-            <tr><td>InnerAudioContext.onSeeking()</td>    <td class="space"></td>    <td>InnerAudioContext.onSeeking</td></tr>
-            <tr><td>InnerAudioContext.offSeeking()</td>    <td class="space"></td>    <td>InnerAudioContext.offSeeking</td></tr>
-            <tr><td>InnerAudioContext.onSeeked()</td>    <td class="space"></td>    <td>InnerAudioContext.onSeeked</td></tr>
-            <tr><td>InnerAudioContext.offSeeked()</td>    <td class="space"></td>    <td>InnerAudioContext.offSeeked</td></tr>
-
-            <tr class="type" ><td>Video</td></tr>
+            <!-- module -->
+            <tr class="module" ><td><span>媒体</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>音频</td><td class="empty"></td><td></td></tr>
+            <tr class="redFont" >
+                <td>
+                    void setInnerAudioOption({<pre>
+    mixWithOther?: boolean,
+    obeyMuteSwitch?: boolean,
+    speakerOn?: boolean,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>InnerAudioContext createInnerAudioContext()</td>
+                <td class="space"></td>
+                <td>InnerAudioContext createInnerAudioContext()</td>
+            </tr>
             <tr>
                 <td>
-                    <code style="white-space: pre; display: block;">
+                    InnerAudioContext {<pre>
+    src: string,
+    autoplay: boolean,
+    loop: boolean,
+    volume: number,
+    duration: number,    readonly
+    currentTime: number, readonly
+    buffered: number,    readonly
+    paused: boolean,     <span class="redFont">readonly
+    startTime: number,
+    playbackRate: number</span></pre>
+                    }
+                </td>
+                <td class="space"></td>
+                <td>
+                    InnerAudioContext {<pre>
+    src: string,
+    autoplay: boolean,
+    loop: boolean,
+    volume: number,
+    duration: number,       readonly
+    currentTime: number,    readonly
+    buffered: number,       readonly
+    paused: boolean,
+
+
+    <span class="redFont">obeyMuteSwitch: boolean</span></pre>
+                    }
+                </td>
+            </tr>
+            <tr><td>void InnerAudioContext.play()</td>    <td class="space"></td>    <td>void InnerAudioContext.play()</td></tr>
+            <tr><td>void InnerAudioContext.pause()</td>    <td class="space"></td>    <td>void InnerAudioContext.pause()</td></tr>
+            <tr><td>void InnerAudioContext.stop()</td>    <td class="space"></td>    <td>void InnerAudioContext.stop()</td></tr>
+            <tr>
+                <td>void InnerAudioContext.seek(position: number)</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.seek(position: number)</td>
+            </tr>
+            <tr><td>void InnerAudioContext.destroy()</td>    <td class="space"></td>    <td>void InnerAudioContext.destroy()</td></tr>
+            <tr>
+                <td>void InnerAudioContext.onCanplay( canplayCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onCanplay( canplayCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offCanplay( canplayCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offCanplay( canplayCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onPlay( playCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onPlay( playCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offPlay( playCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offPlay( playCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onPause( pauseCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onPause( pauseCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offPause( pauseCallback: function )</td>
+                <td class="space"></td>
+                <td>InnerAudioContext.offPause( pauseCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onStop( stopCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onStop( stopCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offStop( stopCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offStop( stopCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onEnded( endedCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onEnded( endedCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offEnded( endedCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offEnded( endedCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offTimeUpdate( timeUpdateCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offTimeUpdate( timeUpdateCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onError( errorCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onError( errorCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offError( errorCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offError( errorCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onWaiting( waitingCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onWaiting( waitingCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offWaiting( waitingCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offWaiting( waitingCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onSeeking( seekingCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onSeeking( seekingCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offSeeking( seekingCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offSeeking( seekingCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.onSeeked( seekedCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.onSeeked( seekedCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void InnerAudioContext.offSeeked( seekedCallback: function )</td>
+                <td class="space"></td>
+                <td>void InnerAudioContext.offSeeked( seekedCallback: function )</td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>Video</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    <pre>
 Video {
+    x: 0,
+    y: 0,
+    width: <span class="redFont">0</span>,
+    height: <span class="redFont">0</span>,
+    objectFit: "contain" | "cover" | "fill",
     autoplay: false,
-    currentTime: 0,
+    <span class="warnFont">live: false</span>,
+    loop: false,
+    muted: false,
+    playbackRate: 1.0,
+    src: '',<span class="redFont">
+    underGameView: false,
+    backgroundColor: '#000000',
     defaultPlaybackRate: 1.0,
+    currentTime: 0,
     duration: NaN,
     ended: false,
     error: null,
-    live: false,
-    loop: false,
-    muted: false,
     obeyMuteSwitch: false,
     paused: false,
-    playbackRate: 1.0,
     played: null,
     instanceID: 0,
     preload: 'metadata',
     seeking: false,
-    src: '',
     videoHeight: 0,
     videoWidth: 0,
-    volume: 1,
-}
-                    </code>
+    volume: 1</span>
+}</pre>
                 </td>
                 <td class="space"></td>
                 <td>
-                    <code style="white-space: pre; display: block;">
+                    <pre>
 Video {
     x: 0,
     y: 0,
-    width: 300,
-    height: 150,
-    src: '',
-    poster: '',
-    initialTime: 0,
-    playbackRate: 1.0,
-    live: 0,
-    objectFit: "contain",
-    controls: true,
+    width: <span class="redFont">300</span>,
+    height: <span class="redFont">150</span>,
+    objectFit: "contain" | "cover" | "fill",
     autoplay: false,
+    <span class="warnFont">live?: 0</span>,
     loop: false,
     muted: false,
-}
-                    </code>
+    playbackRate: 1.0,
+    src: '',<span class="redFont">
+    poster: '',
+    initialTime: 0,
+    controls: true</span>
+}</pre>
                 </td>
             </tr>
-            <tr><td>createVideo()</td>    <td class="space"></td>    <td>createVideo()</td></tr>
-            <tr><td>Video.onEnded()</td>    <td class="space"></td>    <td>Video.onEnded()</td></tr>
-            <tr><td>Video.offEnded()</td>    <td class="space"></td>    <td>Video.offEnded()</td></tr>
-            <tr><td>Video.onError()</td>    <td class="space"></td>    <td>Video.onError()</td></tr>
-            <tr><td>Video.offError()</td>    <td class="space"></td>    <td>Video.offError()</td></tr>
-            <tr><td>Video.onPlay()</td>    <td class="space"></td>    <td>Video.onPlay()</td></tr>
-            <tr><td>Video.offPlay()</td>    <td class="space"></td>    <td>Video.offPlay()</td></tr>
-            <tr><td>Video.onPause()</td>    <td class="space"></td>    <td>Video.onPause()</td></tr>
-            <tr><td>Video.offPause()</td>    <td class="space"></td>    <td>Video.offPause()</td></tr>
-            <tr><td>Video.onTimeUpdate()</td>    <td class="space"></td>    <td>Video.onTimeUpdate()</td></tr>
-            <tr><td>Video.offTimeUpdate()</td>    <td class="space"></td>    <td>Video.offTimeUpdate()</td></tr>
-            <tr><td>Video.onWaiting()</td>    <td class="space"></td>    <td>Video.onWaiting()</td></tr>
-            <tr><td>Video.offWaiting()</td>    <td class="space"></td>    <td>Video.offWaiting()</td></tr>
-            <tr><td>Video.destroy()</td>    <td class="space"></td>    <td>Video.destroy()</td></tr>
-            <tr><td>Video.play()</td>    <td class="space"></td>    <td>Video.play()</td></tr>
-            <tr><td>Video.pause()</td>    <td class="space"></td>    <td>Video.pause()</td></tr>
-            <tr><td>Video.stop()</td>    <td class="space"></td>    <td>Video.stop()</td></tr>
+            <tr>
+                <td>
+                    Video createVideo(param?: {<pre>
+    x?: 0,
+    y?: 0,
+    width?: <span class="redFont">0</span>,
+    height?: <span class="redFont">0</span>,
+    objectFit?: "contain" | "cover" | "fill",<span class="redFont">
+    underGameView?: false,
+    backgroundColor?: '#000000'</span></pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    Video createVideo(param?: {<pre>
+    x?: 0,
+    y?: 0,
+    width?: <span class="redFont">300</span>,
+    height?: <span class="redFont">150</span>,
+    objectFit: "contain" | "cover" | "fill",<span class="redFont">
+    src: '',
+    poster?: '',
+    initialTime?: 0,
+    autoplay?: false,
+    playbackRate?: 1.0,
+    controls?: true,
+    loop?: false,
+    muted?: false,
+    live?: 0</span></pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>void Video.onEnded( endedCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void Video.onEnded( endedCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offEnded( endedCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offEnded( endedCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void Video.onError( errorCallback: (res: {<pre class="redFont">
+    code: number,
+    message: string</pre>
+                }) => void )</td>
+                <td class="space"></td>
+                <td>void Video.onError( errorCallback: (res: {<pre class="redFont">
+    errMsg: string</pre>
+                 }) => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offError( errorCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offError( errorCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void Video.onPlay( playCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void Video.onPlay( playCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offPlay( playCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offPlay( playCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void Video.onPause( pauseCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void Video.onPause( pauseCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offPause( pauseCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offPause( pauseCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void Video.onTimeUpdate( timeUpdateCallback: (res: {<pre>
+    position: number;
+    duration: number</pre>
+                }) => void )</td>
+                <td class="space"></td>
+                <td>void Video.onTimeUpdate( timeUpdateCallback: (res: {<pre>
+    position: number;
+    duration: number</pre>
+                }) => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offTimeUpdate( timeUpdateCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offTimeUpdate( timeUpdateCallback: function )</td>
+            </tr>
+            <tr>
+                <td>void Video.onWaiting( waitingCallback: () => void )</td>
+                <td class="space"></td>
+                <td>void Video.onWaiting( waitingCallback: () => void )</td>
+            </tr>
+            <tr>
+                <td>void Video.offWaiting( waitingCallback: function )</td>
+                <td class="space"></td>
+                <td>void Video.offWaiting( waitingCallback: function )</td>
+            </tr>
+            <tr><td>void Video.destroy()</td>    <td class="space"></td>    <td>void Video.destroy()</td></tr>
+            <tr><td>void Video.play()</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.play()</td></tr>
+            <tr><td>void Video.pause()</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.pause()</td></tr>
+            <tr><td>void Video.stop()</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.stop()</td></tr>
+            <tr class="redFont" ><td>-</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.seek(time: number)</td></tr>
+            <tr class="redFont" ><td>-</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.requestFullScreen(time: number)</td></tr>
+            <tr class="redFont" ><td>-</td>    <td class="space"></td>    <td>Promise&lt;void&gt; Video.exitFullScreen(time: number)</td></tr>
 
 
-            <tr class="redFont" ><td>Video.onAbort()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offAbort()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onCanplay()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offCanplay()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onDuratioffChange()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offDuratioffChange()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onLoadStart()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offLoadStart()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onLoadedMetadata()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offLoadedMetadata()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onLoadedData()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offLoadedData()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onPlaying()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offPlaying()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onProgress()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offProgress()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onRateChange()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offRateChange()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onResize()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offResize()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onSeeking()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offSeeking()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onSeeked()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offSeeked()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.onVolumeChange()</td>    <td class="space"></td>    <td>-</td></tr>
-            <tr class="redFont" ><td>Video.offVolumeChange()</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onAbort( abortCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offAbort( abortCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onCanplay( canplayCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offCanplay( canplayCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onDuratioffChange( durationChangeCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offDuratioffChange( durationChangeCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onLoadStart( loadStartCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offLoadStart( loadStartCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onLoadedMetadata( loadedMetadataCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offLoadedMetadata( loadedMetadataCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onLoadedData( loadedDataCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offLoadedData( loadedDataCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onPlaying( playingCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offPlaying( playingCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onProgress( progressCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offProgress( progressCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onRateChange( rateChangeCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offRateChange( rateChangeCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onResize( resizeCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offResize( resizeCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onSeeking( seekingCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offSeeking( seekingCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onSeeked( seekedCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offSeeked( seekedCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onVolumeChange( volumeChangeCallback: () => void )</td>    <td class="space"></td>    <td>-</td></tr>
+            <tr class="redFont" ><td>void Video.offVolumeChange( volumeChangeCallback: function )</td>    <td class="space"></td>    <td>-</td></tr>
 
-            <tr class="module" ><td>位置</td></tr>
-            <tr class="type" ><td>location</td></tr>
-            <tr><td>void getLocation()</td>    <td class="space"></td>    <td>void getLocation()</td></tr>
+            <!-- module -->
+            <tr class="module" ><td><span>位置</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>location</td><td class="empty"></td><td></td></tr>
+            <tr>
+                <td>
+                    void getLocation(Object object: {<pre>
+    type?: "wgs84" | "gcj02" <span class="redFont"> | "bd09"</span>,
+    altitude?: boolean,<span class="redFont">
+    isHighAccuracy?: boolean,
+    highAccuracyExpireTime?: number,</span>
+    success?: (res: {
+        latitude: number,
+        longitude: number,
+        speed: number,
+        accuracy: number,
+        altitude: number,
+        verticalAccuracy: number,
+        horizontalAccuracy: number
+    }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void getLocation(Object object: {<pre>
+    type?: "wgs84" | "gcj02",
+    altitude?: boolean,
 
-            <tr class="module" ><td>文件系统</td></tr>
-            <tr class="type" ><td>FileSystemManager</td></tr>
+
+    success?: (res: {
+        latitude: number,
+        longitude: number,
+        speed: number,
+        accuracy: number,
+        altitude: number,
+        verticalAccuracy: number,
+        horizontalAccuracy: number
+    }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+
+            <!-- module -->
+            <tr class="module" ><td><span>文件系统</span></td><td class="empty"></td><td></td></tr>
+            <!-- type -->
+            <tr class="type" ><td>FileSystemManager</td><td class="empty"></td><td></td></tr>
             <tr><td>FileSystemManager getFileSystemManager()</td>    <td class="space"></td>    <td>FileSystemManager getFileSystemManager()</td></tr>
-            <tr><td>FileSystemManager.access()</td>    <td class="space"></td>    <td>FileSystemManager.access()</td></tr>
-            <tr><td>FileSystemManager.accessSync()</td>    <td class="space"></td>    <td>FileSystemManager.accessSync()</td></tr>
-            <tr><td>FileSystemManager.appendFile()</td>    <td class="space"></td>    <td>FileSystemManager.appendFile()</td></tr>
-            <tr><td>FileSystemManager.appendFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.appendFileSync()</td></tr>
-            <tr><td>FileSystemManager.copyFile()</td>    <td class="space"></td>    <td>FileSystemManager.copyFile()</td></tr>
-            <tr><td>FileSystemManager.copyFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.copyFileSync()</td></tr>
-            <tr><td>FileSystemManager.getFileInfo()</td>    <td class="space"></td>    <td>FileSystemManager.getFileInfo()</td></tr>
-            <tr><td>FileSystemManager.mkdir()</td>    <td class="space"></td>    <td>FileSystemManager.mkdir()</td></tr>
-            <tr><td>FileSystemManager.mkdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.mkdirSync()</td></tr>
-            <tr><td>FileSystemManager.readdir()</td>    <td class="space"></td>    <td>FileSystemManager.readdir()</td></tr>
-            <tr><td>FileSystemManager.readdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.readdirSync()</td></tr>
-            <tr><td>FileSystemManager.readFile()</td>    <td class="space"></td>    <td>FileSystemManager.readFile()</td></tr>
-            <tr><td>FileSystemManager.readFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.readFileSync()</td></tr>
-            <tr><td>FileSystemManager.rename()</td>    <td class="space"></td>    <td>FileSystemManager.rename()</td></tr>
-            <tr><td>FileSystemManager.renameSync()</td>    <td class="space"></td>    <td>FileSystemManager.renameSync()</td></tr>
-            <tr><td>FileSystemManager.rmdir()</td>    <td class="space"></td>    <td>FileSystemManager.rmdir()</td></tr>
-            <tr><td>FileSystemManager.rmdirSync()</td>    <td class="space"></td>    <td>FileSystemManager.rmdirSync()</td></tr>
-            <tr><td>FileSystemManager.saveFile()</td>    <td class="space"></td>    <td>FileSystemManager.saveFile()</td></tr>
-            <tr><td>FileSystemManager.saveFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.saveFileSync()</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.access(Object object: {<pre>
+    path: string,
+    success?: () => void,
+    fail?: (res: { errMsg: string }) => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.access(Object object: {<pre>
+    path: string,
+    success?: () => void,
+    fail?: (res: { errMsg: string }) => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.accessSync(string path)</td>    <td class="space"></td>    <td>void FileSystemManager.accessSync(string path)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.appendFile(Object object: {<pre>
+    filePath: string,
+    data: string | ArrayBuffer,
+    encoding?: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.appendFile(Object object: {<pre>
+    filePath: string,
+    data: string | ArrayBuffer,
+    encoding?: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.appendFileSync(string filePath, string | ArrayBuffer data, string encoding)</td>    <td class="space"></td>    <td>void FileSystemManager.appendFileSync(string filePath, string | ArrayBuffer data, string encoding)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.copyFile(Object object: {<pre>
+    srcPath: string,
+    destPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.copyFile(Object object: {<pre>
+    srcPath: string,
+    destPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td>    <td class="space"></td>    <td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.getFileInfo(Object object: {<pre>
+    filePath: string,
+    success?: (res: { size: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.getFileInfo(Object object: {<pre>
+    filePath: string,
+    success?: (res: { size: number }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    void FileSystemManager.mkdir(Object object: {<pre>
+    dirPath: string,
+    recursive?: boolean,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.mkdir(Object object: {<pre>
+    dirPath: string,
+    recursive?: boolean,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td>    <td class="space"></td>    <td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.readdir(Object object: {<pre>
+    dirPath: string,
+    success?: (res: { files: string[] }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.readdir(Object object: {<pre>
+    dirPath: string,
+    success?: (res: { files: string[] }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>string[] FileSystemManager.readdirSync(string dirPath)</td>    <td class="space"></td>    <td>string[] FileSystemManager.readdirSync(string dirPath)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.readFile(Object object: {<pre>
+    filePath: string,
+    encoding?: string,
+    position?: number,
+    length?: number,
+    success?: (res: { data: string | ArrayBuffer }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.readFile(Object object: {<pre>
+    filePath: string,
+    encoding?: string,
+    position?: number,
+    length?: number,
+    success?: (res: { data: string | ArrayBuffer }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    string | ArrayBuffer FileSystemManager.readFileSync(<pre>
+    string filePath<span class="redFont">,
+    string encoding,
+    number position,
+    number length</span></pre>
+                    )
+                    </td>
+                <td class="space"></td>
+                <td>string | ArrayBuffer FileSystemManager.readFileSync(string filePath)</td>
+            </tr>
+            <tr>
+                <td>
+                    void FileSystemManager.rename(Object object: {<pre>
+    oldPath: string,
+    newPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.rename(Object object: {<pre>
+    oldPath: string,
+    newPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.renameSync(string oldPath, string newPath)</td>    <td class="space"></td>    <td>void FileSystemManager.renameSync(string oldPath, string newPath)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.rmdir(Object object: {<pre>
+    dirPath: string,
+    recursive?: boolean,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.rmdir(Object object: {<pre>
+    dirPath: string,
+    recursive?: boolean,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td>    <td class="space"></td>    <td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.saveFile(Object object: {<pre>
+    tempFilePath: string,
+    filePath: string,
+    success?: (res: { savedFilePath: string }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.saveFile(Object object: {<pre>
+    tempFilePath: string,
+    filePath: string,
+    success?: (res: { savedFilePath: string }) => void,
+    fail?: () => void,
+    complete?: () => void</pre>
+                    })
+                </td>
+            </tr>
+            <tr><td>string FileSystemManager.saveFileSync(string tempFilePath, string filePath)</td>    <td class="space"></td>    <td>string FileSystemManager.saveFileSync(string tempFilePath, string filePath)</td></tr>
             <tr>
                 <td>
                     FileSystemManager.stat({<br /><pre>
@@ -426,7 +1653,7 @@ Video {
     success: function({<span class="redFont">stats: Stats | Object</span>}),
     complete: function</pre>})
                 </td>
-                <td class="space"></td>    
+                <td class="space"></td>
                 <td>
                     FileSystemManager.stat({<br /><pre>
     path: string,
@@ -435,8 +1662,8 @@ Video {
                 </td>
             </tr>
             <tr>
-                <td>Stats | Object FileSystemManager.statSync(path: string<span class="redFont">, recursive: boolean</span>)</td>    
-                <td class="space"></td>    
+                <td>Stats | Object FileSystemManager.statSync(path: string<span class="redFont">, recursive: boolean</span>)</td>
+                <td class="space"></td>
                 <td>Stats FileSystemManager.statSync(path: string)</td></tr>
             <tr>
                 <td>
@@ -451,7 +1678,7 @@ Stats {
 }
                     </pre>
                 </td>
-                <td class="space"></td>    
+                <td class="space"></td>
                 <td>
                     <pre>
 Stats {
@@ -466,65 +1693,145 @@ Stats {
                 </td>
             </tr>
 
-            <tr><td>FileSystemManager.unlink()</td>    <td class="space"></td>    <td>FileSystemManager.unlink()</td></tr>
-            <tr><td>FileSystemManager.unlinkSync()</td>    <td class="space"></td>    <td>FileSystemManager.unlinkSync()</td></tr>
-            <tr><td>FileSystemManager.unzip()</td>    <td class="space"></td>    <td>FileSystemManager.unzip()</td></tr>
-            <tr><td>FileSystemManager.writeFile()</td>    <td class="space"></td>    <td>FileSystemManager.writeFile()</td></tr>
-            <tr><td>FileSystemManager.writeFileSync()</td>    <td class="space"></td>    <td>FileSystemManager.writeFileSync()</td></tr>
+            <tr>
+                <td>
+                    void FileSystemManager.unlink(Object object: {<pre>
+    filePath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.unlink(Object object: {<pre>
+    filePath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+            </tr>
+            <tr>
+                <td>void FileSystemManager.unlinkSync(string filePath)</td>
+                <td class="space"></td>
+                <td>void FileSystemManager.unlinkSync(string filePath)</td>
+            </tr>
+            <tr>
+                <td>
+                    void FileSystemManager.unzip(Object object: {<pre>
+    zipFilePath: string,
+    targetPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.unzip(Object object: {<pre>
+    zipFilePath: string,
+    targetPath: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    void FileSystemManager.writeFile(Object object: {<pre>
+    filePath: string,
+    data: string | ArrayBuffer,
+    encoding?: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.writeFile(Object object: {<pre>
+    filePath: string,
+    data: string | ArrayBuffer,
+    encoding?: string,
+    success?: () => void,
+    fail?: () => void,
+    complete?: () => void
+})
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    void FileSystemManager.writeFileSync(<pre>
+    string filePath,
+    string | ArrayBuffer data,
+    string encoding</pre>
+                    )
+                    </td>
+                <td class="space"></td>
+                <td>
+                    void FileSystemManager.writeFileSync(<pre>
+    string filePath,
+    string | ArrayBuffer data,
+    string encoding</pre>
+                    )
+                    </td>
+            </tr>
 
             <!-- module -->
-            <tr class="module" ><td>权限</td></tr>
+            <tr class="module" ><td><span>权限</span></td><td class="empty"></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>authorize</td></tr>
+            <tr class="type" ><td>authorize</td><td class="empty"></td><td></td></tr>
             <tr><td>authorize()</td>    <td class="space"></td>    <td>authorize()</td></tr>
 
             <!-- module -->
-            <tr class="module" ><td>设备</td></tr>
+            <tr class="module" ><td><span>设备</span></td><td class="empty"></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>电量</td></tr>
+            <tr class="type" ><td>电量</td><td class="empty"></td><td></td></tr>
             <tr><td>getBatteryInfo()</td>    <td class="space"></td>    <td>getBatteryInfo()</td></tr>
             <tr><td>getBatteryInfoSync()</td>    <td class="space"></td>    <td>getBatteryInfoSync()</td></tr>
             <!-- type -->
-            <tr class="type" ><td>剪切板</td></tr>
+            <tr class="type" ><td>剪切板</td><td class="empty"></td><td></td></tr>
             <tr><td>setClipboardData()</td>    <td class="space"></td>    <td>setClipboardData()</td></tr>
             <tr><td>getClipboardData()</td>    <td class="space"></td>    <td>getClipboardData()</td></tr>
             <!-- type -->
-            <tr class="type" ><td>网络</td></tr>
+            <tr class="type" ><td>网络</td><td class="empty"></td><td></td></tr>
             <tr><td>onNetworkStatusChange()</td>    <td class="space"></td>    <td>onNetworkStatusChange()</td></tr>
             <tr class="redFont"><td>offNetworkStatusChange()</td>    <td class="space"></td>    <td>-</td></tr>
             <tr><td>getNetworkType()</td>    <td class="space"></td>    <td>getNetworkType()</td></tr>
             <!-- type -->
-            <tr class="type" ><td>屏幕</td></tr>
+            <tr class="type" ><td>屏幕</td><td class="empty"></td><td></td></tr>
             <tr><td>setScreenBrightness()</td>    <td class="space"></td>    <td>setScreenBrightness()</td></tr>
             <tr><td>getScreenBrightness()</td>    <td class="space"></td>    <td>getScreenBrightness()</td></tr>
             <tr><td>setKeepScreenOn()</td>    <td class="space"></td>    <td>setKeepScreenOn()</td></tr>
             <tr class="redFont" ><td>onUserCaptureScreen()</td>    <td class="space"></td>    <td>-</td></tr>
             <!-- type -->
-            <tr class="type" ><td>加速剂</td></tr>
+            <tr class="type" ><td>加速剂</td><td class="empty"></td><td></td></tr>
             <tr><td>startAccelerometer()</td>    <td class="space"></td>    <td>startAccelerometer()</td></tr>
             <tr><td>stopAccelerometer()</td>    <td class="space"></td>    <td>stopAccelerometer()</td></tr>
             <tr><td>onAccelerometerChange()</td>    <td class="space"></td>    <td>onAccelerometerChange()</td></tr>
             <tr class="redFont" ><td>offAccelerometerChange()</td>    <td class="space"></td>    <td>-</td></tr>
             <!-- type -->
-            <tr class="type" ><td>罗盘</td></tr>
+            <tr class="type" ><td>罗盘</td><td class="empty"></td><td></td></tr>
             <tr><td>startCompass()</td>    <td class="space"></td>    <td>startCompass()</td></tr>
             <tr><td>stopCompass()</td>    <td class="space"></td>    <td>stopCompass()</td></tr>
             <tr><td>onCompassChange()</td>    <td class="space"></td>    <td>onCompassChange()</td></tr>
             <tr class="redFont" ><td>offCompassChange()</td>    <td class="space"></td>    <td>-</td></tr>
             <!-- type -->
-            <tr class="type" ><td>转屏</td></tr>
+            <tr class="type" ><td>转屏</td><td class="empty"></td><td></td></tr>
             <tr><td>onDeviceOrientationChange()</td>    <td class="space"></td>    <td>onDeviceOrientationChange()</td></tr>
             <tr><td>offDeviceOrientationChange()</td>    <td class="space"></td>    <td>offDeviceOrientationChange()</td></tr>
             <!-- type -->
-            <tr class="type" ><td>振动</td></tr>
+            <tr class="type" ><td>振动</td><td class="empty"></td><td></td></tr>
             <tr><td>vibrateShort()</td>    <td class="space"></td>    <td>vibrateShort()</td></tr>
             <tr><td>vibrateLong()</td>    <td class="space"></td>    <td>vibrateLong()</td></tr>
 
             <!-- module -->
-            <tr class="module" ><td>Worker</td></tr>
+            <tr class="module" ><td><span>Worker</span></td><td class="empty"></td><td></td></tr>
             <tr>
-                <td>Worker createWorker(scriptPath: string)</td>    
-                <td class="space"></td>    
+                <td>Worker createWorker(scriptPath: string)</td>
+                <td class="space"></td>
                 <td>
                     Worker createWorker(<pre>
     scriptPath: string<span class="redFont">,
@@ -539,27 +1846,24 @@ Stats {
     postMessage(message: <span class="redFont">Object</span>): void
     terminate(): void</pre>
                     }
-                </td>    
-                <td class="space"></td>    
+                </td>
+                <td class="space"></td>
                 <td>
                     Worker {<pre>
     onMessage(({ message: <span class="redFont">any</span>}) => void): void
     postMessage(message: <span class="redFont">any</span>): void
     terminate(): void</pre>
                     }
-                </td>   
+                </td>
             </tr>
             <tr class="redFont" ><td>-</td>    <td class="space"></td>    <td>onProcessKilled(callback: function)</td></tr>
 
             <!-- module -->
-            <tr class="module" ><td>其它</td></tr>
+            <tr class="module" ><td><span>其它</span></td><td class="empty"></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>功能状态</td></tr>
+            <tr class="type" ><td>功能状态</td><td class="empty"></td><td></td></tr>
             <tr class="redFont" ><td>getFeature()</td>    <td class="space"></td>    <td>-</td></tr>
             <tr class="redFont" ><td>getFeature()</td>    <td class="space"></td>    <td>-</td></tr>
-
-
-
         </table>
     </body>
 
