@@ -4,9 +4,13 @@
     <head>
         <meta charset="UTF-8">
         <title>Compare Products</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
         <style>
-            pre {
+            pre, code {
                 margin: 0;
+                padding: 0;
+            }
+            pre code.hljs {
                 padding: 0;
             }
 
@@ -68,6 +72,8 @@
                 color: green;
             }
         </style>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script>
     </head>
 
     <body>
@@ -82,45 +88,109 @@
 
             <!-- module -->
             <tr class="module"><td><span>基础</span></td><td></td><td></td></tr>
-            <tr><td>env.USER_DATA_PATH: string</td><td>env.USER_DATA_PATH: string</td><td></td></tr>
+            <tr>
+                <td>env.USER_DATA_PATH: string</td>
+                <td>env.USER_DATA_PATH: string</td>
+                <td>env.USER_DATA_PATH: string</td>
+            </tr>
+
             <!-- type -->
             <tr class="type" ><td>系统</td><td></td><td></td></tr>
             <tr>
                 <td>-</td>
                 <td>-</td>
                 <td>
-                    <pre>
+                    <pre><code>
+// 跳转系统蓝牙设置页。仅支持安卓。
 void openSystemBluetoothSetting({
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })
-                    </pre>
+                    </code></pre>
                 </td>
             </tr>
             <tr>
-                <td>SystemInfo getSystemInfoSync()</td>
-                <td>SystemInfo getSystemInfoSync()</td>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 跳转系统微信授权管理页
+void openAppAuthorizeSetting({
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 获取窗口信息
+getWindowInfo: ({
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) =&gt WindowInfo {
+    pixelRatio: number; //设备像素比
+    screenWidth: number; // 屏幕宽度, 单位px
+    screenHeight: number; // 屏幕高度, 单位px
+    windowWidth: number; // 可使用窗口宽度, 单位px
+    windowHeight: number; // 可使用窗口高度, 单位px
+    statusBarHeight: number; // 状态栏的高度, 单位px
+    safeArea: {
+        left : number; // 安全区域左上角横坐标
+        right : number; // 安全区域右下角横坐标
+        top : number; // 安全区域左上角纵坐标
+        bottom : number; // 安全区域右下角纵坐标
+        width : number; // 安全区域的宽度,单位逻辑像素
+        height : number; // 安全区域的高度,单位逻辑像素
+    },
+    screenTop: number; // 窗口上边缘的y值
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 获取设备设置
+getSystemSetting: () =&gt; SystemSetting {
+    bluetoothEnabled :boolean; // 蓝牙的系统开关
+    locationEnabled :boolean; // 地理位置的系统开关
+    wifiEnabled :boolean; // Wi-Fi 的系统开关
+    // 设备当前的方向
+    deviceOrientation: "portrait" | "landscape";
+}
+                    </code></pre>
+                </td>
             </tr>
             <tr>
                 <td>
                     void getSystemInfo({<pre>
-    success?: (res: SystemInfo) => void,
-    fail?: () => void,
-    commplete?: () => void </pre>
+    success?: (res: SystemInfo) =&gt; void,
+    fail?: () =&gt; void,
+    commplete?: () =&gt; void </pre>
                     })
                 </td>
                 <td>
                     void getSystemInfo({<pre>
-    success?: (res: SystemInfo) => void,
-    fail?: () => void,
-    commplete?: () => void </pre>
+    success?: (res: SystemInfo) =&gt; void,
+    fail?: () =&gt; void,
+    commplete?: () =&gt; void </pre>
                     })
                 </td>
+                <td>从基础库 2.20.1 开始,本接口停止维护</td>
             </tr>
             <tr>
                 <td>
-                    SystemInfo {<pre>
+                    <pre>
+getSystemInfoSync: () =&gt; SystemInfo {
     brand: string;
     model: string;
     pixelRatio: number;
@@ -144,11 +214,13 @@ void openSystemBluetoothSetting({
     <span class="redFont">locationEnabled: boolean;</span>
     <span class="redFont">wifiEnabled: boolean;</span>
     <span class="redFont">safeArea: Object;</span>
-    <span class="redFont">statusBarHeight: number;</span></pre>
-                    }
+    <span class="redFont">statusBarHeight: number;</span>
+}
+                    </pre>
                 </td>
                 <td>
-                    SystemInfo {<pre>
+                    <pre>
+getSystemInfoSync: () =&gt; SystemInfo {
     brand: string;
     model: string;
     pixelRatio: number;
@@ -172,33 +244,217 @@ void openSystemBluetoothSetting({
     <span class="redFont">-</span>
     <span class="redFont">-</span>
     <span class="redFont">-</span>
-    <span class="redFont">-</span></pre>
-                    }
+    <span class="redFont">-</span>
+                    </pre>
+                </td>
+                <td>从基础库 2.20.1 开始,本接口停止维护</td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 获取设备基础信息
+getDeviceInfo: () =&gt; DeviceInfo {
+    abi : string; // 应用(微信APP)二进制接口类型(仅 Android 支持)
+    deviceAbi : string; // 设备二进制接口类型(仅 Android 支持) 2.25.1
+    /*
+        设备性能等级(仅 Android 支持)。取值为:-2 或 0(该设备无法运行小游戏),
+        -1(性能未知),>=1(设备性能值,该值越高,设备性能越好,目前最高不到50)
+        注意:从基础库3.4.5开始,本返回值停止维护,
+        请使用wx.getDeviceBenchmarkInfo获取设备性能等级
+    */
+    benchmarkLevel : number;
+    brand : string; // 设备品牌
+    model : string; // 设备型号。新机型刚推出一段时间会显示unknown,微信会尽快进行适配。
+    system : string; // 操作系统及版本
+    // 客户端平台
+    platform : "ios" | // iOS微信(包含 iPhone、iPad);
+               "android" | // Android微信
+               "ohos" | // HarmonyOS 手机端微信
+               "ohos_pc" | // HarmonyOS PC微信
+               "windows" | // Windows微信
+               "mac" | // macOS微信
+               "devtools" // 微信开发者工具
+    /*
+        设备 CPU 型号(仅 Android 支持)(Tips: GPU 型号可通过
+        WebGLRenderingContext.getExtension('WEBGL_debug_renderer_info')
+        来获取) 2.29.0
+    */
+    cpuType: string;
+    memorySize: string; // 设备内存大小,单位为 MB 2.30.0
+}
+                    </code></pre>
                 </td>
             </tr>
-            <!-- type -->
-            <tr class="type" ><td>生命周期</td><td></td></tr>
-            <tr class="warnFont">
-                <td>onShow(showCallback: () => void)</td>
+            <tr>
+                <td>-</td>
+                <td>-</td>
                 <td>
-                    onShow(showCallback: ({<pre class="redFont">
+                    <pre><code>
+// 获取设备性能得分和机型档位数据
+void getDeviceBenchmarkInfo({
+    success?: (res: {
+        /*
+            设备性能等级。-1(性能未知),>=1(设备性能值,该值越高,设备性能越好,
+            目前最高不超过50). 注意:设备的benchmarkLevel值不会随着时间的推移而变化
+        */
+        benchmarkLevel: number;
+        modelLevel: number; // 设备机型档位 0: 未知, 1: 高, 2: 中, 3: 低
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+});
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 获取微信APP基础信息
+getAppBaseInfo: () =&gt; AppBaseInfo {
+    SDKVersion: string; // 客户端基础库版本
+    // 是否已打开调试。可通过右上角菜单或 wx.setEnableDebug 打开调试。
+    enableDebug: boolean;
+    host: { // 当前小程序运行的宿主环境
+        // // 宿主 app (第三方App) 对应的 appId (当小程序运行在第三方App环境时才返回)
+        appId: string;
+    };
+    language: string; // 微信设置的语言
+    version: string; // 微信版本
+    PCKernelVersion: string; // PC 内核版本号，仅在 PC 端存在该值
+    /*
+        系统当前主题，取值为`light`或`dark`，全局配置`"darkmode":true`
+        时才能获取，否则为 undefined （不支持小游戏）
+    */
+    theme: "dark" |     // 深色主题
+           "light"      // 浅色主题
+    fontSizeScaleFactor: number; // 微信字体大小缩放比例
+    fontSizeSetting: number; // 微信字体大小, 单位 px
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code>
+// 获取微信APP授权设置
+getAppAuthorizeSetting: () =&gt; AppAuthorizeSetting {
+    // 允许微信使用相册的开关（仅 iOS 有效）
+    albumAuthorized: 'authorized'/'denied'/'not determined';
+    //允许微信使用蓝牙的开关（安卓基础库 3.5.0 以上有效）
+    bluetoothAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信使用摄像头的开关
+    cameraAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信使用定位的开关
+    locationAuthorized: 'authorized'/'denied'/'not determined';
+    // 定位准确度。true 表示模糊定位, false 表示精确定位（仅 iOS 有效）
+    locationReducedAccuracy: boolean;
+    // 允许微信使用麦克风的开关
+    microphoneAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信通知的开关
+    notificationAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信通知带有提醒的开关（仅 iOS 有效）
+    notificationAlertAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信通知带有标记的开关（仅 iOS 有效）
+    notificationBadgeAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信通知带有声音的开关（仅 iOS 有效）
+    notificationSoundAuthorized: 'authorized'/'denied'/'not determined';
+    // 允许微信读写日历的开关
+    phoneCalendarAuthorized: 'authorized'/'denied'/'not determined';
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>更新</td><td></td><td></td></tr>
+            <tr class="redFont">
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+    getUpdateManager: () =&gt; UpdateManager {
+        /**
+        * 应用更新包并重启
+        */
+        applyUpdate(): void;
+        /**
+        * 监听检查更新结果回调
+        */
+        onCheckForUpdate(callback: () =&gt; void): void;
+        /**
+        * 监听更新包下载成功回调
+        */
+        onUpdateReady(callback: () =&gt; void): void;
+        /**
+        * 监听更新包下载失败回调
+        */
+        onUpdateFailed(callback: () =&gt; void): void;
+    }
+                    </code></pre>
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+getUpdateManager: () =&gt; UpdateManager {
+    /*
+        强制小程序重启并使用新版本。在小程序新版本下载完成后
+        （即收到 onUpdateReady 回调）调用。
+    */
+    applyUpdate(): void;
+    /*
+        监听向微信后台请求检查更新结果事件。微信在小程序每次启动（
+        包括热启动）时自动检查更新，不需由开发者主动触发。
+    */
+    onCheckForUpdate(callback: (res: {
+        hasUpdate: boolean; // 是否有新版本
+    }) =&gt; void): void;
+    /*
+        监听小程序有版本更新事件。客户端主动触发下载（无需开发者触发），下载成功后回调
+    */
+    onUpdateReady(callback: () =&gt; void): void;
+    /*
+        监听小程序更新失败事件。小程序有新版本，客户端主动触发下载
+        （无需开发者触发），下载失败（可能是网络原因等）后回调
+    */
+    onUpdateFailed(callback: () =&gt; void): void;
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>生命周期</td><td></td><td></td></tr>
+            <tr class="warnFont">
+                <td>onShow(showCallback: () =&gt; void)</td>
+                <td>
+                    <pre class="redFont"><code class="language-typescript">
+onShow(showCallback: ({
     scene: string;
     query: any;
-    shareTicket: string</pre>}
-                    ) => void)
+    shareTicket: string
+}) =&gt; void)
+                    </code></pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>offShow(showCallback: function)</td>
                 <td>offShow(showCallback: function)</td>
+                <td></td>
             </tr>
-            <tr><td>onHide(hideCallback: () => void)</td><td>onHide(hideCallback: () => void)</td></tr>
+            <tr><td>onHide(hideCallback: () =&gt; void)</td><td>onHide(hideCallback: () =&gt; void)</td><td></td></tr>
             <tr>
                 <td>offHide(hideCallback: function)</td><td>offHide(hideCallback: function)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>LaunchOption getLaunchOptionsSync()</td>
                 <td>LaunchOption getLaunchOptionsSync()</td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>LaunchOption: undefined | string | JSON</td>
@@ -210,57 +466,62 @@ void openSystemBluetoothSetting({
     shareTicket: string;</pre>
                     }
                 </td>
+                <td></td>
             </tr>
             <tr class="warnFont">
                 <td>
                     exitApplication({<pre>
     <span class="redFont">data: string | Object,</span>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     exitMiniProgram({<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>应用级事件</td><td></td></tr>
+            <tr class="type" ><td>应用级事件</td><td></td><td></td></tr>
             <tr>
-                <td>onError(({message: string, stack: string})=>void)</td>
-                <td>onError(({message: string, stack: string})=>void)</td>
+                <td>onError(({message: string, stack: string})=&gt;void)</td>
+                <td>onError(({message: string, stack: string})=&gt;void)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>offError(function)</td>
                 <td>offError(function)</td>
+                <td></td>
             </tr>
-            <tr><td>onAudioInterruptionBegin(() => void)</td><td>onAudioInterruptionBegin(() => void)</td></tr>
-            <tr><td>onAudioInterruptionEnd(() => void)</td><td>onAudioInterruptionEnd(() => viod)</td></tr>
-            <tr><td>offAudioInterruptionBegin(function)</td><td>offAudioInterruptionBegin(function)</td></tr>
-            <tr><td>offAudioInterruptionEnd(function)</td><td>offAudioInterruptionEnd(function)</td></tr>
+            <tr><td>onAudioInterruptionBegin(() =&gt; void)</td><td>onAudioInterruptionBegin(() =&gt; void)</td><td></td></tr>
+            <tr><td>onAudioInterruptionEnd(() =&gt; void)</td><td>onAudioInterruptionEnd(() =&gt; viod)</td><td></td></tr>
+            <tr><td>offAudioInterruptionBegin(function)</td><td>offAudioInterruptionBegin(function)</td><td></td></tr>
+            <tr><td>offAudioInterruptionEnd(function)</td><td>offAudioInterruptionEnd(function)</td><td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>触摸事件</td><td></td></tr>
+            <tr class="type" ><td>触摸事件</td><td></td><td></td></tr>
             <tr>
                 <td>
-                    onTouchStart((event: TouchEvent) => void)
+                    onTouchStart((event: TouchEvent) =&gt; void)
                 </td>
                 <td>
-                    onTouchStart((event: TouchEvent) => void)
+                    onTouchStart((event: TouchEvent) =&gt; void)
                 </td>
+                <td></td>
             </tr>
-            <tr><td>onTouchMove((event: TouchEvent) => void)</td><td>onTouchMove((event: TouchEvent) => void)</td></tr>
-            <tr><td>onTouchEnd((event: TouchEvent) => void)</td><td>onTouchEnd((event: TouchEvent) => void)</td></tr>
-            <tr><td>onTouchCancel((event: TouchEvent) => void)</td><td>onTouchCancel((event: TouchEvent) => void)</td></tr>
-            <tr><td>offTouchStart(function)</td><td>offTouchStart(function)</td></tr>
-            <tr><td>offTouchMove(function)</td><td>offTouchMove(function)</td></tr>
-            <tr><td>offTouchEnd(function)</td><td>offTouchEnd(function)</td></tr>
-            <tr><td>offTouchCancel(function)</td><td>offTouchCancel(function)</td></tr>
+            <tr><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>offTouchStart(function)</td><td>offTouchStart(function)</td><td></td></tr>
+            <tr><td>offTouchMove(function)</td><td>offTouchMove(function)</td><td></td></tr>
+            <tr><td>offTouchEnd(function)</td><td>offTouchEnd(function)</td><td></td></tr>
+            <tr><td>offTouchCancel(function)</td><td>offTouchCancel(function)</td><td></td></tr>
             <tr>
                 <td>
                     TouchEvent {<pre>
@@ -280,41 +541,44 @@ void openSystemBluetoothSetting({
 
             <!-- type -->
             <tr class="type" ><td>性能</td><td></td></tr>
-            <tr><td>Performance getPerformance()</td><td>Performance getPerformance()</td></tr>
-            <tr><td>Performance{ now: () => number }</td><td>Performance{ now: () => number }</td></tr>
-            <tr><td>triggerGC()</td><td>triggerGC()</td></tr>
+            <tr><td>Performance getPerformance()</td><td>Performance getPerformance()</td><td></td></tr>
+            <tr><td>Performance{ now: () =&gt; number }</td><td>Performance{ now: () =&gt; number }</td><td></td></tr>
+            <tr><td>triggerGC()</td><td>triggerGC()</td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
                     <pre>onMemoryWarning(callback: (res: { level: number }) =&gt; void)</pre>
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
                     <pre>void markScene(sceneId: number)</pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>分包加载</td><td></td></tr>
+            <tr class="type" ><td>分包加载</td><td></td><td></td></tr>
             <tr>
                 <td>
                     LoadSubpackageTask loadSubpackage({<pre>
     name: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     LoadSubpackageTask loadSubpackage({<pre>
     name: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -323,7 +587,7 @@ void openSystemBluetoothSetting({
         progress: number,
         totalBytesWritten: number,
         totalBytesExpectedToWrite: number,
-    }) => void</pre>
+    }) =&gt; void</pre>
                     }
                 </td>
                 <td>
@@ -332,7 +596,7 @@ void openSystemBluetoothSetting({
         progress: number,
         totalBytesWritten: number,
         totalBytesExpectedToWrite: number,
-    }) => void</pre>
+    }) =&gt; void</pre>
                     }
                 </td>
 
@@ -342,74 +606,47 @@ void openSystemBluetoothSetting({
                 <td>
                     setEnableDebug: ({<pre>
         enableDebug: boolean,
-        success?: () => void,
-        fail?: () => void,
-        complete?: () => void</pre>
-                    }) => void
+        success?: () =&gt; void,
+        fail?: () =&gt; void,
+        complete?: () =&gt; void</pre>
+                    }) =&gt; void
                 </td>
                 <td>
                     setEnableDebug: ({<pre>
         enableDebug: boolean,
-        success?: () => void,
-        fail?: () => void,
-        complete?: () => void</pre>
-                    }) => void
+        success?: () =&gt; void,
+        fail?: () =&gt; void,
+        complete?: () =&gt; void</pre>
+                    }) =&gt; void
                 </td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>console</td><td>getLogManager()</td></tr>
-            <tr class="warnFont" ><td>console.debug()</td><td>LogManager.debug()</td></tr>
-            <tr class="warnFont" ><td>console.info()</td><td>LogManager.info()</td></tr>
-            <tr class="warnFont" ><td>console.log()</td><td>LogManager.log()</td></tr>
-            <tr class="warnFont" ><td>console.warn()</td><td>LogManager.warn()</td></tr>
-            <tr class="redFont" ><td>console.error()</td><td>-</td></tr>
+            <tr class="redFont" ><td>console</td><td>getLogManager()</td><td></td></tr>
+            <tr class="warnFont" ><td>console.debug()</td><td>LogManager.debug()</td><td></td></tr>
+            <tr class="warnFont" ><td>console.info()</td><td>LogManager.info()</td><td></td></tr>
+            <tr class="warnFont" ><td>console.log()</td><td>LogManager.log()</td><td></td></tr>
+            <tr class="warnFont" ><td>console.warn()</td><td>LogManager.warn()</td><td></td></tr>
+            <tr class="redFont" ><td>console.error()</td><td>-</td><td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>定时器</td><td></td></tr>
+            <tr class="type" ><td>定时器</td><td></td><td></td></tr>
             <tr>
-                <td>setTimeout: ((...) => void, delay: number, ...) => timeoutID: number</td>
-                <td>setTimeout: ((...) => void, delay: number, ...) => timeoutID: number</td>
+                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
+                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
             <tr>
-                <td>setInterval: ((...) => void, delay: number, ...) => intervalID: number</td>
-                <td>setInterval: ((...) => void, delay: number, ...) => intervalID: number</td>
+                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
+                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
             </tr>
-            <tr><td>void clearTimeout(timeoutID)</td><td>void clearTimeout(timeoutID)</td></tr>
-            <tr><td>void clearInterval(intervalID)</td><td>void clearInterval(intervalID)</td></tr>
-
-            <!-- type -->
-            <tr class="type" ><td>更新</td><td></td></tr>
-            <tr class="redFont">
-                <td>-</td>
-                <td>
-                    <pre>
-    function getUpdateManager(): UpdateManager {
-        /**
-        * 应用更新包并重启
-        */
-        applyUpdate(): void;
-        /**
-        * 监听检查更新结果回调
-        */
-        onCheckForUpdate(callback: () => void): void;
-        /**
-        * 监听更新包下载成功回调
-        */
-        onUpdateReady(callback: () => void): void;
-        /**
-        * 监听更新包下载失败回调
-        */
-        onUpdateFailed(callback: () => void): void;
-    }
-                    </pre>
-                </td>
-            </tr>
+            <tr><td>void clearTimeout(timeoutID)</td><td>void clearTimeout(timeoutID)</td><td></td></tr>
+            <tr><td>void clearInterval(intervalID)</td><td>void clearInterval(intervalID)</td><td></td></tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>渲染</span></td><td></td></tr>
+            <tr class="module" ><td><span>渲染</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>画布</td><td></td></tr>
-            <tr><td>Canvas createCanvas()</td><td>Canvas createCanvas()</td></tr>
-            <tr><td>Canvas.width: number</td><td>Canvas.width: number</td></tr>
-            <tr><td>Canvas.height: number</td><td>Canvas.height: number</td></tr>
+            <tr class="type" ><td>画布</td><td></td><td></td></tr>
+            <tr><td>Canvas createCanvas()</td><td>Canvas createCanvas()</td><td></td></tr>
+            <tr><td>Canvas.width: number</td><td>Canvas.width: number</td><td></td></tr>
+            <tr><td>Canvas.height: number</td><td>Canvas.height: number</td><td></td></tr>
             <tr>
                 <td>
                     RenderingContext Canvas.getContext(<pre>
@@ -438,10 +675,12 @@ void openSystemBluetoothSetting({
     }</pre>
                     )
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>string Canvas.toDataURL(<span class="redFont">type?: string, encoderOptions?: string</span>)</td>
                 <td>string Canvas.toDataURL()</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -454,9 +693,9 @@ void openSystemBluetoothSetting({
     destHeight?: number,
     fileType?: string,
     quality?: number,
-    success?: (res: { tempFilePath: string }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { tempFilePath: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -469,11 +708,12 @@ void openSystemBluetoothSetting({
     destHeight?: number,
     fileType?: string,
     quality?: number,
-    success?: (res: { tempFilePath: string }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { tempFilePath: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -500,17 +740,18 @@ void openSystemBluetoothSetting({
     quality?: number</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>画布</td><td></td></tr>
-            <tr><td>void setPreferredFramesPerSecond(fps: number)</td><td>void setPreferredFramesPerSecond(fps: number)</td></tr>
-            <tr><td>requestAnimationFrame: (() => void) => rafID: number</td><td>requestAnimationFrame: (() => void) => rafID: number</td></tr>
-            <tr><td>void cancelAnimationFrame(rafID: number)</td><td>void cancelAnimationFrame(rafID: number)</td></tr>
+            <tr class="type" ><td>画布</td><td></td><td></td></tr>
+            <tr><td>void setPreferredFramesPerSecond(fps: number)</td><td>void setPreferredFramesPerSecond(fps: number)</td><td></td></tr>
+            <tr><td>requestAnimationFrame: (() =&gt; void) =&gt; rafID: number</td><td>requestAnimationFrame: (() =&gt; void) =&gt; rafID: number</td><td></td></tr>
+            <tr><td>void cancelAnimationFrame(rafID: number)</td><td>void cancelAnimationFrame(rafID: number)</td><td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>字体</td><td></td></tr>
-            <tr><td>string loadFont(path: string)</td><td>string loadFont(path: string)</td></tr>
+            <tr class="type" ><td>字体</td><td></td><td></td></tr>
+            <tr><td>string loadFont(path: string)</td><td>string loadFont(path: string)</td><td></td></tr>
             <tr>
                 <td>
                     number getTextLineHeight({<pre>
@@ -519,9 +760,9 @@ void openSystemBluetoothSetting({
     fontSize?: number,
     fontFamily: string,
     text: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -531,24 +772,25 @@ void openSystemBluetoothSetting({
     fontSize?: number,
     fontFamily: string,
     text: string,
-    success?: (<span class="redFont">lineHeight: number</span>) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (<span class="redFont">lineHeight: number</span>) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>图片</td><td></td></tr>
-            <tr><td>Image createImage()</td><td>Image createImage()</td></tr>
+            <tr class="type" ><td>图片</td><td></td><td></td></tr>
+            <tr><td>Image createImage()</td><td>Image createImage()</td><td></td></tr>
             <tr>
                 <td>
                     Image {<pre>
     src: string,
     width: number,
     height: number,
-    onload: () => void,
-    onerror: (e?: any) => void,</pre>
+    onload: () =&gt; void,
+    onerror: (e?: any) =&gt; void,</pre>
                     }
                 </td>
                 <td>
@@ -556,33 +798,35 @@ void openSystemBluetoothSetting({
     src: string,
     width: number,
     height: number,
-    onload: () => void,
-    onerror: (e?: any) => void,</pre>
+    onload: () =&gt; void,
+    onerror: (e?: any) =&gt; void,</pre>
                     }
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>界面</span></td><td></td></tr>
+            <tr class="module" ><td><span>界面</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>键盘</td><td></td></tr>
+            <tr class="type" ><td>键盘</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void updateKeyboard({<pre>
     value: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void updateKeyboard({<pre>
     value: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -592,9 +836,9 @@ void openSystemBluetoothSetting({
     multiple?: boolean,
     confirmHold?: boolean,
     confirmType?: "send" | "search" | "next" | "go" | "done",
-    <span class="redFont">success?: () => void,
-    fail?: () => void,
-    complete?: () => void</span></pre>
+    <span class="redFont">success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</span></pre>
                     })
                 </td>
                 <td>
@@ -606,33 +850,35 @@ void openSystemBluetoothSetting({
     confirmType?: "send" | "search" | "next" | "go" | "done"</pre>
                     })
                 </td>
+                <td></td>
             </tr>
-            <tr><td>void onKeyboardInput( (value: string) => void )</td><td>void onKeyboardInput( (value: string) => void )</td></tr>
-            <tr><td>void onKeyboardConfirm( (value: string) => void )</td><td>void onKeyboardConfirm( (value: string) => void )</td></tr>
-            <tr><td>void onKeyboardConfirm( (value: string) => void )</td><td>void onKeyboardConfirm( (value: string) => void )</td></tr>
-            <tr><td>void onKeyboardComplete( (value: string) => void )</td><td>void onKeyboardComplete( (value: string) => void )</td></tr>
-            <tr><td>void offKeyboardInput(function)</td><td>void offKeyboardInput(function)</td></tr>
-            <tr><td>void offKeyboardConfirm(function)</td><td>void offKeyboardConfirm(function)</td></tr>
-            <tr><td>void offKeyboardComplete(function)</td><td>void offKeyboardComplete(function)</td></tr>
+            <tr><td>void onKeyboardInput( (value: string) =&gt; void )</td><td>void onKeyboardInput( (value: string) =&gt; void )</td><td></td></tr>
+            <tr><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td></td></tr>
+            <tr><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td></td></tr>
+            <tr><td>void onKeyboardComplete( (value: string) =&gt; void )</td><td>void onKeyboardComplete( (value: string) =&gt; void )</td><td></td></tr>
+            <tr><td>void offKeyboardInput(function)</td><td>void offKeyboardInput(function)</td><td></td></tr>
+            <tr><td>void offKeyboardConfirm(function)</td><td>void offKeyboardConfirm(function)</td><td></td></tr>
+            <tr><td>void offKeyboardComplete(function)</td><td>void offKeyboardComplete(function)</td><td></td></tr>
             <tr>
                 <td>
                     void hideKeyboard({<pre class="redFont">
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td>void hideKeyboard()</td></tr>
+                <td>void hideKeyboard()</td>
+                <td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>窗口</td><td></td></tr>
+            <tr class="type" ><td>窗口</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void onWindowResize(<pre>
     windowResizeCallback: (
         windowWidth: number,
         windowHeight: number
-    ) => void</pre>
+    ) =&gt; void</pre>
                     )
                 </td>
                 <td>
@@ -640,24 +886,26 @@ void openSystemBluetoothSetting({
     windowResizeCallback: (
         windowWidth: number,
         windowHeight: number
-    ) => void</pre>
+    ) =&gt; void</pre>
                     )
                 </td>
+                <td></td>
             </tr>
-            <tr><td>void offWindowResize(windowResizeCallback: function)</td><td>offWindowResize(windowResizeCallback: function)</td></tr>
+            <tr><td>void offWindowResize(windowResizeCallback: function)</td><td>offWindowResize(windowResizeCallback: function)</td><td></td></tr>
 
             <!-- type -->
-            <tr class="type"><td>菜单</td><td></td></tr>
+            <tr class="type"><td>菜单</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
-                    getMenuButtonBoundingClientRect: () => {<pre>
+                    getMenuButtonBoundingClientRect: () =&gt; {<pre>
     left: number;
     top: number;
     width: number;
     height: number</pre>
                     }
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>-</td>
@@ -667,12 +915,13 @@ void openSystemBluetoothSetting({
     success?: () =&gt; void;
     fail?: () =&gt; void;
     complete?: () =&gt; void;</pre>
-                    }) => void
+                    }) =&gt; void
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td>交互</td><td></td></tr>
+            <tr class="type"><td>交互</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -681,21 +930,23 @@ void openSystemBluetoothSetting({
     icon?: "success" | "loading";
     image?: string;
     duration?: number;
-    success?: () => void;
-    fail?: () => void;
-    complete?: () => void;</pre>
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;</pre>
                     }): void
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
                     hideToast(cb?: {<pre>
-    success?: () => void;
-    fail?: () => void;
-    complete?: () => void;</pre>
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;</pre>
                     }): void
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -733,11 +984,12 @@ void openSystemBluetoothSetting({
     success?: ((res: {
         confirm?: boolean | undefined;
         cancel?: boolean | undefined
-    }) => void) | undefined;
-    fail?: (() => void) | undefined;
-    complete?: (() => void) | undefined;</pre>
+    }) =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;</pre>
                     }): void;
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -752,22 +1004,24 @@ void openSystemBluetoothSetting({
     * 是否显示透明蒙层
     */
     mask?: boolean | undefined;
-    success?: (() => void) | undefined;
-    fail?: (() => void) | undefined;
-    complete?: (() => void) | undefined;</pre>
+    success?: (() =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;</pre>
                     }): void
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
                 <td>-</td>
                 <td>
                     hideLoading(cb?: {<pre>
-    success?: () => void;
-    fail?: () => void;
-    complete?: () => void;</pre>
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;</pre>
                     }): void
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -782,15 +1036,16 @@ void openSystemBluetoothSetting({
     * 按钮的文字颜色, 默认值#000000
     */
     itemColor?: string | undefined;
-    success?: (() => void) | undefined;
-    fail?: (() => void) | undefined;
-    complete?: (() => void) | undefined;</pre>
+    success?: (() =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;</pre>
                     }): void;
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td>状态栏</td><td></td></tr>
+            <tr class="type"><td>状态栏</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -801,18 +1056,19 @@ void openSystemBluetoothSetting({
      */
     function setStatusBarStyle(param: {
         style: "white" | "black";
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>网络</span></td><td></td></tr>
+            <tr class="module" ><td><span>网络</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>网络请求</td><td></td></tr>
+            <tr class="type" ><td>网络请求</td><td></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/XMLHttpRequest">XMLHttpRequest Web 标准</a> 适配过 wx.Request
@@ -834,15 +1090,16 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
         data: any,
         statusCode: number,
         header: Object
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>下载</td><td></td></tr>
+            <tr class="type" ><td>下载</td><td></td><td></td></tr>
             <tr>
                 <td>
                     DownloadTask downloadFile({<pre>
@@ -853,9 +1110,9 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     success?: (res: {
         tempFilePath: string;
         <span class="redFont">filePath?: string;</span>
-        statusCode: number }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+        statusCode: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -867,42 +1124,45 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     success?: (res: {
         tempFilePath: string;
 
-        statusCode: number }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+        statusCode: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
-            <tr><td>void DownloadTask.abort()</td><td>void DownloadTask.abort()</td></tr>
+            <tr><td>void DownloadTask.abort()</td><td>void DownloadTask.abort()</td><td></td></tr>
             <tr>
                 <td>
                     void DownloadTask.onProgressUpdate(progressupdateCallback: ({<pre>
     pprogress: number,
     totalBytesWritten: number,
     totalBytesExpectedToWrite: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void DownloadTask.onProgressUpdate(({<pre>
     pprogress: number,
     totalBytesWritten: number,
     totalBytesExpectedToWrite: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>void DownloadTask.offProgressUpdate( progressupdateCallback: function)</td><td>-</td></tr>
+            <tr class="redFont" ><td>void DownloadTask.offProgressUpdate( progressupdateCallback: function)</td><td>-</td><td></td></tr>
             <tr class="redFont" >
                 <td>
                     void DownloadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
     header: Object</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>void DownloadTask.offHeadersReceived( headersReceivedCallback: function )</td><td>-</td></tr>
+            <tr class="redFont" ><td>void DownloadTask.offHeadersReceived( headersReceivedCallback: function )</td><td>-</td><td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>上传</td><td></td></tr>
+            <tr class="type" ><td>上传</td><td></td><td></td></tr>
             <tr>
                 <td>
                     UploadTask uploadFile({<pre>
@@ -915,9 +1175,9 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     success?: (res: {
         data: string,
         statusCode: number
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -931,48 +1191,53 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     success?: (res: {
         data: string,
         statusCode: number
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
-            <tr><td>void UploadTask.abort()</td><td>void UploadTask.abort()</td></tr>
+            <tr><td>void UploadTask.abort()</td><td>void UploadTask.abort()</td><td></td></tr>
             <tr>
                 <td>
                     void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
     progress: number,
     totalBytesWritten: number,
     totalBytesExpectedToWrite: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
     progress: number,
     totalBytesWritten: number,
     totalBytesExpectedToWrite: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>void UploadTask.offProgressUpdate( progressUpdateCallback: function )</td>
                 <td>-</td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>
                     void UploadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
     header: Object</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>void UploadTask.offHeadersReceived( headersReceivedCallback: function )</td>
                 <td>-</td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>WebSocket</td><td></td></tr>
+            <tr class="type" ><td>WebSocket</td><td></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket">Web 标准</a> 适配过 wx.WebSocket
@@ -994,15 +1259,16 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
     header?: Object,
     method?: "GET" | "HEAD" | "POST" | "PUT" | "DELETE" |
              "TRACE" | "CONNECT",
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>UDP 通信</td><td></td></tr>
+            <tr class="type" ><td>UDP 通信</td><td></td><td></td></tr>
             <tr class="warnFont">
                 <td>
                     UDPSocket createUDPSocket({<pre>
@@ -1011,12 +1277,14 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
                     })
                 </td>
                 <td>UDPSocket createUDPSocket()</td>
+                <td></td>
             </tr>
             <tr>
-                <td>UDPSocket.bind: (port?: number) => port: number</td>
-                <td>UDPSocket.bind: (port?: number) => port: number</td>
+                <td>UDPSocket.bind: (port?: number) =&gt; port: number</td>
+                <td>UDPSocket.bind: (port?: number) =&gt; port: number</td>
+                <td></td>
             </tr>
-            <tr><td>void UDPSocket.close()</td><td>void UDPSocket.close()</td></tr>
+            <tr><td>void UDPSocket.close()</td><td>void UDPSocket.close()</td><td></td></tr>
             <tr class="redFont" >
                 <td>
                     void UDPSocket.connect({<pre>
@@ -1025,40 +1293,47 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
                     })
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void UDPSocket.onClose( closeCallback: () => void )</td>
-                <td>void UDPSocket.onClose( closeCallback: () => void )</td>
+                <td>void UDPSocket.onClose( closeCallback: () =&gt; void )</td>
+                <td>void UDPSocket.onClose( closeCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void UDPSocket.offClose( closeCallback: function )</td>
                 <td>void UDPSocket.offClose( closeCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void UDPSocket.onError(errorCallback: (error: {<pre>
     <span class="redFont">code: number,</span>
     errMsg: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void UDPSocket.onError(errorCallback: (error: {<pre>
 
     errMsg: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void UDPSocket.offError(errorCallback: function)</td>
                 <td>void UDPSocket.offError(errorCallback: function)</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void UDPSocket.onListening( listeningCallback: () => void )</td>
-                <td>void UDPSocket.onListening( listeningCallback: () => void )</td>
+                <td>void UDPSocket.onListening( listeningCallback: () =&gt; void )</td>
+                <td>void UDPSocket.onListening( listeningCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void UDPSocket.offListening( listeningCallback: function )</td>
                 <td>void UDPSocket.offListening( listeningCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -1075,7 +1350,7 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
         port: number,
         family: "IPv4" | "IPv6"
     }</span></pre>
-                    }) => void )
+                    }) =&gt; void )
                 </td>
                 <td>
                     void UDPSocket.onMessage( messageCallback: ({<pre>
@@ -1091,12 +1366,14 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
 
 
     }</pre>
-                    }) => void )
+                    }) =&gt; void )
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void UDPSocket.offMessage( messageCallback: function )</td>
                 <td>void UDPSocket.offMessage( messageCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -1117,8 +1394,9 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
     length?: number</pre>
                     })
                 </td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>void UDPSocket.setTTL( ttl: number )</td><td>-</td></tr>
+            <tr class="redFont" ><td>void UDPSocket.setTTL( ttl: number )</td><td>-</td><td></td></tr>
             <tr class="redFont" >
                 <td>
                     void UDPSocket.write({<pre>
@@ -1135,12 +1413,13 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
                     </pre>
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>数据缓存</span></td><td></td></tr>
+            <tr class="module" ><td><span>数据缓存</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>localStorage</td><td></td></tr>
+            <tr class="type" ><td>localStorage</td><td></td><td></td></tr>
             <tr class="warnFont" >
                 <td>
                     <a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage/LocalStorage">Web 标准</a> 适配过 wx.stroage
@@ -1153,18 +1432,18 @@ localStorage.limitSize      存储字符的最大数量, 默认 `10MB`
                 <td>
                     <pre>
 void clearStorage({
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })
 
 void clearStorageSync()
 
 void getStorage({
     key: string,
-    success?: (res: { data: any }) => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: (res: { data: any }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })
 
 void getStorageSync( key: string )
@@ -1173,9 +1452,9 @@ void getStorageInfo( ({
     keys: string[],
     currentSize: number,
     limitSize: number
-}) => void )
+}) =&gt; void )
 
-getStorageInfoSync: () => {
+getStorageInfoSync: () =&gt; {
     keys: string[],
     currentSize: number,
     limitSize: number
@@ -1183,9 +1462,9 @@ getStorageInfoSync: () => {
 
 void removeStorage({
     key: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })
 
 void removeStorageSync(key: string)
@@ -1193,37 +1472,40 @@ void removeStorageSync(key: string)
 void setStorage({
     key: string,
     data: any,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })
 
 void setStorageSync(key: string, data: any)
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>媒体</span></td><td></td></tr>
+            <tr class="module" ><td><span>媒体</span></td><td></td><td></td></tr>
 
             <!-- type -->
-            <tr class="type" ><td>音频</td><td></td></tr>
+            <tr class="type" ><td>音频</td><td></td><td></td></tr>
             <tr class="redFont" >
                 <td>
                     void setInnerAudioOption({<pre>
     mixWithOther?: boolean,
     obeyMuteSwitch?: boolean,
     speakerOn?: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
             <tr>
                 <td>InnerAudioContext createInnerAudioContext()</td>
                 <td>InnerAudioContext createInnerAudioContext()</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -1255,98 +1537,120 @@ void setStorageSync(key: string, data: any)
     <span class="redFont">obeyMuteSwitch: boolean</span></pre>
                     }
                 </td>
+                <td></td>
             </tr>
-            <tr><td>void InnerAudioContext.play()</td><td>void InnerAudioContext.play()</td></tr>
-            <tr><td>void InnerAudioContext.pause()</td><td>void InnerAudioContext.pause()</td></tr>
-            <tr><td>void InnerAudioContext.stop()</td><td>void InnerAudioContext.stop()</td></tr>
+            <tr><td>void InnerAudioContext.play()</td><td>void InnerAudioContext.play()</td><td></td></tr>
+            <tr><td>void InnerAudioContext.pause()</td><td>void InnerAudioContext.pause()</td><td></td></tr>
+            <tr><td>void InnerAudioContext.stop()</td><td>void InnerAudioContext.stop()</td><td></td></tr>
             <tr>
                 <td>void InnerAudioContext.seek(position: number)</td>
                 <td>void InnerAudioContext.seek(position: number)</td>
+                <td></td>
             </tr>
-            <tr><td>void InnerAudioContext.destroy()</td><td>void InnerAudioContext.destroy()</td></tr>
+            <tr><td>void InnerAudioContext.destroy()</td><td>void InnerAudioContext.destroy()</td><td></td></tr>
             <tr>
-                <td>void InnerAudioContext.onCanplay( canplayCallback: () => void )</td>
-                <td>void InnerAudioContext.onCanplay( canplayCallback: () => void )</td>
+                <td>void InnerAudioContext.onCanplay( canplayCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onCanplay( canplayCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offCanplay( canplayCallback: function )</td>
                 <td>void InnerAudioContext.offCanplay( canplayCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onPlay( playCallback: () => void )</td>
-                <td>void InnerAudioContext.onPlay( playCallback: () => void )</td>
+                <td>void InnerAudioContext.onPlay( playCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onPlay( playCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offPlay( playCallback: function )</td>
                 <td>void InnerAudioContext.offPlay( playCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onPause( pauseCallback: () => void )</td>
-                <td>void InnerAudioContext.onPause( pauseCallback: () => void )</td>
+                <td>void InnerAudioContext.onPause( pauseCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onPause( pauseCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offPause( pauseCallback: function )</td>
                 <td>InnerAudioContext.offPause( pauseCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onStop( stopCallback: () => void )</td>
-                <td>void InnerAudioContext.onStop( stopCallback: () => void )</td>
+                <td>void InnerAudioContext.onStop( stopCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onStop( stopCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offStop( stopCallback: function )</td>
                 <td>void InnerAudioContext.offStop( stopCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onEnded( endedCallback: () => void )</td>
-                <td>void InnerAudioContext.onEnded( endedCallback: () => void )</td>
+                <td>void InnerAudioContext.onEnded( endedCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onEnded( endedCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offEnded( endedCallback: function )</td>
                 <td>void InnerAudioContext.offEnded( endedCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () => void )</td>
-                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () => void )</td>
+                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onTimeUpdate( timeUpdateCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offTimeUpdate( timeUpdateCallback: function )</td>
                 <td>void InnerAudioContext.offTimeUpdate( timeUpdateCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onError( errorCallback: () => void )</td>
-                <td>void InnerAudioContext.onError( errorCallback: () => void )</td>
+                <td>void InnerAudioContext.onError( errorCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onError( errorCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offError( errorCallback: function )</td>
                 <td>void InnerAudioContext.offError( errorCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onWaiting( waitingCallback: () => void )</td>
-                <td>void InnerAudioContext.onWaiting( waitingCallback: () => void )</td>
+                <td>void InnerAudioContext.onWaiting( waitingCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onWaiting( waitingCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offWaiting( waitingCallback: function )</td>
                 <td>void InnerAudioContext.offWaiting( waitingCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onSeeking( seekingCallback: () => void )</td>
-                <td>void InnerAudioContext.onSeeking( seekingCallback: () => void )</td>
+                <td>void InnerAudioContext.onSeeking( seekingCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onSeeking( seekingCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offSeeking( seekingCallback: function )</td>
                 <td>void InnerAudioContext.offSeeking( seekingCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void InnerAudioContext.onSeeked( seekedCallback: () => void )</td>
-                <td>void InnerAudioContext.onSeeked( seekedCallback: () => void )</td>
+                <td>void InnerAudioContext.onSeeked( seekedCallback: () =&gt; void )</td>
+                <td>void InnerAudioContext.onSeeked( seekedCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void InnerAudioContext.offSeeked( seekedCallback: function )</td>
                 <td>void InnerAudioContext.offSeeked( seekedCallback: function )</td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>图片</td><td></td></tr>
+            <tr class="type" ><td>图片</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -1369,9 +1673,9 @@ void setStorageSync(key: string, data: any)
             tempFilePaths: readonly string[];
             tempFiles: readonly
             ImageFile[]
-        }) => void;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        }) =&gt; void;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 预览图片, 调用之后会在新打开的页面中全屏预览传入的图片,
@@ -1386,9 +1690,9 @@ void setStorageSync(key: string, data: any)
          * 当前显示图片的链接, 默认为urls的第一张
          */
         current?: string | undefined;
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 保存图片到系统相册。需要用户授权 scope.writePhotosAlbum
@@ -1398,16 +1702,17 @@ void setStorageSync(key: string, data: any)
          * 图片文件路径, 可以是临时文件路径也可以是永久文件路径, 不支持网络图片路径
          */
         filePath: string;
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>录音</td><td></td></tr>
+            <tr class="type" ><td>录音</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -1418,16 +1723,17 @@ void setStorageSync(key: string, data: any)
             "mic" | "camcorder"
         */
         audioSources: string[]
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
-                    getRecorderManager: () => RecorderManager {<pre>
+                    getRecorderManager: () =&gt; RecorderManager {<pre>
     start: (
         options: {
             duration?: number,
@@ -1440,31 +1746,32 @@ void setStorageSync(key: string, data: any)
             audioSource?: "auto" | "buildInMic" | "headsetMic" |
                           "mic" | "camcorder"
         }
-    ) => void,
+    ) =&gt; void,
 
-    pause: () => void,
-    resume: () => void,
-    stop: () => void,
-    onStart: ( callback: () => void ) => void,
-    onPause: ( callback: () => void ) => void,
+    pause: () =&gt; void,
+    resume: () =&gt; void,
+    stop: () =&gt; void,
+    onStart: ( callback: () =&gt; void ) =&gt; void,
+    onPause: ( callback: () =&gt; void ) =&gt; void,
 
     onStop: ( callback: ( res: {<pre class="redFont">
         tempFilePath: string</pre>
-    }) => void ) => void,
+    }) =&gt; void ) =&gt; void,
 
     onFrameRecorded: ( callback: ( res: {<pre class="redFont">
         frameBuffer: ArrayBuffer,
         isLastFrame: boolean</pre>
-    }) => void ) => void,
+    }) =&gt; void ) =&gt; void,
 
     onError: ( callback: ( res: {<pre class="redFont">
         errMsg: string</pre>
-    }) => void ) => void </pre>}
+    }) =&gt; void ) =&gt; void </pre>}
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td>实时语音</td><td></td></tr>
+            <tr class="type"><td>实时语音</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -1484,6 +1791,7 @@ void setStorageSync(key: string, data: any)
     };</pre>
                     }): void;
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1502,8 +1810,9 @@ void setStorageSync(key: string, data: any)
     * 调用结果 (错误原因)
     */
     errMsg: string;</pre>
-                    }) => void): void;
+                    }) =&gt; void): void;
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1511,6 +1820,7 @@ void setStorageSync(key: string, data: any)
                 <td>
                     function offVoIPChatSpeakersChanged(callback: function): void;
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1535,10 +1845,11 @@ function onVoIPChatMembersChanged(
         * 调用结果 (错误原因)
         */
         errMsg: string;
-    }) => void,
+    }) =&gt; void,
 ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1552,6 +1863,7 @@ function onVoIPChatMembersChanged(
 function offVoIPChatMembersChanged(callback: unknown): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1572,10 +1884,11 @@ function onVoIPChatInterrupted(
         * 调用结果 (错误原因)
         */
         errMsg: string;
-    }) => void,
+    }) =&gt; void,
 ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1588,6 +1901,7 @@ function onVoIPChatInterrupted(
 */
 function offVoIPChatInterrupted(callback: unknown): void;
                 </pre></td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1649,11 +1963,12 @@ function joinVoIPChat(param:{
         */
         muteEarphone?: boolean | undefined;
     };
-    success?: () => void;
-    fail?: () => void;
-    complete?: () => void;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
 }): void;
                 </pre></td>
+                <td></td>
             </tr>
 
             <tr class="redFont">
@@ -1665,10 +1980,11 @@ function joinVoIPChat(param:{
 */
 function exitVoIPChat(callbacks?: types.Callbacks): void;
                 </pre></td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td>相机</td><td></td></tr>
+            <tr class="type"><td>相机</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -1680,10 +1996,10 @@ function exitVoIPChat(callbacks?: types.Callbacks): void;
     devicePosition?: "front" | "back" | undefined;
     flash?: "auto" | "on" | "off" | undefined;
     size?: "small" | "medium" | "large" | undefined;
-    success?: () => void;
-    fail?: () => void;
-    complete?: () => void;</pre>
-                    }) => Camera : {<pre>
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;</pre>
+                    }) =&gt; Camera : {<pre>
     x: number;
     y: number;
     width: number;
@@ -1719,13 +2035,13 @@ function exitVoIPChat(callbacks?: types.Callbacks): void;
         tempVideoPath: string;
     }>;
 
-    onAuthCancel(callback: () => void): void;
+    onAuthCancel(callback: () =&gt; void): void;
 
     /**
      * 监听摄像头非正常终止事件, 如退出后台等情况
      * @param callback 回调函数
      */
-    onStop(callback: () => void): void;
+    onStop(callback: () =&gt; void): void;
 
     /**
      * 监听摄像头实时帧数据
@@ -1744,7 +2060,7 @@ function exitVoIPChat(callbacks?: types.Callbacks): void;
              * 图像像素点数据, 一维数组, 每四项表示一个像素点的 rgba
              */
             data: ArrayBuffer;
-        }) => void,
+        }) =&gt; void,
     ): void;
 
     /**
@@ -1763,10 +2079,11 @@ function exitVoIPChat(callbacks?: types.Callbacks): void;
     destroy(): void;</pre>
                     }
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>Video</td><td></td></tr>
+            <tr class="type" ><td>Video</td><td></td><td></td></tr>
             <tr>
                 <td>
                     <pre>
@@ -1819,6 +2136,7 @@ Video {
     controls: true</span>
 }</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -1850,106 +2168,119 @@ Video {
     live?: 0</span></pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
-                <td>void Video.onEnded( endedCallback: () => void )</td>
-                <td>void Video.onEnded( endedCallback: () => void )</td>
+                <td>void Video.onEnded( endedCallback: () =&gt; void )</td>
+                <td>void Video.onEnded( endedCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offEnded( endedCallback: function )</td>
                 <td>void Video.offEnded( endedCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.onError( errorCallback: (res: {<pre class="redFont">
     code: number,
     message: string</pre>
-                }) => void )</td>
+                }) =&gt; void )</td>
                 <td>void Video.onError( errorCallback: (res: {<pre class="redFont">
     errMsg: string</pre>
-                 }) => void )</td>
+                 }) =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offError( errorCallback: function )</td>
                 <td>void Video.offError( errorCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void Video.onPlay( playCallback: () => void )</td>
-                <td>void Video.onPlay( playCallback: () => void )</td>
+                <td>void Video.onPlay( playCallback: () =&gt; void )</td>
+                <td>void Video.onPlay( playCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offPlay( playCallback: function )</td>
                 <td>void Video.offPlay( playCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void Video.onPause( pauseCallback: () => void )</td>
-                <td>void Video.onPause( pauseCallback: () => void )</td>
+                <td>void Video.onPause( pauseCallback: () =&gt; void )</td>
+                <td>void Video.onPause( pauseCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offPause( pauseCallback: function )</td>
                 <td>void Video.offPause( pauseCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.onTimeUpdate( timeUpdateCallback: (res: {<pre>
     position: number;
     duration: number</pre>
-                }) => void )</td>
+                }) =&gt; void )</td>
                 <td>void Video.onTimeUpdate( timeUpdateCallback: (res: {<pre>
     position: number;
     duration: number</pre>
-                }) => void )</td>
+                }) =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offTimeUpdate( timeUpdateCallback: function )</td>
                 <td>void Video.offTimeUpdate( timeUpdateCallback: function )</td>
+                <td></td>
             </tr>
             <tr>
-                <td>void Video.onWaiting( waitingCallback: () => void )</td>
-                <td>void Video.onWaiting( waitingCallback: () => void )</td>
+                <td>void Video.onWaiting( waitingCallback: () =&gt; void )</td>
+                <td>void Video.onWaiting( waitingCallback: () =&gt; void )</td>
+                <td></td>
             </tr>
             <tr>
                 <td>void Video.offWaiting( waitingCallback: function )</td>
                 <td>void Video.offWaiting( waitingCallback: function )</td>
+                <td></td>
             </tr>
-            <tr><td>void Video.destroy()</td><td>void Video.destroy()</td></tr>
-            <tr><td>void Video.play()</td><td>Promise&lt;void&gt; Video.play()</td></tr>
-            <tr><td>void Video.pause()</td><td>Promise&lt;void&gt; Video.pause()</td></tr>
-            <tr><td>void Video.stop()</td><td>Promise&lt;void&gt; Video.stop()</td></tr>
-            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.seek(time: number)</td></tr>
-            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.requestFullScreen(time: number)</td></tr>
-            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.exitFullScreen(time: number)</td></tr>
+            <tr><td>void Video.destroy()</td><td>void Video.destroy()</td><td></td></tr>
+            <tr><td>void Video.play()</td><td>Promise&lt;void&gt; Video.play()</td><td></td></tr>
+            <tr><td>void Video.pause()</td><td>Promise&lt;void&gt; Video.pause()</td><td></td></tr>
+            <tr><td>void Video.stop()</td><td>Promise&lt;void&gt; Video.stop()</td><td></td></tr>
+            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.seek(time: number)</td><td></td></tr>
+            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.requestFullScreen(time: number)</td><td></td></tr>
+            <tr class="redFont" ><td>-</td><td>Promise&lt;void&gt; Video.exitFullScreen(time: number)</td><td></td></tr>
 
 
-            <tr class="redFont" ><td>void Video.onAbort( abortCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offAbort( abortCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onCanplay( canplayCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offCanplay( canplayCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onDuratioffChange( durationChangeCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offDuratioffChange( durationChangeCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onLoadStart( loadStartCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offLoadStart( loadStartCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onLoadedMetadata( loadedMetadataCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offLoadedMetadata( loadedMetadataCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onLoadedData( loadedDataCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offLoadedData( loadedDataCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onPlaying( playingCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offPlaying( playingCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onProgress( progressCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offProgress( progressCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onRateChange( rateChangeCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offRateChange( rateChangeCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onResize( resizeCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offResize( resizeCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onSeeking( seekingCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offSeeking( seekingCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onSeeked( seekedCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offSeeked( seekedCallback: function )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.onVolumeChange( volumeChangeCallback: () => void )</td><td>-</td></tr>
-            <tr class="redFont" ><td>void Video.offVolumeChange( volumeChangeCallback: function )</td><td>-</td></tr>
+            <tr class="redFont" ><td>void Video.onAbort( abortCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offAbort( abortCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onCanplay( canplayCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offCanplay( canplayCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onDuratioffChange( durationChangeCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offDuratioffChange( durationChangeCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onLoadStart( loadStartCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offLoadStart( loadStartCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onLoadedMetadata( loadedMetadataCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offLoadedMetadata( loadedMetadataCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onLoadedData( loadedDataCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offLoadedData( loadedDataCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onPlaying( playingCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offPlaying( playingCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onProgress( progressCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offProgress( progressCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onRateChange( rateChangeCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offRateChange( rateChangeCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onResize( resizeCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offResize( resizeCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onSeeking( seekingCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offSeeking( seekingCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onSeeked( seekedCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offSeeked( seekedCallback: function )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.onVolumeChange( volumeChangeCallback: () =&gt; void )</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>void Video.offVolumeChange( volumeChangeCallback: function )</td><td>-</td><td></td></tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>位置</span></td><td></td></tr>
+            <tr class="module" ><td><span>位置</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>location</td><td></td></tr>
+            <tr class="type" ><td>location</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void getLocation(Object object: {<pre>
@@ -1965,9 +2296,9 @@ Video {
         altitude: number,
         verticalAccuracy: number,
         horizontalAccuracy: number
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -1984,39 +2315,42 @@ Video {
         altitude: number,
         verticalAccuracy: number,
         horizontalAccuracy: number
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>文件系统</span></td><td></td></tr>
+            <tr class="module" ><td><span>文件系统</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>FileSystemManager</td><td></td></tr>
-            <tr><td>FileSystemManager getFileSystemManager()</td><td>FileSystemManager getFileSystemManager()</td></tr>
+            <tr class="type" ><td>FileSystemManager</td><td></td><td></td></tr>
+            <tr><td>FileSystemManager getFileSystemManager()</td><td>FileSystemManager getFileSystemManager()</td><td></td></tr>
             <tr>
                 <td>
                     void FileSystemManager.access(Object object: {<pre>
     path: string,
-    success?: () => void,
-    fail?: (res: { errMsg: string }) => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: (res: { errMsg: string }) =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.access(Object object: {<pre>
     path: string,
-    success?: () => void,
-    fail?: (res: { errMsg: string }) => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: (res: { errMsg: string }) =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.accessSync(string path)</td>
                 <td>void FileSystemManager.accessSync(string path)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2024,9 +2358,9 @@ Video {
     filePath: string,
     data: string | ArrayBuffer,
     encoding?: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -2034,11 +2368,12 @@ Video {
     filePath: string,
     data: string | ArrayBuffer,
     encoding?: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2059,94 +2394,102 @@ void FileSystemManager.appendFileSync(
 )
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.copyFile(Object object: {<pre>
     srcPath: string,
     destPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.copyFile(Object object: {<pre>
     srcPath: string,
     destPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td>
                 <td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.getFileInfo(Object object: {<pre>
     filePath: string,
-    success?: (res: { size: number }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { size: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.getFileInfo(Object object: {<pre>
     filePath: string,
-    success?: (res: { size: number }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { size: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.mkdir(Object object: {<pre>
     dirPath: string,
     recursive?: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.mkdir(Object object: {<pre>
     dirPath: string,
     recursive?: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td>
                 <td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.readdir(Object object: {<pre>
     dirPath: string,
-    success?: (res: { files: string[] }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { files: string[] }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.readdir(Object object: {<pre>
     dirPath: string,
-    success?: (res: { files: string[] }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { files: string[] }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>string[] FileSystemManager.readdirSync(string dirPath)</td>
                 <td>string[] FileSystemManager.readdirSync(string dirPath)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2155,9 +2498,9 @@ void FileSystemManager.appendFileSync(
     encoding?: string,
     position?: number,
     length?: number,
-    success?: (res: { data: string | ArrayBuffer }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { data: string | ArrayBuffer }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -2166,11 +2509,12 @@ void FileSystemManager.appendFileSync(
     encoding?: string,
     position?: number,
     length?: number,
-    success?: (res: { data: string | ArrayBuffer }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { data: string | ArrayBuffer }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2182,74 +2526,80 @@ void FileSystemManager.appendFileSync(
                     )
                     </td>
                 <td>string | ArrayBuffer FileSystemManager.readFileSync(string filePath)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.rename(Object object: {<pre>
     oldPath: string,
     newPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.rename(Object object: {<pre>
     oldPath: string,
     newPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.renameSync(string oldPath, string newPath)</td>
                 <td>void FileSystemManager.renameSync(string oldPath, string newPath)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.rmdir(Object object: {<pre>
     dirPath: string,
     recursive?: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.rmdir(Object object: {<pre>
     dirPath: string,
     recursive?: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td>
                 <td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.saveFile(Object object: {<pre>
     tempFilePath: string,
     filePath: string,
-    success?: (res: { savedFilePath: string }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { savedFilePath: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.saveFile(Object object: {<pre>
     tempFilePath: string,
     filePath: string,
-    success?: (res: { savedFilePath: string }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: (res: { savedFilePath: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2268,6 +2618,7 @@ string FileSystemManager.saveFileSync(
 )
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2283,10 +2634,12 @@ string FileSystemManager.saveFileSync(
     success: function({<span class="redFont">stat: Stats</span>}),
     complete: function</pre>})
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>Stats | Object FileSystemManager.statSync(path: string<span class="redFont">, recursive: boolean</span>)</td>
                 <td>Stats FileSystemManager.statSync(path: string)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2313,49 +2666,53 @@ Stats {
 }
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <tr>
                 <td>
                     void FileSystemManager.unlink(Object object: {<pre>
     filePath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
                     void FileSystemManager.unlink(Object object: {<pre>
     filePath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>void FileSystemManager.unlinkSync(string filePath)</td>
                 <td>void FileSystemManager.unlinkSync(string filePath)</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void FileSystemManager.unzip(Object object: {<pre>
     zipFilePath: string,
     targetPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void FileSystemManager.unzip(Object object: {<pre>
     zipFilePath: string,
     targetPath: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2363,9 +2720,9 @@ Stats {
     filePath: string,
     data: string | ArrayBuffer,
     encoding?: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
@@ -2373,11 +2730,12 @@ Stats {
     filePath: string,
     data: string | ArrayBuffer,
     encoding?: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2394,44 +2752,46 @@ Stats {
     string encoding</pre>
                     )
                     </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>权限</span></td><td></td></tr>
+            <tr class="module" ><td><span>权限</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>authorize</td><td></td></tr>
+            <tr class="type" ><td>authorize</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void authorize(Object object: {<pre>
     scope: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void authorize(Object object: {<pre>
     scope: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>设备</span></td><td></td></tr>
+            <tr class="module" ><td><span>设备</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>电量</td><td></td></tr>
+            <tr class="type" ><td>电量</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void getBatteryInfo(Object object: {<pre>
     success?: (res: {
         level: string,
         isCharging: boolean
-    }) => void,
-    fail?: () => void,
-    complete?: () => void
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
@@ -2439,86 +2799,92 @@ Stats {
     success?: (res: {
         level: string,
         isCharging: boolean
-    }) => void,
-    fail?: () => void,
-    complete?: () => void
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
-                    getBatteryInfoSync: () => BatteryInfo {<pre>
+                    getBatteryInfoSync: () =&gt; BatteryInfo {<pre>
     level: string,
     isCharging: boolean</pre>
                     }
                 </td>
                 <td>
-                    getBatteryInfoSync: () => BatteryInfo {<pre>
+                    getBatteryInfoSync: () =&gt; BatteryInfo {<pre>
     level: string,
     isCharging: boolean</pre>
                     }
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type" ><td>剪切板</td><td></td></tr>
+            <tr class="type" ><td>剪切板</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void setClipboardData(Object object: {<pre>
     data: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void setClipboardData(Object object: {<pre>
     data: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void getClipboardData(Object object: {<pre>
-    success?: (res: { data: string }) => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: (res: { data: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void getClipboardData(Object object: {<pre>
-    success?: (res: { data: string }) => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: (res: { data: string }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type" ><td>网络</td><td></td></tr>
+            <tr class="type" ><td>网络</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void onNetworkStatusChange(callback: (res: {<pre>
     isConnected: boolean,
     networkType: types.NetworkType
-}) => void)</pre>
+}) =&gt; void)</pre>
                 </td>
                 <td>
                     void onNetworkStatusChange(callback: (res: {<pre>
     isConnected: boolean,
     networkType: types.NetworkType
-}) => void)</pre>
+}) =&gt; void)</pre>
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont">
                 <td>
                     void offNetworkStatusChange(callback: (res: {<pre>
     isConnected: boolean,
     networkType: types.NetworkType
-}) => void)</pre>
+}) =&gt; void)</pre>
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2527,9 +2893,9 @@ Stats {
         isConnected: boolean,
         networkType: "wifi" | "2g" | "3g" | "4g" <span class="redFont">| "5g" </span>|
                      "unknown" | "none"
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
@@ -2538,103 +2904,109 @@ Stats {
         isConnected: boolean,
         networkType: "wifi" | "2g" | "3g" | "4g" |
                      "unknown" | "none"
-    }) => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type" ><td>屏幕</td><td></td></tr>
+            <tr class="type" ><td>屏幕</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void setScreenBrightness(Object object: {<pre>
     value: number,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void setScreenBrightness(Object object: {<pre>
     value: number,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void getScreenBrightness(Object object: {<pre>
-    success?: (res: { value: number }) => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: (res: { value: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void getScreenBrightness(Object object: {<pre>
-    success?: (res: { value: number }) => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: (res: { value: number }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void setKeepScreenOn(Object object: {<pre>
     keepScreenOn: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void setKeepScreenOn(Object object: {<pre>
     keepScreenOn: boolean,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>void onUserCaptureScreen((path: string) => void)</td><td>-</td></tr>
+            <tr class="redFont" ><td>void onUserCaptureScreen((path: string) =&gt; void)</td><td>-</td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>加速剂</td><td></td></tr>
+            <tr class="type" ><td>加速剂</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void startAccelerometer(Object object: {<pre>
     interval?: "game" | "ui" | "normal",
     type?: string,
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void startAccelerometer({<pre>
     interval: "game" | "ui" | "normal",
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void</pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void stopAccelerometer(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void stopAccelerometer(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
@@ -2642,79 +3014,85 @@ Stats {
     x: number,
     y: number,
     z: number
-}) => void)</pre>
+}) =&gt; void)</pre>
                 </td>
                 <td>
                     void onAccelerometerChange(callback: (res: {<pre>
     x: number,
     y: number,
     z: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>
                     void offAccelerometerChange(accelerometerChangeCallback: function)
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>罗盘</td><td></td></tr>
+            <tr class="type" ><td>罗盘</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void startCompass(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void startCompass(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void stopCompass(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
                 <td>
                     void stopCompass(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
 })</pre>
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void onCompassChange(compassChangeCallback: (res: {<pre>
     direction: number,
     <span class="redFont">accuracy: number | string</span> </pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void onCompassChange(callback: (res: {<pre>
     direction: number</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>
                     void offCompassChange(compassChangeCallback: function)
                 </td>
                 <td>-</td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>设备方向</td><td></td></tr>
+            <tr class="type" ><td>设备方向</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -2759,7 +3137,7 @@ Stats {
              * 范围值为 [-1*PI/2, PI/2)。右边朝着地球表面转动为正。
              */
             gamma: number;
-        }) => void,
+        }) =&gt; void,
     ): void;
     /**
      * 取消监听设备方向变化事件, 参数为空, 则取消所有的事件监听。
@@ -2768,37 +3146,40 @@ Stats {
     function offDeviceMotionChange(callback?: unknown): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>转屏</td><td></td></tr>
+            <tr class="type" ><td>转屏</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void onDeviceOrientationChange(callback: (res: {<pre>
     value: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void onDeviceOrientationChange(callback: (res: {<pre>
     value: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void offDeviceOrientationChange(callback: (res: {<pre>
     value: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
                 <td>
                     void offDeviceOrientationChange(callback: (res: {<pre>
     value: string</pre>
-                    }) => void)
+                    }) =&gt; void)
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>陀螺仪</td><td></td></tr>
+            <tr class="type" ><td>陀螺仪</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -2840,7 +3221,7 @@ Stats {
              * z 轴的角速度
              */
             z: number;
-        }) => void,
+        }) =&gt; void,
     ): void;
     /**
      * 取消监听陀螺仪数据变化事件。
@@ -2849,45 +3230,48 @@ Stats {
     function offGyroscopeChange(callback: unknown): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>振动</td><td></td></tr>
+            <tr class="type" ><td>振动</td><td></td><td></td></tr>
             <tr>
                 <td>
                     void vibrateShort(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void </pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void </pre>
                     })
                 </td>
                 <td>
                     void vibrateShort(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void </pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void </pre>
                     })
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     void vibrateLong(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void </pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void </pre>
                     })
                 </td>
                 <td>
                     void vibrateLong(Object object: {<pre>
-    success?: () => void,
-    fail?: () => void,
-    complete?: () => void </pre>
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void </pre>
                     })
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>Worker</span></td><td></td></tr>
+            <tr class="module" ><td><span>Worker</span></td><td></td><td></td></tr>
             <tr>
                 <td>Worker createWorker(scriptPath: string)</td>
                 <td>
@@ -2896,34 +3280,36 @@ Stats {
     options?: {useExperimentalWorker?: boolean | undefined}</span></pre>
                     )
                 </td>
+                <td></td>
             </tr>
             <tr>
                 <td>
                     Worker {<pre>
-    onMessage(({ message: <span class="redFont">Object</span>}) => void): void
+    onMessage(({ message: <span class="redFont">Object</span>}) =&gt; void): void
     postMessage(message: <span class="redFont">Object</span>): void
     terminate(): void</pre>
                     }
                 </td>
                 <td>
                     Worker {<pre>
-    onMessage(({ message: <span class="redFont">any</span>}) => void): void
+    onMessage(({ message: <span class="redFont">any</span>}) =&gt; void): void
     postMessage(message: <span class="redFont">any</span>): void
     terminate(): void</pre>
                     }
                 </td>
+                <td></td>
             </tr>
-            <tr class="redFont" ><td>-</td><td>onProcessKilled(callback: function)</td></tr>
+            <tr class="redFont" ><td>-</td><td>onProcessKilled(callback: function)</td><td></td></tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>其它</span></td><td></td></tr>
+            <tr class="module" ><td><span>其它</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>功能状态</td><td></td></tr>
-            <tr class="redFont" ><td>getFeature: (key: string) => number: -1 | 0 | > 0</td><td>-</td></tr>
-            <tr class="redFont" ><td>boolean setFeature(key: string, value: number)</td><td>-</td></tr>
+            <tr class="type" ><td>功能状态</td><td></td><td></td></tr>
+            <tr class="redFont" ><td>getFeature: (key: string) =&gt; number: -1 | 0 | > 0</td><td>-</td><td></td></tr>
+            <tr class="redFont" ><td>boolean setFeature(key: string, value: number)</td><td>-</td><td></td></tr>
 
             <!-- module -->
-            <tr class="module" ><td><span>推荐弹窗</span></td><td></td></tr>
+            <tr class="module" ><td><span>推荐弹窗</span></td><td></td><td></td></tr>
             <tr class="greenFont">
                 <td>-</td>
                 <td>
@@ -3015,12 +3401,13 @@ Stats {
     }): unknown /* GameBanner */; // TODO: GameBanner
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>开放接口</span></td><td></td></tr>
+            <tr class="module"><td><span>开放接口</span></td><td></td><td></td></tr>
             <!-- type -->
-            <tr class="type" ><td>用户信息</td><td></td></tr>
+            <tr class="type" ><td>用户信息</td><td></td><td></td></tr>
             <tr class="redFont" >
                 <td>-</td>
                 <td>
@@ -3045,9 +3432,9 @@ function getUserInfo(param: NewUserInfoParam {
     lang?: "en" | "zh_CN" | "zh_TW" | undefined;
     success?: ((res: {
         data: readonly UserInfo[]
-    }) => void) | undefined;
-    fail?: (() => void) | undefined;
-    complete?: (() => void) | undefined;
+    }) =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
 } || OldUserInfoParam {
     /**
     * 是否带上登录态信息。当 withCredentials 为 true 时,
@@ -3090,9 +3477,9 @@ function getUserInfo(param: NewUserInfoParam {
         */
         iv: string;
         errMsg: string;
-    }) => void;
-    fail?: (() => void) | undefined;
-    complete?: (() => void) | undefined;
+    }) =&gt; void;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
 }): void;
 
 UserInfo {
@@ -3109,6 +3496,7 @@ UserInfo {
 }
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <tr class="redFont" >
                 <td>-</td>
@@ -3140,7 +3528,7 @@ createUserInfoButton: (param: {
     */
     withCredentials?: boolean | undefined;
     lang?: "en" | "zh_CN" | "zh_TW" | undefined;
-}) => UserInfoButton extends CreatedButton {
+}) =&gt; UserInfoButton extends CreatedButton {
     onTap(callback: (res: {
         /**
         * 用户信息对象, 不包含 openid 等敏感信息
@@ -3170,7 +3558,7 @@ createUserInfoButton: (param: {
         */
         iv: string;
         errMsg: string;
-    }) => void): void;
+    }) =&gt; void): void;
 }
 
 declare class CreatedButton {
@@ -3181,16 +3569,17 @@ declare class CreatedButton {
     show(): void;
     hide(): void;
     // res参数会被具体按钮的API定义覆盖为具体信息
-    onTap(callback: (res?: any) => void): void;
-    offTap(callback: (res?: any) => void): void;
+    onTap(callback: (res?: any) =&gt; void): void;
+    offTap(callback: (res?: any) =&gt; void): void;
     destroy(): void;
 }
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>登录</td><td></td></tr>
+            <tr class="type" ><td>登录</td><td></td><td></td></tr>
 
             <tr class="redFont" >
                 <td>-</td>
@@ -3211,6 +3600,7 @@ declare class CreatedButton {
     ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <tr class="redFont" >
@@ -3227,10 +3617,11 @@ declare class CreatedButton {
     function checkSession(cb: types.Callbacks): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td>开放数据</td><td></td></tr>
+            <tr class="type"><td>开放数据</td><td></td><td></td></tr>
             <tr class="redFont" >
                 <td>-</td>
                 <td>
@@ -3245,9 +3636,9 @@ declare class CreatedButton {
         keyList: string[];
         success?: ((res: {
             data: readonly UserGameData[]
-        }) => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        }) =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 获取当前用户托管数据当中对应 key 的数据。该接口只可在开放数据域下使用
@@ -3259,9 +3650,9 @@ declare class CreatedButton {
         keyList: string[];
         success?: ((res: {
             KVDataList: readonly KVData[]
-        }) => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        }) =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
 
     /**
@@ -3288,9 +3679,9 @@ declare class CreatedButton {
         keyList: string[];
         success?: ((res: {
             data: readonly UserGameData[]
-        }) => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        }) =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 删除用户托管数据当中对应 key 的数据。
@@ -3300,9 +3691,9 @@ declare class CreatedButton {
          * 要删除掉 key 列表
          */
         keyList: string[];
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 对用户托管数据进行写数据操作, 允许同时写多组 KV 数据。
@@ -3316,9 +3707,9 @@ declare class CreatedButton {
          * 要修改的 KV 数据列表
          */
         KVDataList: readonly KVData[];
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 监听成功修改好友的互动型托管数据事件, 该接口在游戏主域使用
@@ -3326,7 +3717,7 @@ declare class CreatedButton {
      * wx.modifyFriendInteractiveStorage 传入的 key
      */
     function onInteractiveStorageModified(
-        callback: (key: string) => void
+        callback: (key: string) =&gt; void
     ): void;
     /**
      * 修改好友的互动型托管数据, 该接口只可在开放数据域下使用, 示例代码:
@@ -3411,7 +3802,7 @@ declare class CreatedButton {
          * 默认值false
          */
         quiet?: boolean | undefined;
-        success?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
         fail?:
             | ((res: {
                 /**
@@ -3428,9 +3819,9 @@ declare class CreatedButton {
                  *     -17011    JSServer 校验写操作失败
                  */
                 errCode: number;
-            }) => void)
+            }) =&gt; void)
             | undefined;
-        complete?: (() => void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 获取当前用户互动型托管数据对应 key 的数据
@@ -3498,10 +3889,11 @@ declare class CreatedButton {
     function getSharedCanvas(): Canvas;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td><span>开放数据域</span></td><td></td></tr>
+            <tr class="type"><td><span>开放数据域</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3513,12 +3905,13 @@ declare class CreatedButton {
     /**
      * 监听主域发送的消息
      */
-    function onMessage(callback: (data: any) => void): void;
+    function onMessage(callback: (data: any) =&gt; void): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>意见反馈</span></td><td></td></tr>
+            <tr class="type"><td><span>意见反馈</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3535,14 +3928,15 @@ declare class CreatedButton {
         onTap(
             callback: (res: {
                 errMsg: string;
-            }) => void,
+            }) =&gt; void,
         ): void;
     }
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>设置</span></td><td></td></tr>
+            <tr class="type"><td><span>设置</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3584,9 +3978,10 @@ declare class CreatedButton {
     }>): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>游戏圈</span></td><td></td></tr>
+            <tr class="type"><td><span>游戏圈</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3607,9 +4002,10 @@ declare class CreatedButton {
     }): GameClubButton;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>客服消息</span></td><td></td></tr>
+            <tr class="type"><td><span>客服消息</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3640,15 +4036,16 @@ declare class CreatedButton {
          * 会话内消息卡片图片路径
          */
         sendMessageImg?: string | undefined;
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>微信运动</span></td><td></td></tr>
+            <tr class="type"><td><span>微信运动</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3671,9 +4068,10 @@ declare class CreatedButton {
     ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>卡券</span></td><td></td></tr>
+            <tr class="type"><td><span>卡券</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3754,9 +4152,10 @@ declare class CreatedButton {
     ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
             <!-- type -->
-            <tr class="type"><td><span>微信运动</span></td><td></td></tr>
+            <tr class="type"><td><span>微信运动</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3779,10 +4178,11 @@ declare class CreatedButton {
     ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>第三方平台</span></td><td></td></tr>
+            <tr class="module"><td><span>第三方平台</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3813,10 +4213,11 @@ declare class CreatedButton {
     function getExtConfigSync(): unknown;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>广告</span></td><td></td></tr>
+            <tr class="module"><td><span>广告</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3863,10 +4264,11 @@ declare class CreatedButton {
     function createCustomAd(param: types.CustomAdParam): CustomAd;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>跳转</span></td><td></td></tr>
+            <tr class="module"><td><span>跳转</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3908,10 +4310,11 @@ declare class CreatedButton {
     ): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>游戏对局回放</span></td><td></td></tr>
+            <tr class="module"><td><span>游戏对局回放</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3927,10 +4330,11 @@ declare class CreatedButton {
     function createGameRecorderShareButton(): GameRecorderShareButton;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>防沉迷</span></td><td></td></tr>
+            <tr class="module"><td><span>防沉迷</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3949,17 +4353,18 @@ declare class CreatedButton {
                  * 是否建议用户休息
                  */
                 result: boolean;
-            }) => void)
+            }) =&gt; void)
             | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>转发</span></td><td></td></tr>
+            <tr class="module"><td><span>转发</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -3983,10 +4388,10 @@ declare class CreatedButton {
                  * 加密算法的初始向量
                  */
                 iv: string;
-            }) => void)
+            }) =&gt; void)
             | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 隐藏转发按钮
@@ -3995,11 +4400,11 @@ declare class CreatedButton {
     /**
      * 监听用户点击右上角菜单的“转发”按钮时触发的事件
      */
-    function onShareAppMessage(cb: () => types.ShareOption): void;
+    function onShareAppMessage(cb: () =&gt; types.ShareOption): void;
     /**
      * 取消监听用户点击右上角菜单的“转发”按钮时触发的事件
      */
-    function offShareAppMessage(cb: () => types.ShareOption): void;
+    function offShareAppMessage(cb: () =&gt; types.ShareOption): void;
     /**
      * 显示当前页面的转发按钮
      */
@@ -4008,9 +4413,9 @@ declare class CreatedButton {
          * 是否使用带 shareTicket 的转发
          */
         withShareTicket: boolean;
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
     /**
      * 主动拉起转发, 进入选择通讯录界面。
@@ -4064,16 +4469,17 @@ declare class CreatedButton {
          * 是否使用带 shareTicket 的转发详情
          */
         withShareTicket: boolean;
-        success?: (() => void) | undefined;
-        fail?: (() => void) | undefined;
-        complete?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
+        fail?: (() =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>数据分析</span></td><td></td></tr>
+            <tr class="module"><td><span>数据分析</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -4089,10 +4495,11 @@ declare class CreatedButton {
     function reportMonitor(name: string, value: number): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
             <!-- module -->
-            <tr class="module"><td><span>虚拟支付</span></td><td></td></tr>
+            <tr class="module"><td><span>虚拟支付</span></td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -4163,7 +4570,7 @@ declare class CreatedButton {
          * 分区 ID
          */
         zoneId?: string | undefined;
-        success?: (() => void) | undefined;
+        success?: (() =&gt; void) | undefined;
         /**
          * @param res.errCode 有如下值:
          *      -1      系统失败
@@ -4189,11 +4596,12 @@ declare class CreatedButton {
         fail?: ((res: {
             errMsg: string;
             errCode: number
-        }) => void) | undefined;
-        complete?: (() => void) | undefined;
+        }) =&gt; void) | undefined;
+        complete?: (() =&gt; void) | undefined;
     }): void;
                     </pre>
                 </td>
+                <td></td>
             </tr>
 
         </table>
