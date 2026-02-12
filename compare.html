@@ -95,7 +95,7 @@
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>系统</td><td></td><td></td></tr>
+            <tr class="type" ><td>基础 / 系统</td><td></td><td></td></tr>
             <tr>
                 <td>-</td>
                 <td>-</td>
@@ -185,7 +185,13 @@ getSystemSetting: () =&gt; SystemSetting {
     commplete?: () =&gt; void </pre>
                     })
                 </td>
-                <td>从基础库 2.20.1 开始,本接口停止维护</td>
+                <td>
+                    <pre>
+从基础库 2.20.1 开始,本接口停止维护。
+getSystemSetting、getAppAuthorizeSetting、getDeviceInfo、
+getWindowInfo、getAppBaseInfo 代替
+                    </pre>
+                </td>
             </tr>
             <tr>
                 <td>
@@ -247,7 +253,13 @@ getSystemInfoSync: () =&gt; SystemInfo {
     <span class="redFont">-</span>
                     </pre>
                 </td>
-                <td>从基础库 2.20.1 开始,本接口停止维护</td>
+                <td>
+                    <pre>
+从基础库 2.20.1 开始,本接口停止维护。
+getSystemSetting、getAppAuthorizeSetting、getDeviceInfo、
+getWindowInfo、getAppBaseInfo 代替
+                    </pre>
+                </td>
             </tr>
             <tr>
                 <td>-</td>
@@ -372,7 +384,7 @@ getAppAuthorizeSetting: () =&gt; AppAuthorizeSetting {
             </tr>
 
             <!-- type -->
-            <tr class="type" ><td>更新</td><td></td><td></td></tr>
+            <tr class="type" ><td>基础 / 更新</td><td></td><td></td></tr>
             <tr class="redFont">
                 <td>-</td>
                 <td>
@@ -425,9 +437,23 @@ getUpdateManager: () =&gt; UpdateManager {
                     </code></pre>
                 </td>
             </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 更新客户端版本。当判断宿主客户端版本过低时, 可使用该接口跳转到更新宿主 app 页面
+void updateWeChatApp({
+    success?(): void;
+    fail?(): void;
+    complete?(): void;
+})
+                    </code></pre>
+                </td>
+            </tr>
 
             <!-- type -->
-            <tr class="type" ><td>生命周期</td><td></td><td></td></tr>
+            <tr class="type" ><td>基础 / 生命周期</td><td></td><td></td></tr>
             <tr class="warnFont">
                 <td>onShow(showCallback: () =&gt; void)</td>
                 <td>
@@ -439,38 +465,569 @@ onShow(showCallback: ({
 }) =&gt; void)
                     </code></pre>
                 </td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>offShow(showCallback: function)</td>
-                <td>offShow(showCallback: function)</td>
-                <td></td>
-            </tr>
-            <tr><td>onHide(hideCallback: () =&gt; void)</td><td>onHide(hideCallback: () =&gt; void)</td><td></td></tr>
-            <tr>
-                <td>offHide(hideCallback: function)</td><td>offHide(hideCallback: function)</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>LaunchOption getLaunchOptionsSync()</td>
-                <td>LaunchOption getLaunchOptionsSync()</td>
-                <td></td>
-            </tr>
-            <tr class="redFont">
-                <td>LaunchOption: undefined | string | JSON</td>
                 <td>
-                    LaunchOption {<pre>
+                    <pre><code class="language-typescript">
+void onShow( showCallback: ({
+    // 启动小游戏的场景值
+    scene: number;
+    // 启动小游戏的 query 参数
+    query: Record&lt;string, string;&gt;
+    shareTicket: string;
+    // 来源信息
+    referrerInfo: {
+        // 来源 App 的 appId
+        appId: string,
+        // 来源小程序传过来的数据
+        extraData: object
+    };
+    // 从微信群聊/单聊打开小程序时, chatType 表示具体微信群聊/单聊类型
+    chatType: 1 | // 微信联系人单聊
+              2 | // 企业微信联系人单聊
+              3 | // 普通微信群聊
+              4   // 企业微信互通群聊
+}) =&gt; void )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void onHide( hideCallback: () =&gt; void )</td>
+                <td>void onHide( hideCallback: () =&gt; void )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void onHide( hideCallback: () =&gt; void )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void offShow( showCallback: function )</td>
+                <td>void offShow( showCallback: function )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offShow( showCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void offHide( hideCallback: function )</td>
+                <td>void offHide( hideCallback: function )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offHide( hideCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre>
+// 获取小游戏冷启动时的参数
+getLaunchOptionsSync: () => LaunchOption: <span class="warnFont">undefined | string | JSON</span>
+                    </pre>
+                </td>
+                <td>
+                    <pre>
+// 获取小游戏冷启动时的参数
+getLaunchOptionsSync: () => LaunchOption <span class="warnFont">{
     scene: number;
     query: any;
     isSticky: boolean;
-    shareTicket: string;</pre>
+    shareTicket: string;
+}</span>
+                    </pre>
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+// 获取小游戏冷启动时的参数
+getLaunchOptionsSync: () => LaunchOption {
+    // 启动小游戏的场景值
+    scene: number;
+    // 启动小游戏的 query 参数
+    query: Record&lt;string, string;&gt;
+    shareTicket: string;
+    // 来源信息
+    referrerInfo: {
+        // 来源 App 的 appId
+        appId: string,
+        // 来源小程序传过来的数据
+        extraData: object
+    };
+    // 宿主传递的数据
+    hostExtraData: {
+        // 宿主app对应的场景值
+        host_scene: string
+    };
+    // 从微信群聊/单聊打开小程序时, chatType 表示具体微信群聊/单聊类型
+    chatType: 1 | // 微信联系人单聊
+              2 | // 企业微信联系人单聊
+              3 | // 普通微信群聊
+              4   // 企业微信互通群聊
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 获取小游戏打开的参数（包括冷启动和热启动）
+getEnterOptionsSync: () => EnterOptionsSync {
+    // 启动小游戏的场景值
+    scene: number;
+    // 启动小游戏的 query 参数
+    query: Record&lt;string, string;&gt;
+    shareTicket: string;
+    // 来源信息
+    referrerInfo: {
+        // 来源 App 的 appId
+        appId: string,
+        // 来源小程序传过来的数据
+        extraData: object
+    };
+    // 宿主传递的数据
+    hostExtraData: {
+        // 宿主app对应的场景值
+        host_scene: string
+    };
+    // 从微信群聊/单聊打开小程序时, chatType 表示具体微信群聊/单聊类型
+    chatType: 1 | // 微信联系人单聊
+              2 | // 企业微信联系人单聊
+              3 | // 普通微信群聊
+              4   // 企业微信互通群聊
+
+    // API 类别
+    apiCategory: "default" | // 默认类别
+                 "nativeFunctionalized" | // 原生功能化，视频号直播商品、商品橱窗等场景打开的小程序
+                 "browseOnly" | // 仅浏览，朋友圈快照页等场景打开的小程序
+                 "embedded" | // 内嵌，通过打开半屏小程序能力打开的小程序
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>基础 / 应用级事件</td><td></td><td></td></tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+void onUnhandledRejection( unhandledRejectionCallback: ({
+    reason: string;     // 拒绝原因，一般是一个 Error 对象
+    promise: string;    // 被拒绝的 promise 对象
+}) => void)
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void onError( errorCallback: ({message: string, stack: string})=&gt;void )</td>
+                <td>void onError( errorCallback: ({message: string, stack: string})=&gt;void )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void onError( errorCallback: ({message: string, stack: string})=&gt;void )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void onAudioInterruptionEnd( audioInterruptionEndCallback: () =&gt; void )</td>
+                <td>void onAudioInterruptionEnd( audioInterruptionEndCallback: () =&gt; void )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void onAudioInterruptionEnd( audioInterruptionEndCallback: () =&gt; void )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void onAudioInterruptionBegin( audioInterruptionBeginCallback: () =&gt; void )</td>
+                <td>void onAudioInterruptionBegin( audioInterruptionBeginCallback: () =&gt; void )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void onAudioInterruptionBegin( audioInterruptionBeginCallback: () =&gt; void )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offUnhandledRejection( unhandledRejectionCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void offError( errorCallback: function )</td>
+                <td>void offError( errorCallback: function )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offError( errorCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void offAudioInterruptionEnd( audioInterruptionEndCallback: function )</td>
+                <td>void offAudioInterruptionEnd( audioInterruptionEndCallback: function )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offAudioInterruptionEnd( audioInterruptionEndCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>void offAudioInterruptionBegin( audioInterruptionBeginCallback: function )</td>
+                <td>void offAudioInterruptionBegin( audioInterruptionBeginCallback: function )</td>
+                <td>
+                    <pre><code class="language-typescript">
+void offAudioInterruptionBegin( audioInterruptionBeginCallback: function )
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>基础 / 性能</td><td></td><td></td></tr>
+            <tr>
+                <td>void triggerGC()</td>
+                <td>void triggerGC()</td>
+                <td>
+                    <pre><code class="language-typescript">
+void triggerGC()
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 小程序测速上报。使用前，需要在小程序管理后台配置。
+void reportPerformance(
+    id: number,                     // 指标 id
+    value: number,                  // 需要上报的数值
+    dimensions?: string | Array     // 自定义维度
+)
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    getPerformance: () =&gt Performance {
+                        now: () =&gt number
                     }
+                </td>
+                <td>
+                    getPerformance: () =&gt Performance {
+                        now: () =&gt number
+                    }
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+// 获取性能管理器
+getPerformance: () =&gt Performance {
+    now: () =&gt number; // 可以获取当前时间以微秒为单位的时间戳
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr class="redFont">
+                <td>-</td>
+                <td>
+                    <pre>
+// 标记自定义场景
+void markScene(sceneId: number)
+                    </pre>
+                </td>
+                <td>-</td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>基础 / 分包加载</td><td></td><td></td></tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+preDownloadSubpackage: ({
+    packageType?: "normal" |    // 普通分包. 下载普通分包，必须再传入 name 参数
+                  "workers"     // worker 分包
+    // 分包的名字，可以填分包配置中的 name 或者 root 字段的值。仅在 packageType="normal" 时生效。
+    name: string;
+    success() : void;
+    fail() : void
+    complete() void;
+}) =&gt; PreDownloadSubpackageTask {
+    onProgressUpdate: ({
+        progress: number;                   // 分包下载进度百分比
+        totalBytesWritten: number;          // 已经下载的数据长度，单位 Bytes
+        totalBytesExpectedToWrite: number;  // 预期需要下载的数据总长度，单位 Bytes
+    }) =&gt; void
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre><code class="language-typescript">
+loadSubpackage: ({
+    name: string,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) =&gt; LoadSubpackageTask {
+    onProgressUpdate: ({
+        progress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number,
+    }) =&gt; void
+}
+                    </code></pre>
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+loadSubpackage: ({
+    name: string,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) =&gt; LoadSubpackageTask {
+    onProgressUpdate: ({
+        progress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number,
+    }) =&gt; void
+}
+                    </code></pre>
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+loadSubpackage: ({
+    name: string,
+    success: () =&gt; void,
+    fail: () =&gt; void,
+    complete: () =&gt; void
+}) =&gt; LoadSubpackageTask {
+    onProgressUpdate: ({
+        progress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number,
+    }) =&gt; void
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>基础 / 调试</td><td></td><td></td></tr>
+            <tr>
+                <td>
+                    void setEnableDebug: ({<pre>
+        enableDebug: boolean,
+        success?: () =&gt; void,
+        fail?: () =&gt; void,
+        complete?: () =&gt; void</pre>
+                    }) =&gt; void
+                </td>
+                <td>
+                    void setEnableDebug: ({<pre>
+        enableDebug: boolean,
+        success?: () =&gt; void,
+        fail?: () =&gt; void,
+        complete?: () =&gt; void</pre>
+                    }) =&gt; void
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+void setEnableDebug: ({
+    enableDebug: boolean,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) =&gt; void
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>
+                    <pre>
+getLogManager: () =&gt LogManager {
+    debug() : void;
+    info() : void;
+    log() : void;
+    warn() : void;
+}
+                    </pre>
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+getLogManager: (
+    level?: 0 | // 会把 App、Page 的生命周期函数和 wx 命名空间下的函数调用写入日志
+            1;  // 不会把 App、Page 的生命周期函数和 wx 命名空间下的函数调用写入日志
+) =&gt LogManager {
+    debug() : void;
+    info() : void;
+    log() : void;
+    warn() : void;
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre>
+console {
+    debug(): void;
+    info(): void;
+    log(): void;
+    warn(): void;
+    error(): void;
+}
+                    </pre>
+                </td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+console {
+    debug(): void;
+    info(): void;
+    log(): void;
+    warn(): void;
+    error(): void;
+    group(
+        label?: string // 分组标记
+    ): void;
+    groupEnd(): void;
+}
+                    </code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 获取实时日志管理器对象
+getRealtimeLogManager: () =&gt; RealtimeLogManager {
+    // 添加过滤关键字，暂不支持在插件使用
+    addFilterMsg(msg: string /* 过滤关键字 */): void
+    error(): void
+    info(): void
+    // 设置过滤关键字，暂不支持在插件使用
+    setFilterMsg(msg: string /* 过滤关键字 */): void
+    warn(): void
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>基础 / 加密</td><td></td><td></td></tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 获取用户加密模块
+getUserCryptoManager: () =&gt; UserCryptoManager {
+    getLatestUserKey: ({
+        success?: ({
+            encryptKey: string; // 用户加密密钥
+            iv: string;         // 密钥初始向量
+            version: number;    // 密钥版本
+            expireTime: number; // 密钥过期时间
+        }) =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void
+}
+                    </code></pre>
+                </td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>定时器</td><td></td><td></td></tr>
+            <tr>
+                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
+                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
+                <td>-</td>
+            <tr>
+                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
+                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>void clearTimeout(timeoutID)</td>
+                <td>void clearTimeout(timeoutID)</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>void clearInterval(intervalID)</td>
+                <td>void clearInterval(intervalID)</td>
+                <td>-</td>
+            </tr>
+
+            <!-- module -->
+            <tr class="module"><td><span>跳转</span></td><td></td><td></td></tr>
+            <tr>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                    <pre><code class="language-typescript">
+// 重启当前小程序
+void restartMiniProgram({
+    path?: string;       // 打开的页面路径, path 中 ? 后面的部分会成为 query
+    success?:  function; // 接口调用成功的回调函数
+    fail?: function;     // 接口调用失败的回调函数
+    complete?: function; // 接口调用结束的回调函数（调用成功、失败都会执行）
+})
+                    </code></pre>
+                </td>
+            </tr>
+            <tr class="redFont">
+                <td>-</td>
+                <td>
+                    <pre>
+    /**
+     * 打开另一个小程序
+     * @param param 跳转参数
+     */
+    function navigateToMiniProgram(
+        param: {
+            /**
+             * 要打开的小程序 appId
+             */
+            appId: string;
+            /**
+             * 打开的页面路径, 如果为空则打开首页。path 中 ? 后面的部分
+             * 会成为 query, 在小程序的 App.onLaunch、App.onShow 和
+             * Page.onLoad 的回调函数或小游戏的 wx.onShow 回调函数、
+             * wx.getLaunchOptionsSync中可以获取到 query 数据。
+             * 对于小游戏, 可以只传入 query 部分, 来实现传参效果,
+             * 如: 传入 "?foo=bar"。
+             */
+            path?: string | undefined;
+            /**
+             * 需要传递给目标小程序的数据, 目标小程序可在 App.onLaunch,
+             * App.onShow 中获取到这份数据。如果跳转的是小游戏,
+             * 可以在 wx.onShow、wx.getLaunchOptionsSync 中可以获取到这份数据数据。
+             */
+            extraData?: unknown | undefined;
+            /**
+             * 要打开的小程序版本。仅在当前小程序为开发版或体验版时此参数有效。
+             * 如果当前小程序是正式版,则打开的小程序必定是正式版。默认值release
+             * develop    开发版
+             * trial      体验版
+             * release    正式版
+             */
+            envVersion?: "develop" | "trial" | "release" | undefined;
+        } & types.Callbacks,
+    ): void;
+                    </pre>
                 </td>
                 <td></td>
             </tr>
+
             <tr class="warnFont">
                 <td>
-                    exitApplication({<pre>
+                    void exitApplication({<pre>
     <span class="redFont">data: string | Object,</span>
     success?: () =&gt; void,
     fail?: () =&gt; void,
@@ -478,167 +1035,22 @@ onShow(showCallback: ({
                     })
                 </td>
                 <td>
-                    exitMiniProgram({<pre>
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-
-            <!-- type -->
-            <tr class="type" ><td>应用级事件</td><td></td><td></td></tr>
-            <tr>
-                <td>onError(({message: string, stack: string})=&gt;void)</td>
-                <td>onError(({message: string, stack: string})=&gt;void)</td>
-                <td></td>
-            </tr>
-            <tr>
-                <td>offError(function)</td>
-                <td>offError(function)</td>
-                <td></td>
-            </tr>
-            <tr><td>onAudioInterruptionBegin(() =&gt; void)</td><td>onAudioInterruptionBegin(() =&gt; void)</td><td></td></tr>
-            <tr><td>onAudioInterruptionEnd(() =&gt; void)</td><td>onAudioInterruptionEnd(() =&gt; viod)</td><td></td></tr>
-            <tr><td>offAudioInterruptionBegin(function)</td><td>offAudioInterruptionBegin(function)</td><td></td></tr>
-            <tr><td>offAudioInterruptionEnd(function)</td><td>offAudioInterruptionEnd(function)</td><td></td></tr>
-
-            <!-- type -->
-            <tr class="type" ><td>触摸事件</td><td></td><td></td></tr>
-            <tr>
-                <td>
-                    onTouchStart((event: TouchEvent) =&gt; void)
-                </td>
-                <td>
-                    onTouchStart((event: TouchEvent) =&gt; void)
-                </td>
-                <td></td>
-            </tr>
-            <tr><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td></td></tr>
-            <tr><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td></td></tr>
-            <tr><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td></td></tr>
-            <tr><td>offTouchStart(function)</td><td>offTouchStart(function)</td><td></td></tr>
-            <tr><td>offTouchMove(function)</td><td>offTouchMove(function)</td><td></td></tr>
-            <tr><td>offTouchEnd(function)</td><td>offTouchEnd(function)</td><td></td></tr>
-            <tr><td>offTouchCancel(function)</td><td>offTouchCancel(function)</td><td></td></tr>
-            <tr>
-                <td>
-                    TouchEvent {<pre>
-    timeStamp: number,
-    touches: Array<Touch>,
-    targetTouches: Array<Touch></pre>
-                    }
-                </td>
-                <td>
-                    TouchEvent {<pre>
-    <span class="redFont">type: string,</span>
-    timeStamp: number,
-    touches: Array<Touch>,
-    targetTouches: Array<Touch></pre>
-                    }
-                </td>
-
-            <!-- type -->
-            <tr class="type" ><td>性能</td><td></td></tr>
-            <tr><td>Performance getPerformance()</td><td>Performance getPerformance()</td><td></td></tr>
-            <tr><td>Performance{ now: () =&gt; number }</td><td>Performance{ now: () =&gt; number }</td><td></td></tr>
-            <tr><td>triggerGC()</td><td>triggerGC()</td><td></td></tr>
-            <tr class="redFont">
-                <td>-</td>
-                <td>
-                    <pre>onMemoryWarning(callback: (res: { level: number }) =&gt; void)</pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont">
-                <td>-</td>
-                <td>
-                    <pre>void markScene(sceneId: number)</pre>
-                </td>
-                <td></td>
-            </tr>
-
-            <!-- type -->
-            <tr class="type" ><td>分包加载</td><td></td><td></td></tr>
-            <tr>
-                <td>
-                    LoadSubpackageTask loadSubpackage({<pre>
-    name: string,
+                    void exitMiniProgram({<pre>
     success?: () =&gt; void,
     fail?: () =&gt; void,
     complete?: () =&gt; void</pre>
                     })
                 </td>
                 <td>
-                    LoadSubpackageTask loadSubpackage({<pre>
-    name: string,
+                    <pre><code class="language-typescript">
+void exitMiniProgram({
     success?: () =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
+    complete?: () =&gt; void
+})
+                    </code></pre>
                 </td>
-                <td></td>
             </tr>
-            <tr>
-                <td>
-                    LoadSubpackageTask { <pre>
-    onProgressUpdate: ({
-        progress: number,
-        totalBytesWritten: number,
-        totalBytesExpectedToWrite: number,
-    }) =&gt; void</pre>
-                    }
-                </td>
-                <td>
-                    LoadSubpackageTask { <pre>
-    onProgressUpdate: ({
-        progress: number,
-        totalBytesWritten: number,
-        totalBytesExpectedToWrite: number,
-    }) =&gt; void</pre>
-                    }
-                </td>
-
-            <!-- type -->
-            <tr class="type" ><td>调试</td><td></td></tr>
-            <tr>
-                <td>
-                    setEnableDebug: ({<pre>
-        enableDebug: boolean,
-        success?: () =&gt; void,
-        fail?: () =&gt; void,
-        complete?: () =&gt; void</pre>
-                    }) =&gt; void
-                </td>
-                <td>
-                    setEnableDebug: ({<pre>
-        enableDebug: boolean,
-        success?: () =&gt; void,
-        fail?: () =&gt; void,
-        complete?: () =&gt; void</pre>
-                    }) =&gt; void
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont" ><td>console</td><td>getLogManager()</td><td></td></tr>
-            <tr class="warnFont" ><td>console.debug()</td><td>LogManager.debug()</td><td></td></tr>
-            <tr class="warnFont" ><td>console.info()</td><td>LogManager.info()</td><td></td></tr>
-            <tr class="warnFont" ><td>console.log()</td><td>LogManager.log()</td><td></td></tr>
-            <tr class="warnFont" ><td>console.warn()</td><td>LogManager.warn()</td><td></td></tr>
-            <tr class="redFont" ><td>console.error()</td><td>-</td><td></td></tr>
-
-            <!-- type -->
-            <tr class="type" ><td>定时器</td><td></td><td></td></tr>
-            <tr>
-                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
-                <td>setTimeout: ((...) =&gt; void, delay: number, ...) =&gt; timeoutID: number</td>
-            <tr>
-                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
-                <td>setInterval: ((...) =&gt; void, delay: number, ...) =&gt; intervalID: number</td>
-            </tr>
-            <tr><td>void clearTimeout(timeoutID)</td><td>void clearTimeout(timeoutID)</td><td></td></tr>
-            <tr><td>void clearInterval(intervalID)</td><td>void clearInterval(intervalID)</td><td></td></tr>
 
             <!-- module -->
             <tr class="module" ><td><span>渲染</span></td><td></td><td></td></tr>
@@ -2782,6 +3194,41 @@ Stats {
             <!-- module -->
             <tr class="module" ><td><span>设备</span></td><td></td><td></td></tr>
             <!-- type -->
+            <tr class="type" ><td>触摸事件</td><td></td><td></td></tr>
+            <tr>
+                <td>
+                    onTouchStart((event: TouchEvent) =&gt; void)
+                </td>
+                <td>
+                    onTouchStart((event: TouchEvent) =&gt; void)
+                </td>
+                <td></td>
+            </tr>
+            <tr><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td>onTouchMove((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td>onTouchEnd((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td>onTouchCancel((event: TouchEvent) =&gt; void)</td><td></td></tr>
+            <tr><td>offTouchStart(function)</td><td>offTouchStart(function)</td><td></td></tr>
+            <tr><td>offTouchMove(function)</td><td>offTouchMove(function)</td><td></td></tr>
+            <tr><td>offTouchEnd(function)</td><td>offTouchEnd(function)</td><td></td></tr>
+            <tr><td>offTouchCancel(function)</td><td>offTouchCancel(function)</td><td></td></tr>
+            <tr>
+                <td>
+                    TouchEvent {<pre>
+    timeStamp: number,
+    touches: Array<Touch>,
+    targetTouches: Array<Touch></pre>
+                    }
+                </td>
+                <td>
+                    TouchEvent {<pre>
+    <span class="redFont">type: string,</span>
+    timeStamp: number,
+    touches: Array<Touch>,
+    targetTouches: Array<Touch></pre>
+                    }
+                </td>
+            </tr>
+            <!-- type -->
             <tr class="type" ><td>电量</td><td></td><td></td></tr>
             <tr>
                 <td>
@@ -3120,25 +3567,23 @@ Stats {
      * 的 interval 参数。
      * 可以使用 wx.stopDeviceMotionListening() 停止监听。
      */
-    function onDeviceMotionChange(
-        callback: (res: {
-            /**
-             * 当 手机坐标 X/Y 和 地球 X/Y 重合时, 绕着 Z 轴转动的夹角为 alpha,
-             * 范围值为 [0, 2*PI)。逆时针转动为正。
-             */
-            alpha: number;
-            /**
-             * 当手机坐标 Y/Z 和地球 Y/Z 重合时, 绕着 X 轴转动的夹角为 beta。
-             * 范围值为 [-1*PI, PI)。顶部朝着地球表面转动为正。也有可能朝着用户为正。
-             */
-            beta: number;
-            /**
-             * 当手机 X/Z 和地球 X/Z 重合时, 绕着 Y 轴转动的夹角为 gamma。
-             * 范围值为 [-1*PI/2, PI/2)。右边朝着地球表面转动为正。
-             */
-            gamma: number;
-        }) =&gt; void,
-    ): void;
+    function onDeviceMotionChange(callback: (res: {
+        /**
+            * 当 手机坐标 X/Y 和 地球 X/Y 重合时, 绕着 Z 轴转动的夹角为 alpha,
+            * 范围值为 [0, 2*PI)。逆时针转动为正。
+            */
+        alpha: number;
+        /**
+            * 当手机坐标 Y/Z 和地球 Y/Z 重合时, 绕着 X 轴转动的夹角为 beta。
+            * 范围值为 [-1*PI, PI)。顶部朝着地球表面转动为正。也有可能朝着用户为正。
+            */
+        beta: number;
+        /**
+            * 当手机 X/Z 和地球 X/Z 重合时, 绕着 Y 轴转动的夹角为 gamma。
+            * 范围值为 [-1*PI/2, PI/2)。右边朝着地球表面转动为正。
+            */
+        gamma: number;
+    }) =&gt; void): void;
     /**
      * 取消监听设备方向变化事件, 参数为空, 则取消所有的事件监听。
      * @param callback 之前添加过的监听回调函数, 如果不指定, 则清空所有
@@ -3231,6 +3676,25 @@ Stats {
                     </pre>
                 </td>
                 <td></td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type" ><td>内存</td><td></td><td></td></tr>
+            <tr class="redFont">
+                <td>-</td>
+                <td>
+                    onMemoryWarning(callback: (res: { level: number }) =&gt; void)
+                </td>
+                <td>
+                    <pre><code class="language-typescript">
+// 内存告警等级，只有 Android 才有，对应系统宏定义
+void onMemoryWarning( memoryWarningCallback: ({
+    level: 5  | // TRIM_MEMORY_RUNNING_MODERATE
+           10 | // TRIM_MEMORY_RUNNING_LOW
+           15 | // TRIM_MEMORY_RUNNING_CRITICAL
+}) =&gt; void)
+                    </code></pre>
+                </td>
             </tr>
 
             <!-- type -->
@@ -4262,52 +4726,6 @@ declare class CreatedButton {
      * 每次调用该方法创建原生模板广告都会返回一个全新的实例。
      */
     function createCustomAd(param: types.CustomAdParam): CustomAd;
-                    </pre>
-                </td>
-                <td></td>
-            </tr>
-
-            <!-- module -->
-            <tr class="module"><td><span>跳转</span></td><td></td><td></td></tr>
-            <tr class="redFont">
-                <td>-</td>
-                <td>
-                    <pre>
-    /**
-     * 打开另一个小程序
-     * @param param 跳转参数
-     */
-    function navigateToMiniProgram(
-        param: {
-            /**
-             * 要打开的小程序 appId
-             */
-            appId: string;
-            /**
-             * 打开的页面路径, 如果为空则打开首页。path 中 ? 后面的部分
-             * 会成为 query, 在小程序的 App.onLaunch、App.onShow 和
-             * Page.onLoad 的回调函数或小游戏的 wx.onShow 回调函数、
-             * wx.getLaunchOptionsSync中可以获取到 query 数据。
-             * 对于小游戏, 可以只传入 query 部分, 来实现传参效果,
-             * 如: 传入 "?foo=bar"。
-             */
-            path?: string | undefined;
-            /**
-             * 需要传递给目标小程序的数据, 目标小程序可在 App.onLaunch,
-             * App.onShow 中获取到这份数据。如果跳转的是小游戏,
-             * 可以在 wx.onShow、wx.getLaunchOptionsSync 中可以获取到这份数据数据。
-             */
-            extraData?: unknown | undefined;
-            /**
-             * 要打开的小程序版本。仅在当前小程序为开发版或体验版时此参数有效。
-             * 如果当前小程序是正式版,则打开的小程序必定是正式版。默认值release
-             * develop    开发版
-             * trial      体验版
-             * release    正式版
-             */
-            envVersion?: "develop" | "trial" | "release" | undefined;
-        } & types.Callbacks,
-    ): void;
                     </pre>
                 </td>
                 <td></td>
