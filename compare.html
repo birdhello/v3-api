@@ -132,10 +132,11 @@
                 </tr>
             </thead>
 
-            <!-- module -->
+            <!-- module:框架 -->
             <tr class="module"><td colspan="4"><span>框架</span></td></tr>
-            <!-- type -->
-            <tr class="type"><td colspan="4">模块化</td></tr>
+            <!-- type: 框架/模块化 -->
+            <tr class="type"><td colspan="4">框架/模块化</td></tr>
+            <!-- 框架/模块化/require -->
             <tr>
                 <td>?</td>
                 <td>
@@ -169,6 +170,7 @@ any require(
                     </code></pre>
                 </td>
             </tr>
+            <!-- 框架/模块化/requirePlugin -->
             <tr>
                 <td>?</td>
                 <td>
@@ -401,6 +403,7 @@ getSystemInfoSync: () =&gt; SystemInfo {
     <span class="redFont">-</span>
     <span class="redFont">-</span>
     <span class="redFont">-</span>
+}
                     </pre>
                 </td>
                 <td>
@@ -430,18 +433,18 @@ getSystemInfoSync: () =&gt; SystemInfo {
     benchmarkLevel: number; // 设备性能等级 (仅 Android)
     albumAuthorized: boolean; // 允许微信使用相册的开关 (仅 iOS 有效)
     cameraAuthorized: boolean; // 允许微信使用摄像头的开关
-    locationAuthorized: boolean; // 允许微信使用定位的开关	2.6.0
-    microphoneAuthorized: boolean; // 允许微信使用麦克风的开关	2.6.0
-    notificationAuthorized: boolean; // 允许微信通知的开关	2.6.0
+    locationAuthorized: boolean; // 允许微信使用定位的开关    2.6.0
+    microphoneAuthorized: boolean; // 允许微信使用麦克风的开关    2.6.0
+    notificationAuthorized: boolean; // 允许微信通知的开关    2.6.0
     // 允许微信通知带有提醒的开关 (仅 iOS 有效) 2.6.0
     notificationAlertAuthorized: boolean;
     // 允许微信通知带有标记的开关 (仅 iOS 有效) 2.6.0
     notificationBadgeAuthorized: boolean;
     // 允许微信通知带有声音的开关 (仅 iOS 有效) 2.6.0
     notificationSoundAuthorized: boolean;
-    phoneCalendarAuthorized: boolean; // 允许微信使用日历的开关	2.19.3
-    bluetoothEnabled: boolean; // 蓝牙的系统开关	2.6.0
-    locationEnabled: boolean; // 地理位置的系统开关	2.6.0
+    phoneCalendarAuthorized: boolean; // 允许微信使用日历的开关    2.19.3
+    bluetoothEnabled: boolean; // 蓝牙的系统开关    2.6.0
+    locationEnabled: boolean; // 地理位置的系统开关    2.6.0
     wifiEnabled: boolean; // Wi-Fi 的系统开关
                     </code></pre>
                 </td>
@@ -705,13 +708,13 @@ void offHide( hideCallback: function )
                 <td>
                     <pre>
 // 获取小游戏冷启动时的参数
-getLaunchOptionsSync: () => LaunchOption: <span class="warnFont">undefined | string | JSON</span>
+getLaunchOptionsSync: () =&gt; LaunchOption: <span class="warnFont">undefined | string | JSON</span>
                     </pre>
                 </td>
                 <td>
                     <pre>
 // 获取小游戏冷启动时的参数
-getLaunchOptionsSync: () => LaunchOption <span class="warnFont">{
+getLaunchOptionsSync: () =&gt; LaunchOption <span class="warnFont">{
     scene: number;
     query: any;
     isSticky: boolean;
@@ -722,7 +725,7 @@ getLaunchOptionsSync: () => LaunchOption <span class="warnFont">{
                 <td>
                     <pre><code class="language-typescript">
 // 获取小游戏冷启动时的参数
-getLaunchOptionsSync: () => LaunchOption {
+getLaunchOptionsSync: () =&gt; LaunchOption {
     // 启动小游戏的场景值
     scene: number;
     // 启动小游戏的 query 参数
@@ -755,7 +758,7 @@ getLaunchOptionsSync: () => LaunchOption {
                 <td>
                     <pre><code class="language-typescript">
 // 获取小游戏打开的参数 (包括冷启动和热启动)
-getEnterOptionsSync: () => EnterOptionsSync {
+getEnterOptionsSync: () =&gt; EnterOptionsSync {
     // 启动小游戏的场景值
     scene: number;
     // 启动小游戏的 query 参数
@@ -781,7 +784,8 @@ getEnterOptionsSync: () => EnterOptionsSync {
 
     // API 类别
     apiCategory: "default" | // 默认类别
-                 "nativeFunctionalized" | // 原生功能化, 视频号直播商品、商品橱窗等场景打开的小程序
+                 // // 原生功能化, 视频号直播商品、商品橱窗等场景打开的小程序
+                 "nativeFunctionalized" |
                  "browseOnly" | // 仅浏览, 朋友圈快照页等场景打开的小程序
                  "embedded" | // 内嵌, 通过打开半屏小程序能力打开的小程序
 }
@@ -799,7 +803,7 @@ getEnterOptionsSync: () => EnterOptionsSync {
 void onUnhandledRejection( unhandledRejectionCallback: ({
     reason: string;     // 拒绝原因, 一般是一个 Error 对象
     promise: string;    // 被拒绝的 promise 对象
-}) => void)
+}) =&gt; void)
                     </code></pre>
                 </td>
             </tr>
@@ -933,7 +937,10 @@ void markScene(sceneId: number)
 preDownloadSubpackage: ({
     packageType?: "normal" |    // 普通分包. 下载普通分包, 必须再传入 name 参数
                   "workers"     // worker 分包
-    // 分包的名字, 可以填分包配置中的 name 或者 root 字段的值。仅在 packageType="normal" 时生效。
+    /*
+        分包的名字, 可以填分包配置中的 name 或者 root 字段的值。
+        仅在 packageType="normal" 时生效。
+    */
     name: string;
     success() : void;
     fail() : void
@@ -1219,115 +1226,343 @@ void exitMiniProgram({
             <tr class="module"><td colspan="4"><span>渲染</span></td></tr>
             <!-- type -->
             <tr class="type"><td colspan="4">画布</td></tr>
-            <tr><td></td><td>Canvas createCanvas()</td><td>Canvas createCanvas()</td><td></td></tr>
-            <tr><td></td><td>Canvas.width: number</td><td>Canvas.width: number</td><td></td></tr>
-            <tr><td></td><td>Canvas.height: number</td><td>Canvas.height: number</td><td></td></tr>
-            <tr><td></td>
-                <td>
-                    RenderingContext Canvas.getContext(<pre>
-    contextType: "2d" | "webgl" | "webgl2" |
-                 "experimental-webgl" | "experimental-webgl2",
-    contextAttributes?: {
-        <span class="redFont">alpha?: boolean,
-        depth?: boolean,
-        stencil?: boolean,</span>
-        preserveDrawingBuffer?: boolean
-        antialias?: boolean,
-        <span class="redFont">-</span>
-    }</pre>
-                    )
-                </td>
-                <td>
-                    RenderingContext Canvas.getContext(<pre>
-    contextType: "2d" | "webgl",
-    contextAttributes?: {
-        <span class="redFont">-,
-        -,
-        -,</span>
-        preserveDrawingBuffer?: boolean,
-        antialias?: boolean,
-        <span class="redFont">antialiasSamples?: number</span>
-    }</pre>
-                    )
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>string Canvas.toDataURL(<span class="redFont">type?: string, encoderOptions?: string</span>)</td>
-                <td>string Canvas.toDataURL()</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    Canvas.toTempFilePath({<pre>
-    x?: number,
-    y?: number,
-    width?: number,
-    height?: number,
-    destWidth?: number,
-    destHeight?: number,
-    fileType?: string,
-    quality?: number,
-    success?: (res: { tempFilePath: string }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    Canvas.toTempFilePath({<pre>
-    x?: number,
-    y?: number,
-    width?: number,
-    height?: number,
-    destWidth?: number,
-    destHeight?: number,
-    fileType?: string,
-    quality?: number,
-    success?: (res: { tempFilePath: string }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    string Canvas.toTempFilePathSync({<pre>
-    x?: number,
-    y?: number,
-    width?: number,
-    height?: number,
-    destWidth?: number,
-    destHeight?: number,
-    fileType?: string,
-    quality?: number</pre>
-                    })
-                </td>
-                <td>
-                    string Canvas.toTempFilePathSync({<pre>
-    x?: number,
-    y?: number,
-    width?: number,
-    height?: number,
-    destWidth?: number,
-    destHeight?: number,
-    fileType?: string,
-    quality?: number</pre>
-                    })
-                </td>
-                <td></td>
+            <tr>
+                <td><pre><code>
+createCanvas: () =&gt; Canvas {
+    width: number; // 画布的宽度
+    height: number; // 画布的高度
+    getContext: (
+        type: "2d" | "webgl" | "webgl2" |
+        "experimental-webgl" | "experimental-webgl2",
+        attributes?: {
+            /*
+                表示是否抗锯齿
+                默认值 false
+            */
+            antialias?: boolean,
+            /*
+                如果这个值为 `true` 缓冲区将不会被清除, 会保存下来,
+                直到被清除或被使用者覆盖. 默认值 false
+            */
+            preserveDrawingBuffer?: boolean;
+            /*
+                抗锯齿样本数。最小值为 2, 最大不超过系统限制数量, 仅 iOS 支持
+                默认值 2
+            */
+            antialiasSamples?: number;
+            /*
+                是否开启透明通道, 仅当 contextType 为 webgl 时有效
+                默认值 false
+            */
+            alpha?: boolean,
+            /*
+                如果这个值为 `true` 绘制缓冲区包含一个深度至少为16位的缓冲区
+                默认值 true
+            */
+            depth?: boolean,
+            /*
+                果这个值为 `true` 绘制缓冲区包含一个深度至少为8位的模版缓冲区
+                默认值 false
+            */
+            stencil?: boolean,
+        }
+    ) =&gt; RenderingContext;
+    toDataURL: (
+        /*
+            图片格式, 默认为 image/png
+        */
+        type?: string,
+        /*
+            在指定图片格式为 image/jpeg 的情况下, 可以从 0 到 1 的区间内选择
+            图片的质量。如果超出取值范围, 将会使用默认值 0.92。其他参数会被忽略
+        */
+        encoderOptions?: string
+    ) =&gt; string;
+    /*
+        将当前 Canvas 保存为一个临时文件。如果使用了开放数据域, 则生成后的文件
+        仅能被用于以下接口: wx.saveImageToPhotosAlbum、wx.shareAppMessage、
+        wx.onShareAppMessage、wx.previewImage、wx.previewMedia、
+        wx.onShareTimeline、wx.showShareImageMenu
+    */
+    toTempFilePath: (req: {
+        // 截取 canvas 的左上角横坐标. 默认值 0
+        x?: number;
+        // 截取 canvas 的左上角纵坐标. 默认值 0
+        y?: number;
+        // 截取 canvas 的宽度. 默认值 canvas 的宽度
+        width?: number;
+        // 截取 canvas 的高度. 默认值 canvas 的高度
+        height?: number;
+        // 目标文件的宽度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的宽度
+        destWidth?: number;
+        // 目标文件的高度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的高度
+        destHeight?: number;
+        // 目标文件的类型. 默认值 png
+        fileType?: "jpg" | "png";
+        /*
+            jpg图片的质量, 仅当 fileType 为 jpg 时有效。取值范围为
+            0.0 (最低) - 1.0 (最高) , 不含 0。不在范围内时当作 1.0
+            默认值 1.0
+        */
+        quality?: number;
+        success?: (
+            tempFilePath: string // canvas 生成的临时文件路径 (本地路径)
+        ) =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+    // toTempFilePath 的同步版本
+    toTempFilePathSync: (req: object) =&gt; tempFilePath: string;
+}
+                </code></pre></td>
+                <td><pre><code>
+createCanvas: () =&gt; Canvas {
+    width: number; // 画布的宽度
+    height: number; // 画布的高度
+    getContext: (
+        type: "2d" | "webgl" | "webgl2" |
+        "experimental-webgl" | "experimental-webgl2",
+        attributes?: {
+            /*
+                是否开启透明通道, 仅当 contextType 为 webgl 时有效
+                默认值 false
+            */
+            alpha?: boolean,
+            /*
+                如果这个值为 `true` 绘制缓冲区包含一个深度至少为16位的缓冲区
+                默认值 true
+            */
+            depth?: boolean,
+            /*
+                果这个值为 `true` 绘制缓冲区包含一个深度至少为8位的模版缓冲区
+                默认值 false
+            */
+            stencil?: boolean,
+            /*
+                如果这个值为 `true` 缓冲区将不会被清除, 会保存下来,
+                直到被清除或被使用者覆盖. 默认值 false
+            */
+            preserveDrawingBuffer?: boolean
+            /*
+                表示是否抗锯齿
+                默认值 false
+            */
+            antialias?: boolean,
+        }
+    ) =&gt; RenderingContext;
+    toDataURL: (
+        /*
+            图片格式, 默认为 image/png
+        */
+        type?: string,
+        /*
+            在指定图片格式为 image/jpeg 的情况下, 可以从 0 到 1 的区间内选择
+            图片的质量。如果超出取值范围, 将会使用默认值 0.92。其他参数会被忽略
+        */
+        encoderOptions?: string
+    ) =&gt; string;
+    /*
+        将当前 Canvas 保存为一个临时文件。如果使用了开放数据域, 则生成后的文件
+        仅能被用于以下接口: wx.saveImageToPhotosAlbum、wx.shareAppMessage、
+        wx.onShareAppMessage、wx.previewImage、wx.previewMedia、
+        wx.onShareTimeline、wx.showShareImageMenu
+    */
+    toTempFilePath: (req: {
+        // 截取 canvas 的左上角横坐标. 默认值 0
+        x?: number;
+        // 截取 canvas 的左上角纵坐标. 默认值 0
+        y?: number;
+        // 截取 canvas 的宽度. 默认值 canvas 的宽度
+        width?: number;
+        // 截取 canvas 的高度. 默认值 canvas 的高度
+        height?: number;
+        // 目标文件的宽度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的宽度
+        destWidth?: number;
+        // 目标文件的高度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的高度
+        destHeight?: number;
+        // 目标文件的类型. 默认值 png
+        fileType?: "jpg" | "png";
+        /*
+            jpg图片的质量, 仅当 fileType 为 jpg 时有效。取值范围为
+            0.0 (最低) - 1.0 (最高) , 不含 0。不在范围内时当作 1.0
+            默认值 1.0
+        */
+        quality?: number;
+        success?: (
+            tempFilePath: string // canvas 生成的临时文件路径 (本地路径)
+        ) =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+    // toTempFilePath 的同步版本
+    toTempFilePathSync: (req: object) =&gt; tempFilePath: string;
+}
+                </code></pre></td>
+                <td><pre><code>
+createCanvas: () =&gt; Canvas {
+    width: number; // 画布的宽度
+    height: number; // 画布的高度
+    getContext: (
+        type: "2d" | "webgl" | "webgl2",
+        attributes?: {
+            /*
+                表示是否抗锯齿
+                默认值 false
+            */
+            antialias?: boolean,
+            /*
+                表示是否绘图完成后是否保留绘图缓冲区
+                默认值 false
+            */
+            preserveDrawingBuffer?: boolean;
+            /*
+                抗锯齿样本数。最小值为 2, 最大不超过系统限制数量, 仅 iOS 支持
+                默认值 2
+            */
+            antialiasSamples?: number;
+        }
+    ) =&gt; RenderingContext;
+    toDataURL: () =&gt; string;
+    /*
+        将当前 Canvas 保存为一个临时文件。如果使用了开放数据域, 则生成后的文件
+        仅能被用于以下接口: wx.saveImageToPhotosAlbum、wx.shareAppMessage、
+        wx.onShareAppMessage、wx.previewImage、wx.previewMedia、
+        wx.onShareTimeline、wx.showShareImageMenu
+    */
+    toTempFilePath: (req: {
+        // 截取 canvas 的左上角横坐标. 默认值 0
+        x?: number;
+        // 截取 canvas 的左上角纵坐标. 默认值 0
+        y?: number;
+        // 截取 canvas 的宽度. 默认值 canvas 的宽度
+        width?: number;
+        // 截取 canvas 的高度. 默认值 canvas 的高度
+        height?: number;
+        // 目标文件的宽度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的宽度
+        destWidth?: number;
+        // 目标文件的高度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的高度
+        destHeight?: number;
+        // 目标文件的类型. 默认值 png
+        fileType?: "jpg" | "png";
+        /*
+            jpg图片的质量, 仅当 fileType 为 jpg 时有效。取值范围为
+            0.0 (最低) - 1.0 (最高) , 不含 0。不在范围内时当作 1.0
+            默认值 1.0
+        */
+        quality?: number;
+        success?: (
+            tempFilePath: string // canvas 生成的临时文件路径 (本地路径)
+        ) =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+    // toTempFilePath 的同步版本
+    toTempFilePathSync: (req: object) =&gt; tempFilePath: string;
+}
+                </code></pre></td>
+                <td><pre><code class="language">
+createCanvas: () =&gt; Canvas {
+    width: number; // 画布的宽度
+    height: number; // 画布的高度
+    getContext: (
+        type: "2d" | "webgl" | "webgl2",
+        attributes?: {
+            // 表示是否抗锯齿. 默认值 false
+            antialias?: boolean,
+            /*
+                表示是否绘图完成后是否保留绘图缓冲区
+                默认值 false
+            */
+            preserveDrawingBuffer?: boolean;
+            /*
+                抗锯齿样本数。最小值为 2, 最大不超过系统限制数量, 仅 iOS 支持
+                默认值 2
+            */
+            antialiasSamples?: number;
+            /*
+                是否开启透明通道, 仅当 contextType 为 webgl 时有效
+                默认值 false
+            */
+            alpha?: boolean,
+        }
+    ) =&gt; RenderingContext;
+    toDataURL: () =&gt; string;
+    /*
+        将当前 Canvas 保存为一个临时文件。如果使用了开放数据域, 则生成后的文件
+        仅能被用于以下接口: wx.saveImageToPhotosAlbum、wx.shareAppMessage、
+        wx.onShareAppMessage、wx.previewImage、wx.previewMedia、
+        wx.onShareTimeline、wx.showShareImageMenu
+    */
+    toTempFilePath: (req: {
+        // 截取 canvas 的左上角横坐标. 默认值 0
+        x?: number;
+        // 截取 canvas 的左上角纵坐标. 默认值 0
+        y?: number;
+        // 截取 canvas 的宽度. 默认值 canvas 的宽度
+        width?: number;
+        // 截取 canvas 的高度. 默认值 canvas 的高度
+        height?: number;
+        // 目标文件的宽度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的宽度
+        destWidth?: number;
+        // 目标文件的高度, 会将截取的部分拉伸或压缩至该数值. 默认值 canvas 的高度
+        destHeight?: number;
+        // 目标文件的类型. 默认值 png
+        fileType?: "jpg" | "png";
+        /*
+            jpg图片的质量, 仅当 fileType 为 jpg 时有效。取值范围为
+            0.0 (最低) - 1.0 (最高) , 不含 0。不在范围内时当作 1.0
+            默认值 1.0
+        */
+        quality?: number;
+        success?: (
+            tempFilePath: string // canvas 生成的临时文件路径 (本地路径)
+        ) =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+    // toTempFilePath 的同步版本
+    toTempFilePathSync: (req: object) =&gt; tempFilePath: string;
+}
+                </code></pre></td>
             </tr>
 
             <!-- type -->
-            <tr class="type"><td colspan="4">画布</td></tr>
-            <tr><td></td><td>void setPreferredFramesPerSecond(fps: number)</td><td>void setPreferredFramesPerSecond(fps: number)</td><td></td></tr>
+            <tr class="type"><td colspan="4">渲染/帧率</td></tr>
+            <tr>
+                <td colspan="4"><pre><code>
+// 可以修改渲染帧率。默认渲染帧率为 60 帧每秒
+setPreferredFramesPerSecond: (
+    fps: number // 帧率, 有效范围 1 - 60
+) =&gt; void
+                </code></pre></td>
+            </tr>
             <tr><td></td><td>requestAnimationFrame: (() =&gt; void) =&gt; rafID: number</td><td>requestAnimationFrame: (() =&gt; void) =&gt; rafID: number</td><td></td></tr>
             <tr><td></td><td>void cancelAnimationFrame(rafID: number)</td><td>void cancelAnimationFrame(rafID: number)</td><td></td></tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">字体</td></tr>
             <tr><td></td><td>string loadFont(path: string)</td><td>string loadFont(path: string)</td><td></td></tr>
-            <tr><td></td>
+            <tr>
+                <td><pre><code>
+// 获取一行文本的行高
+getTextLineHeight: ({
+    // 字体样式。默认值 normal
+    fontStyle?: "normal" |  // 正常
+                "italic";   // 斜体
+    // 字重
+    fontWeight?: "normal" | // 正常
+                 "bold";    // 粗体
+    // 字号。默认值 16
+    fontSize?: number;
+    // 字体名称
+    fontFamily: string;
+    // 文本内容
+    text: string;
+    succes?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; number // 文本的行高;
+                </code></pre></td>
                 <td>
                     number getTextLineHeight({<pre>
     fontStyle?: string,
@@ -1352,32 +1587,45 @@ void exitMiniProgram({
     complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td></td>
+                <td><pre><code>
+// 获取一行文本的行高
+getTextLineHeight: ({
+    // 字体样式。默认值 normal
+    fontStyle?: "normal" |  // 正常
+                "italic";   // 斜体
+    // 字重
+    fontWeight?: "normal" | // 正常
+                 "bold";    // 粗体
+    // 字号。默认值 16
+    fontSize?: number;
+    // 字体名称
+    fontFamily: string;
+    // 文本内容
+    text: string;
+    succes?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; number // 文本的行高;
+                </code></pre></td>
             </tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">图片</td></tr>
-            <tr><td></td><td>Image createImage()</td><td>Image createImage()</td><td></td></tr>
-            <tr><td></td>
-                <td>
-                    Image {<pre>
-    src: string,
-    width: number,
-    height: number,
-    onload: () =&gt; void,
-    onerror: (e?: any) =&gt; void,</pre>
-                    }
-                </td>
-                <td>
-                    Image {<pre>
-    src: string,
-    width: number,
-    height: number,
-    onload: () =&gt; void,
-    onerror: (e?: any) =&gt; void,</pre>
-                    }
-                </td>
-                <td></td>
+            <tr>
+                <td colspan="4"><pre><code>
+createImage: () =&gt; Image {
+    // 图片的 URL
+    src: string;
+    // 图片的真实宽度
+    width: number;
+    // 图片的真实高度
+    height: number;
+    // 图片加载完成后触发的回调函数
+    onload?: () =&gt; void;
+    // 图片加载发生错误后触发的回调函数
+    onerror?: () =&gt; void;
+};
+                </code></pre></td>
             </tr>
 
             <!-- module -->
@@ -1393,15 +1641,23 @@ void exitMiniProgram({
     complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td>
-                    void updateKeyboard({<pre>
+                <td><pre>
+void updateKeyboard({
     value: string,
     success?: () =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre><code>
+// 更新键盘输入框内容。只有当键盘处于拉起状态时才会产生效果
+updateKeyboard: (
+    value: string; // 键盘输入框的当前值
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+) => void;
+                </code></pre></td>
             </tr>
             <tr><td></td>
                 <td>
@@ -1425,7 +1681,27 @@ void exitMiniProgram({
     confirmType?: "send" | "search" | "next" | "go" | "done"</pre>
                     })
                 </td>
-                <td></td>
+                <td><pre><code class="language-typescript">
+// 显示键盘
+showKeyboard: ({
+    defaultValue: string;   // 键盘输入框显示的默认值
+    maxLength: number;      // 键盘中文本的最大长度
+    multiple: boolean;      // 是否为多行输入
+    confirmHold: boolean;   // 当点击完成时键盘是否保持显示
+    // 键盘右下角 confirm 按钮的类型, 只影响按钮的文本内容
+    confirmType: "done"     | // 完成
+                 "next"     | // 下一个
+                 "search"   | // 搜索
+                 "go"       | // 前往
+                 "send";      // 发送
+    //  键盘类型, 默认为文本类型, 客户端8.0.57以上支持数字键盘
+    keyboardType: "text"  | // 文本
+                  "number"; // 数字
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
             </tr>
             <tr><td></td><td>void onKeyboardInput( (value: string) =&gt; void )</td><td>void onKeyboardInput( (value: string) =&gt; void )</td><td></td></tr>
             <tr><td></td><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td>void onKeyboardConfirm( (value: string) =&gt; void )</td><td></td></tr>
@@ -1472,32 +1748,94 @@ void exitMiniProgram({
             <tr class="type"><td colspan="4">菜单</td></tr>
             <tr class="redFont"><td></td>
                 <td>-</td>
-                <td>
-                    getMenuButtonBoundingClientRect: () =&gt; {<pre>
-    left: number;
-    top: number;
-    width: number;
-    height: number</pre>
-                    }
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td>
-                <td>-</td>
-                <td>
-                    setMenuStyle: (param: {<pre>
+                <td><pre>
+setMenuStyle: (param: {
     style: "light" | "dark";
     success?: () =&gt; void;
     fail?: () =&gt; void;
-    complete?: () =&gt; void;</pre>
-                    }) =&gt; void
-                </td>
+    complete?: () =&gt; void;
+}) =&gt; void
+                </pre></td>
+                <td><pre><code>
+// 动态设置通过右上角按钮拉起的菜单的样式。
+setMenuStyle: ({
+    style: "light" | "dark";
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void
+                </code></pre></td>
+            </tr>
+            <tr class="redFont">
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+                <td><pre><code>
+// 监听官方组件信息变化事件
+void onOfficialComponentsInfoChange(listener: ({
+    // 全部组件的信息
+    OfficialComponentsInfo: {
+        // 通知组件信息
+        notificationComponentInfo: {
+            // 组件的名称
+            name: string;
+            // 组件是否显示
+            isVisible: boolean;
+            // 组件的布局位置信息
+            boundingClientRect: {
+                width: number;  // 宽度, 单位: px
+                height: number; // 高度, 单位: px
+                top: number;    // 上边界坐标, 单位: px
+                right: number;  // 右边界坐标, 单位: px
+                bottom: number; // 下边界坐标, 单位: px
+                left: number;   // 左边界坐标, 单位: px
+            };
+            // 福利组件信息
+            rewardsComponentInfo: {
+                // 组件的名称
+                name: string;
+
+            }
+        }
+    }
+}) =&gt; void)
+                </code></pre></td>
+            </tr>
+            <tr class="redFont">
                 <td></td>
+                <td>-</td>
+                <td><pre>
+// 获取菜单按钮 (右上角胶囊按钮) 的布局位置信息。坐标信息以屏幕左上角为原点。
+getMenuButtonBoundingClientRect: () =&gt; {
+    left: number;
+    top: number;
+    width: number;
+    height: number
+}
+                </pre></td>
+                <td><pre><code>
+// 获取菜单按钮 (右上角胶囊按钮) 的布局位置信息。坐标信息以屏幕左上角为原点。
+getMenuButtonBoundingClientRect: () =&gt; {
+    width: number;  // 宽度, 单位: px
+    height: number; // 高度, 单位: px
+    top: number;    // 上边界坐标, 单位: px
+    right: number;  // 右边界坐标, 单位: px
+    bottom: number; // 下边界坐标, 单位: px
+    left: number;   // 左边界坐标, 单位: px
+}
+                </code></pre></td>
             </tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">交互</td></tr>
-            <tr class="redFont"><td></td>
+            <tr class="redFont">
+                <td><pre><code>
+showToast: ({
+    // 提示内容
+    title: string;
+    // 图标
+}) =&gt; void
+                </code></pre></td>
                 <td>-</td>
                 <td>
                     showToast(param: {<pre>
@@ -1510,7 +1848,26 @@ void exitMiniProgram({
     complete?: () =&gt; void;</pre>
                     }): void
                 </td>
-                <td></td>
+                <td><pre><code>
+showToast: ({
+    // 提示内容
+    title: string;
+    // 图标, 默认 success
+    icon?: "success" | // 显示成功图标, 此时 title 文本最多显示 7 个汉字长度
+           "error" |   // 显示失败图标, 此时 title 文本最多显示 7 个汉字长度
+           "loading" | // 显示加载图标, 此时 title 文本最多显示 7 个汉字长度
+           "none";     // 不显示图标, 此时 title 文本最多可显示两行
+    // 自定义图标的本地路径, image 的优先级高于 icon
+    image?: string;
+    // 提示的延迟时间. 默认值 1500
+    duration?: number;
+    // 是否显示透明蒙层, 防止触摸穿透. 默认值 false
+    mask?: boolean;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void
+                </code></pre></td>
             </tr>
             <tr class="redFont"><td></td>
                 <td>-</td>
@@ -1564,13 +1921,48 @@ void exitMiniProgram({
     complete?: (() =&gt; void) | undefined;</pre>
                     }): void;
                 </td>
-                <td></td>
+                <td><pre><code>
+// 显示模态对话框
+showModal(param: {
+    // 提示的标题
+    title?: string;
+    // 提示的内容
+    content?: string;
+    /**
+    * 是否显示取消按钮, 默认true
+    */
+    showCancel?: boolean | undefined;
+    /**
+    * 取消按钮的文字, 最多 4 个字符串
+    */
+    cancelText?: string | undefined;
+    /**
+    * 取消按钮的文字颜色, 必须是 16 进制格式的颜色字符串, 默认值#000000
+    */
+    cancelColor?: string | undefined;
+    /**
+    * 确认按钮的文字, 最多 4 个字符串
+    */
+    confirmText?: string | undefined;
+    /**
+    * 确认按钮的文字颜色, 必须是 16 进制格式的颜色字符串, 默认值#3cc51f
+    */
+    confirmColor?: string | undefined;
+    success?: ((res: {
+        confirm?: boolean | undefined;
+        cancel?: boolean | undefined
+    }) =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </code></pre></td>
             </tr>
 
-            <tr class="redFont"><td></td>
+            <tr class="redFont">
                 <td>-</td>
-                <td>
-                    showLoading(prms?: {<pre>
+                <td>-</td>
+                <td><pre>
+showLoading(prms?: {
     /**
     * 提示的内容
     */
@@ -1581,12 +1973,21 @@ void exitMiniProgram({
     mask?: boolean | undefined;
     success?: (() =&gt; void) | undefined;
     fail?: (() =&gt; void) | undefined;
-    complete?: (() =&gt; void) | undefined;</pre>
-                    }): void
-                </td>
-                <td></td>
+    complete?: (() =&gt; void) | undefined;
+}): void
+                </pre></td>
+                <td><pre><code>
+showLoading: ({
+    // 提示的内容
+    title: string;
+    // 是否显示透明蒙层, 防止触摸穿透. 默认值 false
+    mask?: boolean;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+                </code></pre></td>
             </tr>
-
             <tr class="redFont"><td></td>
                 <td>-</td>
                 <td>
@@ -1599,10 +2000,11 @@ void exitMiniProgram({
                 <td></td>
             </tr>
 
-            <tr class="redFont"><td></td>
+            <tr class="redFont">
+                <td></td>
                 <td>-</td>
-                <td>
-                    showActionSheet(params: {<pre>
+                <td><pre>
+showActionSheet(params: {
     /**
     * 按钮的文字数组, 数组长度最大为 6
     */
@@ -1613,10 +2015,22 @@ void exitMiniProgram({
     itemColor?: string | undefined;
     success?: (() =&gt; void) | undefined;
     fail?: (() =&gt; void) | undefined;
-    complete?: (() =&gt; void) | undefined;</pre>
-                    }): void;
-                </td>
-                <td></td>
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </pre></td>
+                <td><pre><code>
+showActionSheet(params: {
+    // 警示文案
+    alertText?: string;
+    // 按钮的文字数组, 数组长度最大为 6
+    itemList: string[];
+    // 按钮的文字颜色, 默认值 #000000
+    itemColor?: string;
+    success?:   () =&gt; void;
+    fail?:      () =&gt; void;
+    complete?:  () =&gt; void;
+}): void;
+                </code></pre></td>
             </tr>
 
             <!-- type -->
@@ -1670,14 +2084,259 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td></td>
+                <td><pre><code>
+request: ({
+    // 开发者服务器接口地址
+    url: string;
+    // 请求的参数
+    data?: string | object | ArrayBuffer;
+    /*
+        设置请求的 header, header 中不能设置 Referer。
+        content-type 默认为 application/json
+    */
+    header?: Object;
+    // 超时时间, 单位为毫秒。默认值为 60000
+    timeout?: number;
+    // HTTP 请求方法. 默认值 “GET”
+    method?: "OPTIONS" |    // HTTP 请求 OPTIONS
+             "GET" |        // HTTP 请求 GET
+             "HEAD" |       // HTTP 请求 HEAD
+             "POST" |       // HTTP 请求 POST
+             "PUT" |        // HTTP 请求 PUT
+             "DELETE" |     // HTTP 请求 DELETE
+             "TRACE" |      // HTTP 请求 TRACE
+             "CONNECT";     // HTTP 请求 CONNECT
+    /*
+        返回的数据格式。值为 json 时, 返回的数据为 JSON,
+        返回后会对返回的数据进行一次 JSON.parse;
+        其他值则不对返回的内容进行 JSON.parse
+        默认值 “json”
+    */
+    dataType?: string;
+    // 响应的数据类型. 默认值 "text"
+    responseType?: "text" |         // 响应的数据为文本
+                   "arraybuffer";   // 响应的数据为 ArrayBuffer
+    /*
+        使用高性能模式。从基础库 v3.5.0 开始在 Android 端默认开启,
+        其他端暂不生效。该模式下有更优的网络性能表现, 更多信息请查看下方说明。
+        默认值 true
+    */
+    useHighPerformanceMode?: boolean;
+    // 开启 http2. 默认值 false
+    enableHttp2?: boolean;
+    /*
+        是否开启 profile。iOS 和 Android 端默认开启, 其他端暂不支持。
+        开启后可在接口回调的 res.profile 中查看性能调试信息。
+        默认值 true
+    */
+    enableProfile?: boolean;
+    /*
+        是否开启 Quic/h3 协议 (iOS 微信目前使用 gQUIC-Q43; Android
+        微信在 v8.0.54 前使用 gQUIC-Q43, v8.0.54 开始使用 IETF QUIC,
+        即 h3 协议; PC微信使用 IETF QUIC, 即 h3 协议)
+        默认值 false
+    */
+    enableQuic?: boolean;
+    // 开启 Http 缓存. 默认值 false
+    enableCache?: boolean;
+    /*
+        是否开启 HttpDNS 服务。如开启, 需要同时填入 httpDNSServiceId.
+        HttpDNS 用法详见 移动解析HttpDNS. 默认值 false
+    */
+    enableHttpDNS?: boolean;
+    // HttpDNS 服务商 I
+    httpDNSServiceId?: string;
+    /*
+        HttpDNS 超时时间。HttpDNS解析时间超过该值时不再走HttpDNS,
+        本次请求将回退到localDNS。默认为 60000 毫秒
+    */
+    httpDNSTimeout?: number;
+    // 开启 transfer-encoding chunked. 默认值 false
+    enableChunked?: boolean;
+    // 强制使用蜂窝网络发送请求. 默认值 false
+    forceCellularNetwork?: boolean;
+    // 重定向拦截策略. 默认值 “follow”
+    redirect?: "follow" |   // 不拦截重定向, 即客户端自动处理重定向
+               /*
+                   拦截重定向。开启后, 当 http 状态码为 3xx 时客户端不再自动重定向,
+                   而是触发 onHeadersReceived 回调, 并结束本次 request 请求。
+                   可通过 onHeadersReceived 回调中的 header.Location
+                   获取重定向的 url
+               */
+               "manual";
+    success?: ({
+        // 开发者服务器返回的数据
+        data: string | Object | Arraybuffer;
+        // 开发者服务器返回的 HTTP 状态码
+        statusCode: number;
+        // 开发者服务器返回的 HTTP Response Header
+        header: Object;
+        // 开发者服务器返回的 cookies
+        cookies: string[];
+        // 网络请求过程中一些调试信息
+        profile: {
+            // 调用接口的时间
+            invokeStart: number;
+            // httpDNS 开始查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpStart: number;
+            // httpDNS 完成查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpEnd: number;
+            // 开始排队的时间。达到并行上限时才需要排队
+            queueStart: number;
+            /*
+                结束排队的时间。达到并行上限时才需要排队。如果未发生排队,
+                则该字段和 queueStart 字段值相同
+            */
+            queueEnd: number;
+            /*
+                第一个 HTTP 重定向发生时的时间。有跳转且是同域名内的重定向才算,
+                否则值为 0
+            */
+            redirectStart: number;
+            /*
+                最后一个 HTTP 重定向完成时的时间。有跳转且是同域名内部的重定向才算,
+                否则值为 0
+            */
+            redirectEnd: number;
+            // 组件准备好使用 HTTP 请求抓取资源的时间, 这发生在检查本地缓存之前
+            fetchStart: number;
+            /*
+                Local DNS 域名查询开始的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpStart: number;
+            /*
+                Local DNS 域名查询完成的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpEnd: number;
+            /*
+                HTTP (TCP)  开始建立连接的时间, 如果是持久连接, 则与
+                fetchStart 值相等。 注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接开始的时间
+            */
+            connectStart: number;
+            /*
+                HTTP (TCP)  完成建立连接的时间 (完成握手) , 如果是持久连接,
+                则与 fetchStart 值相等。注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接完成的时间。 注意这里握手结束,
+                包括安全连接建立完成、SOCKS 授权通过
+            */
+            connectEnd: number;
+            // SSL建立连接的时间,如果不是安全连接,则值为 0
+            SSLconnectionStart: number;
+            // SSL建立完成的时间,如果不是安全连接,则值为 0
+            SSLconnectionEnd: number;
+            /*
+                HTTP请求读取真实文档开始的时间 (完成建立连接) , 包括从本地读取缓存。
+                连接错误重连时, 这里显示的也是新建立连接的时间
+            */
+            requestStart: number;
+            // HTTP请求读取真实文档结束的时间
+            requestEnd: number;
+            // HTTP 开始接收响应的时间 (获取到第一个字节) , 包括从本地读取缓存
+            responseStart: number;
+            // HTTP 响应全部接收完成的时间 (获取到最后一个字节) , 包括从本地读取缓存
+            responseEnd: number;
+            // 当次请求连接过程中实时 rtt
+            rtt: number;
+            /*
+                评估的网络状态 unknown, offline, slow 2g, 2g, 3g, 4g,
+                last/0, 1, 2, 3, 4, 5, 6
+            */
+            estimate_nettype: number;
+            // 协议层根据多个请求评估当前网络的 rtt (仅供参考)
+            httpRttEstimate: number;
+            // 传输层根据多个请求评估的当前网络的 rtt (仅供参考)
+            transportRttEstimate: number;
+            // 评估当前网络下载的kbps
+            downstreamThroughputKbpsEstimate: number;
+            // 当前网络的实际下载kbps
+            throughputKbps: number;
+            // 当前请求的IP
+            peerIP: string;
+            // 当前请求的端口
+            port: number;
+            // 是否复用连接
+            socketReused: boolean;
+            // 发送的字节数
+            sendBytesCount: number;
+            // 收到字节数
+            receivedBytedCount: number;
+            // 使用协议类型, 有效值: http1.1, h2, quic, unknown
+            protocol: string;
+            // 是否走到了高性能模式。基础库 v3.3.4 起支持。
+            usingHighPerformanceMode: boolean;
+        };
+        // 网络请求过程中的一些异常信息, 例如httpdns超时等
+        exception: {
+            retryCount: number; // 本次请求底层重试次数
+            // 本次请求底层失败信, 所有失败信息均符合Errno错误码
+            reasons: {
+                errMsg: string; // 错误原因
+                errno: string; // 错误码
+            }[];
+
+        };
+        /*
+            最终请求是否使用了HttpDNS解析的IP。仅当enableHttpDNS传
+            true时返回此字段。如果开启enableHttpDNS但最终请求未使用
+            HttpDNS解析的IP, 可在exception查看原因
+        */
+        useHttpDNS: boolean;
+    }) =&gt; void;
+    fail?: ({
+        // 错误信息
+        errMsg: string;
+        // errno 错误码, 错误码的详细说明参考 Errno错误码
+        errno: number;
+        exception: {
+            // 本次请求底层重试次数
+            retryCount: number;
+            // 本次请求底层失败信息, 所有失败信息均符合Errno错误码
+            reasons: {
+                errMsg: string; // 错误原因
+                errno: string;  // 错误码
+            }[];
+        };
+        /*
+            最终请求是否使用了HttpDNS解析的IP。仅当 enableHttpDNS 传
+            true 时返回此字段。如果开启 enableHttpDNS 但最终请求未使用
+            HttpDNS解析的IP, 可在exception查看原因
+        */
+        useHttpDNS: boolean;
+    }) =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; RequestTask {
+    // 中断请求任务
+    abort: () =&gt; void;
+    // 移除 Chunk Received 事件的监听函数, 不传参数则移除所有监听函数
+    offChunkReceived: (chunkReceivedCallback: function) =&gt; void;
+    // 移除 HTTP Response Header 事件的监听函数, 不传参数则移除所有监听函数
+    offHeadersReceived: (headersReceivedCallback: function) =&gt; void;
+    // 监听 Transfer-Encoding Chunk Received 事件。当接收到新的chunk时触发。
+    onChunkReceived: (chunkReceivedCallback: (
+        // 返回的chunk buffer
+        data: ArrayBuffer;
+    ) =&gt; void) =&gt; void;
+    onHeadersReceived: (headersReceivedCallback: (
+        // 开发者服务器返回的 HTTP Response Header
+        header: Object;
+        // 开发者服务器返回的 HTTP 状态码
+        statusCode: number;
+        // 开发者服务器返回的 cookies
+        cookies: string[];
+    ) =&gt; void) =&gt; void;
+};
+                </code></pre></td>
             </tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">下载</td></tr>
-            <tr><td></td>
-                <td>
-                    DownloadTask downloadFile({<pre>
+            <tr>
+                <td></td>
+                <td><pre>
+downloadFile({
     url: string,
     header?: Object,
     <span class="redFont">timeout?: number,</span>
@@ -1687,9 +2346,21 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
         <span class="redFont">filePath?: string;</span>
         statusCode: number }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
+    complete?: () =&gt; void
+}) =&gt; DownloadTask {
+    abort: () =&gt; void;
+    onProgressUpdate: (progressupdateCallback: ({
+        pprogress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number
+    }) =&gt; void);
+    offProgressUpdate: (progressupdateCallback: function) =&gt; void;
+    onHeadersReceived( headersReceivedCallback: ({
+        header: Object
+    }) =&gt; void);
+    offHeadersReceived: (headersReceivedCallback: function) =&gt; void;
+};
+                </pre></td>
                 <td>
                     DownloadTask downloadFile({<pre>
     url: string,
@@ -1704,43 +2375,168 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
     complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td></td>
+                <td><pre><code>
+/*
+    下载文件资源到本地。客户端直接发起一个 HTTPS GET 请求,
+    返回文件的本地临时路径 (本地路径), 单次下载允许的最大文件为 200MB。
+    使用前请注意阅读相关说明。
+*/
+downloadFile: ({
+    // 下载资源的 url
+    url: string;
+    // HTTP 请求的 Header, Header 中不能设置 Referer
+    header?: Object;
+    // 超时时间, 单位为毫秒, 默认值为 60000 即一分钟
+    timeout?: number;
+    // 指定文件下载后存储的路径 (本地路径)
+    filePath?: string;
+    /*
+        是否开启 profile。开启后可在接口回调的 res.profile 中查看性能调试信息。
+        默认值 true
+    */
+    enableProfile?: boolean;
+    // 是否开启 http2. 默认值 false
+    enableHttp2?: boolean;
+    /*
+        是否开启 Quic/h3 协议 (iOS 微信目前使用 gQUIC-Q43;
+        Android 微信在 v8.0.54 前使用 gQUIC-Q43, v8.0.54 开始使用 IETF QUIC,
+        即 h3 协议; PC微信使用 IETF QUIC, 即 h3 协议)
+    */
+    enableQuic?: boolean;
+    success: ({
+        /*
+            临时文件路径 (本地路径)。没传入 filePath 指定文件存储路径时会返回,
+            下载后的文件会存储到一个临时文件
+        */
+        tempFilePath: string;
+        // 用户文件路径 (本地路径)。传入 filePath 时会返回, 跟传入的 filePath 一致
+        filePath: string;
+        // 开发者服务器返回的 HTTP 状态码
+        statusCode: number;
+        // 网络请求过程中一些调试信息
+        profile: {
+            // 调用接口的时间
+            invokeStart: number;
+            // httpDNS 开始查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpStart: number;
+            // httpDNS 完成查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpEnd: number;
+            // 开始排队的时间。达到并行上限时才需要排队
+            queueStart: number;
+            /*
+                结束排队的时间。达到并行上限时才需要排队。如果未发生排队,
+                则该字段和 queueStart 字段值相同
+            */
+            queueEnd: number;
+            /*
+                第一个 HTTP 重定向发生时的时间。有跳转且是同域名内的重定向才算,
+                否则值为 0
+            */
+            redirectStart: number;
+            /*
+                最后一个 HTTP 重定向完成时的时间。有跳转且是同域名内部的重定向才算,
+                否则值为 0
+            */
+            redirectEnd: number;
+            // 组件准备好使用 HTTP 请求抓取资源的时间, 这发生在检查本地缓存之前
+            fetchStart: number;
+            /*
+                Local DNS 域名查询开始的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpStart: number;
+            /*
+                Local DNS 域名查询完成的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpEnd: number;
+            /*
+                HTTP (TCP)  开始建立连接的时间, 如果是持久连接, 则与
+                fetchStart 值相等。 注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接开始的时间
+            */
+            connectStart: number;
+            /*
+                HTTP (TCP)  完成建立连接的时间 (完成握手) , 如果是持久连接,
+                则与 fetchStart 值相等。注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接完成的时间。 注意这里握手结束,
+                包括安全连接建立完成、SOCKS 授权通过
+            */
+            connectEnd: number;
+            // SSL建立连接的时间,如果不是安全连接,则值为 0
+            SSLconnectionStart: number;
+            // SSL建立完成的时间,如果不是安全连接,则值为 0
+            SSLconnectionEnd: number;
+            /*
+                HTTP请求读取真实文档开始的时间 (完成建立连接) , 包括从本地读取缓存。
+                连接错误重连时, 这里显示的也是新建立连接的时间
+            */
+            requestStart: number;
+            // HTTP请求读取真实文档结束的时间
+            requestEnd: number;
+            // HTTP 开始接收响应的时间 (获取到第一个字节) , 包括从本地读取缓存
+            responseStart: number;
+            // HTTP 响应全部接收完成的时间 (获取到最后一个字节) , 包括从本地读取缓存
+            responseEnd: number;
+            // 当次请求连接过程中实时 rtt
+            rtt: number;
+            /*
+                评估的网络状态 unknown, offline, slow 2g, 2g, 3g, 4g,
+                last/0, 1, 2, 3, 4, 5, 6
+            */
+            estimate_nettype: number;
+            // 协议层根据多个请求评估当前网络的 rtt (仅供参考)
+            httpRttEstimate: number;
+            // 传输层根据多个请求评估的当前网络的 rtt (仅供参考)
+            transportRttEstimate: number;
+            // 评估当前网络下载的kbps
+            downstreamThroughputKbpsEstimate: number;
+            // 当前网络的实际下载kbps
+            throughputKbps: number;
+            // 当前请求的IP
+            peerIP: string;
+            // 当前请求的端口
+            port: number;
+            // 是否复用连接
+            socketReused: boolean;
+            // 发送的字节数
+            sendBytesCount: number;
+            // 收到字节数
+            receivedBytedCount: number;
+            // 使用协议类型, 有效值: http1.1, h2, quic, unknown
+            protocol: string;
+            // 是否走到了高性能模式。基础库 v3.3.4 起支持。
+            usingHighPerformanceMode: boolean;
+        };
+    }) =&gt; void;
+    fail: () =&gt; void;
+    complete: () =&gt; void;
+}) =&gt; DownloadTask {
+    // 中断下载任务
+    abort: () =&gt; void;
+    // 移除 HTTP Response Header 事件的监听函数, 不传参数则移除所有监听函数。
+    offHeadersReceived: (headersReceivedCallback: function) =&gt; void;
+    // 移除下载进度变化事件的监听函数, 不传参数则移除所有监听函数。
+    offProgressUpdate: (progressUpdateCallback: function) =&gt; void;
+    onHeadersReceived: (headersReceivedCallback: (
+        // 开发者服务器返回的 HTTP Response Header
+        header: Object;
+    ) =&gt; void) =&gt; void;
+    onProgressUpdate: (headersReceivedCallback: ({
+        progress: number;                  // 下载进度百分比
+        totalBytesWritten: number;         // 已经下载的数据长度, 单位 Bytes
+        totalBytesExpectedToWrite: number; // 预期需要下载的数据总长度, 单位 Bytes
+    }) =&gt; void) =&gt; void;
+};
+                </code></pre></td>
             </tr>
-            <tr><td></td><td>void DownloadTask.abort()</td><td>void DownloadTask.abort()</td><td></td></tr>
-            <tr><td></td>
-                <td>
-                    void DownloadTask.onProgressUpdate(progressupdateCallback: ({<pre>
-    pprogress: number,
-    totalBytesWritten: number,
-    totalBytesExpectedToWrite: number</pre>
-                    }) =&gt; void)
-                </td>
-                <td>
-                    void DownloadTask.onProgressUpdate(({<pre>
-    pprogress: number,
-    totalBytesWritten: number,
-    totalBytesExpectedToWrite: number</pre>
-                    }) =&gt; void)
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td><td>void DownloadTask.offProgressUpdate( progressupdateCallback: function)</td><td>-</td><td></td></tr>
-            <tr class="redFont"><td></td>
-                <td>
-                    void DownloadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
-    header: Object</pre>
-                    }) =&gt; void)
-                </td>
-                <td>-</td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td><td>void DownloadTask.offHeadersReceived( headersReceivedCallback: function )</td><td>-</td><td></td></tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">上传</td></tr>
-            <tr><td></td>
-                <td>
-                    UploadTask uploadFile({<pre>
+            <tr>
+                <td></td>
+                <td><pre>
+uploadFile: ({
     url: string,
     filePath: string,
     name: string,
@@ -1752,11 +2548,23 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
         statusCode: number
     }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    UploadTask uploadFile({<pre>
+    complete?: () =&gt; void
+}) =&gt; UploadTask {
+    abort: () =&gt; void;
+    onProgressUpdate: (progressupdateCallback: ({
+        pprogress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number
+    }) =&gt; void);
+    offProgressUpdate: (progressupdateCallback: function) =&gt; void;
+    onHeadersReceived( headersReceivedCallback: ({
+        header: Object
+    }) =&gt; void);
+    offHeadersReceived: (headersReceivedCallback: function) =&gt; void;
+};
+                </pre></td>
+                <td><pre>
+uploadFile: ({
     url: string,
     filePath: string,
     name: string,
@@ -1768,52 +2576,191 @@ XMLHttpRequest.open(method, url<span class="redFont">/*, async, user, password*/
         statusCode: number
     }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td><td>void UploadTask.abort()</td><td>void UploadTask.abort()</td><td></td></tr>
-            <tr><td></td>
-                <td>
-                    void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
-    progress: number,
-    totalBytesWritten: number,
-    totalBytesExpectedToWrite: number</pre>
-                    }) =&gt; void)
-                </td>
-                <td>
-                    void UploadTask.onProgressUpdate(progressUpdateCallback: ({<pre>
-    progress: number,
-    totalBytesWritten: number,
-    totalBytesExpectedToWrite: number</pre>
-                    }) =&gt; void)
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td>
-                <td>void UploadTask.offProgressUpdate( progressUpdateCallback: function )</td>
-                <td>-</td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td>
-                <td>
-                    void UploadTask.onHeadersReceived( headersReceivedCallback: ({<pre>
-    header: Object</pre>
-                    }) =&gt; void)
-                </td>
-                <td>-</td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td>
-                <td>void UploadTask.offHeadersReceived( headersReceivedCallback: function )</td>
-                <td>-</td>
-                <td></td>
+    complete?: () =&gt; void
+}) =&gt; UploadTask {
+    abort: () =&gt; void;
+    onProgressUpdate: (progressupdateCallback: ({
+        pprogress: number,
+        totalBytesWritten: number,
+        totalBytesExpectedToWrite: number
+    }) =&gt; void);
+    -
+    -
+    -
+};
+                </pre></td>
+                <td><pre><code>
+uploadFile: ({
+    // 开发者服务器地址
+    url: string;
+    // 要上传文件资源的路径 (本地路径)
+    filePath: string;
+    // 文件对应的 key, 开发者在服务端可以通过这个 key 获取文件的二进制内容
+    name: string;
+    // HTTP 请求 Header, Header 中不能设置 Referer
+    header?: object;
+    // HTTP 请求中其他额外的 form data
+    formData?: object;
+    // 超时时间, 单位为毫秒
+    timeout?: number;
+    /*
+        是否开启 profile。开启后可在接口回调的 res.profile
+        中查看性能调试信息。默认值 true
+    */
+    enableProfile?: boolean;
+    // 是否开启 http2. 默认值 false
+    enableHttp2?: boolean;
+    /*
+        是否开启 Quic/h3 协议 (iOS 微信目前使用 gQUIC-Q43; Android 微信在 v8.0.54
+        前使用 gQUIC-Q43, v8.0.54 开始使用 IETF QUIC, 即 h3 协议;
+        PC微信使用 IETF QUIC, 即 h3 协议)
+    */
+    enableQuic?: boolean;
+    success: ({
+        data: string; // 开发者服务器返回的数据
+        statusCode: number; // 开发者服务器返回的 HTTP 状态码
+        // 网络请求过程中一些调试信息
+        profile: {
+            // 调用接口的时间
+            invokeStart: number;
+            // httpDNS 开始查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpStart: number;
+            // httpDNS 完成查询的时间。仅当开启 httpDNS 功能时返回该字段。
+            httpDNSDomainLookUpEnd: number;
+            // 开始排队的时间。达到并行上限时才需要排队
+            queueStart: number;
+            /*
+                结束排队的时间。达到并行上限时才需要排队。如果未发生排队,
+                则该字段和 queueStart 字段值相同
+            */
+            queueEnd: number;
+            /*
+                第一个 HTTP 重定向发生时的时间。有跳转且是同域名内的重定向才算,
+                否则值为 0
+            */
+            redirectStart: number;
+            /*
+                最后一个 HTTP 重定向完成时的时间。有跳转且是同域名内部的重定向才算,
+                否则值为 0
+            */
+            redirectEnd: number;
+            // 组件准备好使用 HTTP 请求抓取资源的时间, 这发生在检查本地缓存之前
+            fetchStart: number;
+            /*
+                Local DNS 域名查询开始的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpStart: number;
+            /*
+                Local DNS 域名查询完成的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpEnd: number;
+            /*
+                HTTP (TCP)  开始建立连接的时间, 如果是持久连接, 则与
+                fetchStart 值相等。 注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接开始的时间
+            */
+            connectStart: number;
+            /*
+                HTTP (TCP)  完成建立连接的时间 (完成握手) , 如果是持久连接,
+                则与 fetchStart 值相等。注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接完成的时间。 注意这里握手结束,
+                包括安全连接建立完成、SOCKS 授权通过
+            */
+            connectEnd: number;
+            // SSL建立连接的时间,如果不是安全连接,则值为 0
+            SSLconnectionStart: number;
+            // SSL建立完成的时间,如果不是安全连接,则值为 0
+            SSLconnectionEnd: number;
+            /*
+                HTTP请求读取真实文档开始的时间 (完成建立连接) , 包括从本地读取缓存。
+                连接错误重连时, 这里显示的也是新建立连接的时间
+            */
+            requestStart: number;
+            // HTTP请求读取真实文档结束的时间
+            requestEnd: number;
+            // HTTP 开始接收响应的时间 (获取到第一个字节) , 包括从本地读取缓存
+            responseStart: number;
+            // HTTP 响应全部接收完成的时间 (获取到最后一个字节) , 包括从本地读取缓存
+            responseEnd: number;
+            // 当次请求连接过程中实时 rtt
+            rtt: number;
+            /*
+                评估的网络状态 unknown, offline, slow 2g, 2g, 3g, 4g,
+                last/0, 1, 2, 3, 4, 5, 6
+            */
+            estimate_nettype: number;
+            // 协议层根据多个请求评估当前网络的 rtt (仅供参考)
+            httpRttEstimate: number;
+            // 传输层根据多个请求评估的当前网络的 rtt (仅供参考)
+            transportRttEstimate: number;
+            // 评估当前网络下载的kbps
+            downstreamThroughputKbpsEstimate: number;
+            // 当前网络的实际下载kbps
+            throughputKbps: number;
+            // 当前请求的IP
+            peerIP: string;
+            // 当前请求的端口
+            port: number;
+            // 是否复用连接
+            socketReused: boolean;
+            // 发送的字节数
+            sendBytesCount: number;
+            // 收到字节数
+            receivedBytedCount: number;
+            // 使用协议类型, 有效值: http1.1, h2, quic, unknown
+            protocol: string;
+            // 是否走到了高性能模式。基础库 v3.3.4 起支持。
+            usingHighPerformanceMode: boolean;
+        };
+    }) =&gt; void;
+    fail: () =&gt; void;
+    complete: () =&gt; void;
+}) =&gt; UploadTask {
+    // 中断上传任务
+    abort: () =&gt; void;
+    // 移除 HTTP Response Header 事件的监听函数, 不传参数则移除所有监听函数。
+    offHeadersReceived: (headersReceivedCallback: function) =&gt; void;
+    // 移除上传进度变化事件的监听函数, 不传参数则移除所有监听函数。
+    offProgressUpdate: (progressUpdateCallback: function) =&gt; void;
+    onHeadersReceived: (headersReceivedCallback: (
+        // 开发者服务器返回的 HTTP Response Header
+        header: Object;
+    ) =&gt; void) =&gt; void;
+    onProgressUpdate: (headersReceivedCallback: ({
+        progress: number;                  // 上传进度百分比
+        totalBytesWritten: number;         // 已经上传的数据长度, 单位 Bytes
+        totalBytesExpectedToWrite: number; // 预期需要上传的数据总长度, 单位 Bytes
+    }) =&gt; void) =&gt; void;
+};
+                </code></pre></td>
             </tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">WebSocket</td></tr>
-            <tr class="warnFont"><td></td>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 关闭 WebSocket 连接
+closeSocket: ({
+    // 一个数字值表示关闭连接的状态号, 表示连接被关闭的原因。默认值 1000
+    code?: number;
+    /*
+        一个可读的字符串, 表示连接被关闭的原因。
+        这个字符串必须是不长于 123 字节的 UTF-8 文本 (不是字符) 。
+    */
+    reason?: string;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+                </code></pre></td>
+            </tr>
+            <tr class="warnFont">
+                <td></td>
                 <td>
                     <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebSocket">Web 标准</a> 适配过 wx.WebSocket
                     <pre>
@@ -1839,156 +2786,390 @@ Object extensions: [可选] 扩展数据, 具体说明见下图
     complete?: () =&gt; void</pre>
                     })
                 </td>
+                <td><pre><code>
+connectSocket: ({
+    // 开发者服务器 wss 接口地址
+    url: string;
+    // HTTP Header, Header 中不能设置 Referer
+    header?: object;
+    // 子协议数组
+    protocols?: string[];
+    // 建立 TCP 连接的时候的 TCP_NODELAY 设置. 默认值 false
+    tcpNoDelay?: boolean;
+    // 是否开启压缩扩展 默认值 false
+    perMessageDeflate?: boolean;
+    // 超时时间, 单位为毫秒
+    timeout: number;
+    // 强制使用蜂窝网络发送请求. 默认值 false
+    forceCellularNetwork: boolean;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; SocketTask {
+    close: ({
+        // 一个数字值表示关闭连接的状态号, 表示连接被关闭的原因. 默认值 1000
+        code?: number;
+        /*
+            一个可读的字符串, 表示连接被关闭的原因。
+            这个字符串必须是不长于 123 字节的 UTF-8 文本 (不是字符)
+        */
+        reason?: number;
+        success?: () =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+    onClose: (closeCallback: ({
+        // 一个数字值表示关闭连接的状态号, 表示连接被关闭的原因。
+        code: number;
+        // 一个可读的字符串, 表示连接被关闭的原因。
+        reason: string
+    }) =&gt; void) =&gt; void;
+    onError: (errorCallback: (
+        errMsg: string; // 错误信息
+    ) =&gt; void) =&gt; void;
+    onMessage: (messageCallback: (
+        // 服务器返回的消息
+        data: string | ArrayBuffer
+    ) =&gt; void) =&gt; void;
+    onOpen: (openCalback: ({
+        header: object; // 连接成功的 HTTP 响应 Header
+        profile: {
+            // 组件准备好使用 SOCKET 建立请求的时间, 这发生在检查本地缓存之前
+            fetchStart: number;
+            /*
+                DNS 域名查询开始的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpStart: number;
+            /*
+                DNS 域名查询完成的时间, 如果使用了本地缓存 (即无 DNS 查询)
+                或持久连接, 则与 fetchStart 值相等
+            */
+            domainLookUpEnd: number;
+            /*
+                开始建立连接的时间, 如果是持久连接, 则与 fetchStart 值相等。
+                注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接开始的时间
+            */
+            connectStart: number;
+            /*
+                完成建立连接的时间 (完成握手) , 如果是持久连接,
+                则与 fetchStart 值相等。 注意如果在传输层发生了错误且重新建立连接,
+                则这里显示的是新建立的连接完成的时间。 注意这里握手结束,
+                包括安全连接建立完成、SOCKS 授权通过
+            */
+            connectEnd: number;
+            // 单次连接的耗时, 包括 connect, tls
+            rtt: number;
+            handshakeCost: number; // 握手耗时
+            // 上层请求到返回的耗时
+            cost: number;
+        }
+    }) =&gt; void) =&gt; void;
+    send: ({
+        data: string | ArrayBuffer; // 需要发送的内容
+        success?: () =&gt; void;
+        fail?: () =&gt; void;
+        complete?: () =&gt; void;
+    }) =&gt; void;
+};
+                </code></pre></td>
+            </tr>
+
+            <!-- type -->
+            <tr class="type"><td colspan="4">TCP 通信</td></tr>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+createTCPSocket: ({
+    // 套接字族, 必须是 IPv4 或者 IPv6, 默认是 IPv4
+    type?: "ipv4" | "ipv6";
+}) =&gt; TCPSocket {
+    bindWifi: ({
+        /*
+            当前 wifi 网络的 BSSID, 可通过 wx.getConnectedWifi 获取
+        */
+        BSSID: string;
+    }) =&gt; void;
+    close: () =&gt; void; // 关闭连接
+    connect: ({
+        address: string; // 套接字要连接的地址
+        port: number; // 套接字要连接的端口
+        timeout?: number; // 套接字要连接的超时时间, 默认为 2s
+        /*
+            是否开启 HttpDNS 服务。如开启, 需要同时填入 httpDNSServiceId。
+            HttpDNS 用法详见 移动解析HttpDNS. 默认值 false
+        */
+        enableHttpDNS?: boolean;
+        // HttpDNS 服务商 Id。 HttpDNS 用法详见 移动解析HttpDNS
+        httpDNSServiceId?: string;
+    }) =&gt; void;
+    offBindWifi: (bindWifiCallback: function) =&gt; void;
+    offClose: (closeCallback: function) =&gt; void;
+    offConnect: (connectCallback: function) =&gt; void;
+    offError: (errorCallback: function) =&gt; void;
+    offMessage: (messageCallback: function) =&gt; void;
+    onBindWifi: (bindWifiCallback: () =&gt; void) =&gt; void;
+    onClose: (closeCallback: () =&gt; void) =&gt; void;
+    // 监听当一个 socket 连接成功建立的时候触发该事件
+    onConnect: (
+        connectCallback: ({
+            useHttpDNS: boolean; // 本次连接是否使用了 HttpDNS
+            /*
+                网络请求过程中的一些异常信息 (例如: TCPSocket.connect
+                传了 enableHttpDNS: true, 但最终未使用 HttpDNS 时,
+                exception 就会说明未使用 HttpDNS 的原因)
+            */
+            exception: {
+                reasons: {
+                    errMsg: string; // 错误原因
+                    errno: string; // 错误码
+                }[];
+            };
+            // 发送端地址信息
+            remoteInfo: {
+                address: string; // 发送消息的 socket 的地址
+                family: string;  // 使用的协议族, 为 IPv4 或者 IPv6
+                port: number;    // 端口号
+            };
+            // 接收端地址信息
+            localInfo: {
+                address: string; // 接收消息的 socket 的地址
+                family: string;  // 使用的协议族, 为 IPv4 或者 IPv6
+                port: number;    // 端口号
+            };
+        }) =&gt; void
+    ) =&gt; void;
+    // 监听当错误发生时触发
+    onError: (
+        errorCallback: (
+            errMsg: string; // 错误信息
+        ) =&gt; void
+    ) =&gt; void;
+    // 监听当接收到数据的时触发该事件
+    onMessage: (
+        messageCallback: ({
+            message: ArrayBuffer; // 收到的消息
+            // 发送端地址信息
+            remoteInfo: {
+                address: string; // 发送消息的 socket 的地址
+                family: string;  // 使用的协议族, 为 IPv4 或者 IPv6
+                port: number;    // 端口号
+            }
+        }) =&gt; void;
+    ) =&gt; void;
+    // 在 socket 上发送数据
+    write: (data: string | ArrayBuffer) =&gt; void;
+};
+                </code></pre></td>
             </tr>
 
             <!-- type -->
             <tr class="type"><td colspan="4">UDP 通信</td></tr>
-            <tr class="warnFont"><td></td>
-                <td>
-                    UDPSocket createUDPSocket({<pre>
+            <tr>
+                <td></td>
+                <td><pre>
+createUDPSocket: ({<span class="redFont">
     type: "udp4" | "udp6",
-    reuseAddr?: boolean</pre>
-                    })
-                </td>
-                <td>UDPSocket createUDPSocket()</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>UDPSocket.bind: (port?: number) =&gt; port: number</td>
-                <td>UDPSocket.bind: (port?: number) =&gt; port: number</td>
-                <td></td>
-            </tr>
-            <tr><td></td><td>void UDPSocket.close()</td><td>void UDPSocket.close()</td><td></td></tr>
-            <tr class="redFont"><td></td>
-                <td>
-                    void UDPSocket.connect({<pre>
-    address: string,
-    port: number</pre>
-                    })
-                </td>
-                <td>-</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.onClose( closeCallback: () =&gt; void )</td>
-                <td>void UDPSocket.onClose( closeCallback: () =&gt; void )</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.offClose( closeCallback: function )</td>
-                <td>void UDPSocket.offClose( closeCallback: function )</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void UDPSocket.onError(errorCallback: (error: {<pre>
-    <span class="redFont">code: number,</span>
-    errMsg: string</pre>
-                    }) =&gt; void)
-                </td>
-                <td>
-                    void UDPSocket.onError(errorCallback: (error: {<pre>
-
-    errMsg: string</pre>
-                    }) =&gt; void)
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.offError(errorCallback: function)</td>
-                <td>void UDPSocket.offError(errorCallback: function)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.onListening( listeningCallback: () =&gt; void )</td>
-                <td>void UDPSocket.onListening( listeningCallback: () =&gt; void )</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.offListening( listeningCallback: function )</td>
-                <td>void UDPSocket.offListening( listeningCallback: function )</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void UDPSocket.onMessage( messageCallback: ({<pre>
-    message: ArrayBuffer,
-    remoteInfo: {
+    reuseAddr?: boolean
+</span>}) =&gt; UDPSocket {
+    bind: (port?: number) =&gt; port: number;<span class="redFont">
+    close: () =&gt; void;
+    connect: ({
+        address: string,
+        port: number
+    }) =&gt; void;
+    </span>onClose( closeCallback: () =&gt; void );
+    offClose( closeCallback: function );
+    onError: (errorCallback: (error: {<span class="redFont">
+        code: number,
+        </span>errMsg: string
+    }) =&gt; void);
+    offError(errorCallback: function);
+    onListening( listeningCallback: () =&gt; void );
+    offListening( listeningCallback: function );
+    onMessage( messageCallback: ({
+        message: ArrayBuffer,
+        remoteInfo: {
+            address: string,
+            port: number,
+            family: "IPv4" | "IPv6",
+            size: number
+        },<span class="redFont">
+        localInfo: {
+            address: string,
+            port: number,
+            family: "IPv4" | "IPv6"
+        }
+    </span>}) =&gt; void );
+    offMessage( messageCallback: function );
+    send({
         address: string,
         port: number,
-        family: "IPv4" | "IPv6",
-        size: number
-    }<span class="redFont">,
-    localInfo: {
+        message: string | ArrayBuffer,
+        offset?: number,
+        length?: number
+    });<span class="redFont">
+    setTTL( ttl: number );
+    /*
+        用法与 send 方法相同, 如果没有预先调用 connect 则与 send 无差异,
+        如果预先调用了 connect, 则不会使用传入的地址和端口参数
+        (注意, 即使预先调用了 connect 也需要在本接口填入地址和端口参数, 不可省略)
+    */
+    write({
         address: string,
         port: number,
-        family: "IPv4" | "IPv6"
-    }</span></pre>
-                    }) =&gt; void )
-                </td>
-                <td>
-                    void UDPSocket.onMessage( messageCallback: ({<pre>
-    message: ArrayBuffer,
-    remoteInfo: {
+        message: string | ArrayBuffer,
+        offset?: number,
+        length?: number
+    })
+</span>};
+                </pre></td>
+                <td><pre>
+createUDPSocket() =&gt; UDPSocket {
+    bind: (port?: number) =&gt; port: number;
+    close: () =&gt; void;
+    onClose( closeCallback: () =&gt; void );
+    offClose( closeCallback: function );
+    onError: (errorCallback: (error: {
+        errMsg: string
+    }) =&gt; void);
+    offError(errorCallback: function);
+    onListening( listeningCallback: () =&gt; void );
+    offListening( listeningCallback: function );
+    onMessage( messageCallback: ({
+        message: ArrayBuffer,
+        remoteInfo: {
+            address: string,
+            port: number,
+            family: "IPv4" | "IPv6",
+            size: number
+        }
+    }) =&gt; void );
+    offMessage( messageCallback: function );
+    send({
         address: string,
         port: number,
-        family: "IPv4" | "IPv6",
-        size: number
-
-
-
-
-
-    }</pre>
-                    }) =&gt; void )
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void UDPSocket.offMessage( messageCallback: function )</td>
-                <td>void UDPSocket.offMessage( messageCallback: function )</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void UDPSocket.send({<pre>
-    address: string,
-    port: number,
-    message: string | ArrayBuffer,
-    offset?: number,
-    length?: number</pre>
-                    })
-                </td>
-                <td>
-                    void UDPSocket.send({<pre>
-    address: string,
-    port: number,
-    message: string | ArrayBuffer,
-    offset?: number,
-    length?: number</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr class="redFont"><td></td><td>void UDPSocket.setTTL( ttl: number )</td><td>-</td><td></td></tr>
-            <tr class="redFont"><td></td>
-                <td>
-                    void UDPSocket.write({<pre>
-    address: string,
-    port: number,
-    message: string | ArrayBuffer,
-    offset?: number,
-    length?: number</pre>
-                    })
-                    <pre style="font-size: 14px; color: gray;">
-// 用法与 send 方法相同, 如果没有预先调用 connect 则与 send 无差异,
-如果预先调用了 connect, 则不会使用传入的地址和端口参数
-(注意, 即使预先调用了 connect 也需要在本接口填入地址和端口参数, 不可省略)
-                    </pre>
-                </td>
-                <td>-</td>
-                <td></td>
+        message: string | ArrayBuffer,
+        offset?: number,
+        length?: number
+    });
+};
+                </pre></td>
+                <td><pre><code>
+// 创建一个 UDP Socket 实例
+createUDPSocket: (
+    // 套接字族, 必须是 udp4 或 udp6, 默认是 udp4
+    type?: "upp4" | "udp6";
+) =&gt; UDPSocket {
+    // 绑定一个系统随机分配的可用端口, 或绑定一个指定的端口号
+    bind: (
+        // 指定要绑定的端口号, 不传则返回系统随机分配的可用端口
+        port: number
+    ) =&gt; number /* 绑定成功的端口号 */;
+    /*
+        关闭 UDP Socket 实例, 相当于销毁。 在关闭之后, UDP Socket
+        实例不能再发送消息, 每次调用 UDPSocket.send 将会触发错误事件,
+        并且 message 事件回调函数也不会再也执行。
+        在 UDPSocket 实例被创建后将被 Native 强引用, 保证其不被 GC。
+        在 UDPSocket.close 后将解除对其的强引用, 让 UDPSocket 实例遵从 GC。
+    */
+    close: () =&gt; void;
+    connect: ({
+        address: string; // 要发消息的地址
+        port: string; // 要发送消息的端口号
+    }) =&gt; void;
+    // 移除关闭事件的监听函数
+    offClose: (closeCallback: function) =&gt; void;
+    // 移除错误事件的监听函数
+    offError: (errorCallback: function) =&gt; void;
+    // 移除开始监听数据包消息的事件的监听函数
+    offListening: (listeningCallback: function) =&gt; void;
+    // 移除收到消息的事件的监听函数
+    offMessage: (messageCallback: function) =&gt; void;
+    // 监听关闭事件
+    onclose: (closeCallback: () =&gt; void) =&gt; void;
+    // 监听错误事件
+    onError: (errorCallback: (
+        errMsg: string; // 错误信息
+    ) =&gt; void);
+    // 监听开始监听数据包消息的事件
+    onListening: (listeningCallback: () =&gt; void) =&gt; void;
+    onMessage: (
+        messageCallback: ({
+            message: ArrayBuffer; // 收到的消息。消息长度需要小于4096
+            // 发送端地址信息
+            remoteInfo: {
+                address: string; // 发送消息的 socket 的地址
+                family: string;  // 使用的协议族, 为 IPv4 或者 IPv6
+                port: number;    // 端口号
+                size: number;    // message 的大小, 单位: 字节
+            };
+            // 接收端地址信息
+            localInfo: {
+                address: string; // 接收消息的 socket 的地址
+                family: string;  // 使用的协议族, 为 IPv4 或者 IPv6
+                port: number;    // 端口号
+            };
+        }) =&gt; void
+    ) =&gt; void;
+    send: ({
+        /*
+            要发消息的地址。在基础库 &lt;= 2.9.3 版本必须是和本机同网段的 IP 地址,
+            或安全域名列表内的域名地址；之后版本可以是任意 IP 和域名
+        */
+        address: string;
+        port: number; // 要发送消息的端口号
+        message: string | ArrayBuffer; // 要发送的数据
+        /*
+            发送数据的偏移量, 仅当 message 为 ArrayBuffer 类型时有效
+            默认值 0
+        */
+        offset?: number;
+        /*
+            发送数据的长度, 仅当 message 为 ArrayBuffer 类型时有效
+            默认值 message.byteLength
+        */
+        length?: number;
+        // // 向指定地址发消息时, 是否要开启广播, 基础库 2.24.0 开始支持
+        setBroadcast?: boolean;
+    }) =&gt; void;
+    // 设置 IP_TTL 套接字选项, 用于设置一个 IP 数据包传输时允许的最大跳步数
+    sendTTL: (
+        ttl: number; // ttl 参数可以是 0 到 255 之间
+    ) =&gt; void;
+    /*
+        用法与 send 方法相同, 如果没有预先调用 connect 则与 send 无差异
+         (注意即使调用了 connect 也需要在本接口填入地址和端口参数)
+    */
+    write: ({
+        /*
+            要发消息的地址。在基础库 &lt;= 2.9.3 版本必须是和本机同网段的 IP 地址,
+            或安全域名列表内的域名地址；之后版本可以是任意 IP 和域名
+        */
+        address: string;
+        port: number; // 要发送消息的端口号
+        message: string | ArrayBuffer; // 要发送的数据
+        /*
+            发送数据的偏移量, 仅当 message 为 ArrayBuffer 类型时有效
+            默认值 0
+        */
+        offset?: number;
+        /*
+            发送数据的长度, 仅当 message 为 ArrayBuffer 类型时有效
+            默认值 message.byteLength
+        */
+        length?: number;
+        /*
+            向指定地址发消息时, 是否要开启广播, 基础库 2.24.0 开始支持
+            默认值 false
+        */
+        setBroadcast?: boolean;
+    }) =&gt; void;
+};
+                </code></pre></td>
             </tr>
 
             <!-- module -->
@@ -2055,7 +3236,108 @@ void setStorage({
 void setStorageSync(key: string, data: any)
                     </pre>
                 </td>
-                <td></td>
+                <td><pre><code>
+setStorageSync: (
+    // 本地缓存中指定的 key
+    string key,
+    // 需要存储的内容。只支持原生类型、Date、及能够通过JSON.stringify序列化的对象。
+    any data
+) =&gt; void;
+
+setStorage: ({
+    // 本地缓存中指定的 key
+    key: string;
+    // 需要存储的内容。只支持原生类型、Date、及能够通过JSON.stringify序列化的对象。
+    data: any;
+    /*
+        是否开启加密存储。只有异步的 setStorage 接口支持开启加密存储。开启后,
+        将会对 data 使用 AES128 加密, 接口回调耗时将会增加。若开启加密存储,
+        setStorage 和 getStorage 需要同时声明 encrypt 的值为 true。此外,
+        由于加密后的数据会比原始数据膨胀1.4倍, 因此开启 encrypt 的情况下,
+        单个 key 允许存储的最大数据长度为 0.7MB, 所有数据存储上限为 7.1MB.
+        默认值 false
+    */
+    encrypt?: boolean;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+
+// 根据 URL 销毁存在内存中的数据
+revokeBufferURL: (
+    url: string; // 需要销毁的二进制数据 URL
+) =&gt; void;
+
+// removeStorage 的同步版本
+removeStorageSync: (
+    key: string // 本地缓存中指定的 key
+) =&gt; void;
+
+// 从本地缓存中移除指定 key
+removeStorage: ({
+    key: string; // 本地缓存中指定的 key
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+
+// 从本地缓存中同步获取指定 key 的内容
+getStorageSync: (
+    key: string // 本地缓存中指定的 key
+) =&gt; any /* key对应的内容 */;
+
+// getStorageInfo 的同步版本
+getStorageInfoSync: () =&gt; {
+    keys: string[];         // 当前 storage 中所有的 key
+    currentSize: number;    // 当前占用的空间大小, 单位 KB
+    limitSize: number;      // 限制的空间大小, 单位 KB
+};
+
+// 异步获取当前storage的相关信息
+getStorageInfo: ({
+    success?: ({
+        keys: string[];         // 当前 storage 中所有的 key
+        currentSize: number;    // 当前占用的空间大小, 单位 KB
+        limitSize: number;      // 限制的空间大小, 单位 KB
+    }) =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+
+// 从本地缓存中异步获取指定 key 的内容
+getStorage: ({
+    key: string; // 本地缓存中指定的 key
+    /*
+        是否开启加密存储。只有异步的 setStorage 接口支持开启加密存储。开启后,
+        将会对 data 使用 AES128 加密, 接口回调耗时将会增加。若开启加密存储,
+        setStorage 和 getStorage 需要同时声明 encrypt 的值为 true。此外,
+        由于加密后的数据会比原始数据膨胀1.4倍, 因此开启 encrypt 的情况下,
+        单个 key 允许存储的最大数据长度为 0.7MB, 所有数据存储上限为 7.1MB.
+        默认值 false
+    */
+    encrypt?: boolean;
+    success?: ({
+        data: any; // key 对应的内容
+    }) =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+
+// 根据传入的 buffer 创建一个唯一的 URL 存在内存中
+createBufferURL: (
+    buffer: ArrayBuffer | TypedArray; // 需要存入内存的二进制数据
+) =&gt; string;
+
+// clearStorage 的同步版本
+clearStorageSync: () =&gt; void;
+
+// 清理本地数据缓存
+clearStorage: ({
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+                </code></pre></td>
             </tr>
 
             <!-- module -->
@@ -2077,12 +3359,342 @@ void setStorageSync(key: string, data: any)
                 <td>-</td>
                 <td></td>
             </tr>
-            <tr><td></td>
-                <td>InnerAudioContext createInnerAudioContext()</td>
-                <td>InnerAudioContext createInnerAudioContext()</td>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 获取当前支持的音频输入源
+getAvailableAudioSources: ({
+    success?: ({
+        /*
+            支持的音频输入源列表, 可在 RecorderManager.start() 接口中使用
+            合法值
+            auto: 自动设置, 默认使用手机麦克风, 插上耳麦后自动切换使用耳机麦克风, 所有平台适用
+            buildInMic: 手机麦克风, 仅限 iOS
+            headsetMic: 耳机麦克风, 仅限 iO
+            mic: 麦克风 (没插耳麦时是手机麦克风, 插耳麦时是耳机麦克风) , 仅限 Android
+            camcorder: 同 mic, 适用于录制音视频内容, 仅限 Android
+            voice_communication: 同 mic, 适用于实时沟通, 仅限 Android
+            voice_recognition: 同 mic, 适用于语音识别, 仅限 Android
+        */
+        audioSources: string[];
+    }) =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) =&gt; void;
+                </code></pre></td>
             </tr>
-            <tr><td></td>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 创建 WebAudio 上下文
+createWebAudioContext: () =&gt; WebAudioContext {
+    close: string;
+    onstatechange: function;
+    currentTime: number;
+    destination: WebAudioContextNode;
+    listener: AudioListener;
+    sampleRate: number;
+    close: () =&gt; Promise;
+    resume: () =&gt; Promise;
+    suspend: () =&gt; Promise;
+    createIIRFilter: (
+        feedforward: number[],
+        feedback: number[]
+    ) =&gt; IIRFilterNode;
+    createWaveShaper: () =&gt; WaveShaperNode;
+    // 创建一个ConstantSourceNode
+    ConstantSourceNode createConstantSource()
+    // 创建一个OscillatorNode
+    OscillatorNode createOscillator()
+    // 创建一个GainNode
+    GainNode createGain()
+    // 创建一个PeriodicWaveNode
+    PeriodicWaveNode createPeriodicWave(
+        Float32Array real,
+        Float32Array imag,
+        object constraints
+    )
+    // 创建一个BiquadFilterNode
+    BiquadFilterNode createBiquadFilter()
+    // 创建一个BufferSourceNode实例, 通过AudioBuffer对象来播放音频数据。
+    BufferSourceNode createBufferSource()
+    // 创建一个ChannelMergerNode
+    ChannelMergerNode createChannelMerger(number numberOfInputs)
+    // 创建一个ChannelSplitterNode
+    ChannelSplitterNode createChannelSplitter(number numberOfOutputs)
+    // 创建一个DelayNode
+    DelayNode createDelay(number maxDelayTime)
+    // 创建一个DynamicsCompressorNode
+    DynamicsCompressorNode createDynamicsCompressor()
+    // 创建一个ScriptProcessorNode
+    ScriptProcessorNode createScriptProcessor(
+        number bufferSize,
+        number numberOfInputChannels,
+        number numberOfOutputChannels
+    )
+    // 创建一个 AnalyserNode 。可以用来获取音频时间和频率数据, 以及实现数据可视化。
+    AnalyserNode createAnalyser()
+    // 创建一个PannerNode
+    PannerNode createPanner()
+    // 创建一个AudioBuffer, 代表着一段驻留在内存中的短音频
+    AudioBuffer createBuffer(
+        number numOfChannels,
+        number length,
+        number sampleRate
+    )
+    // 异步解码一段资源为AudioBuffer。
+    AudioBuffer decodeAudioData(
+        ArrayBuffer audioData,
+        function successCallback,
+        function errorCallback
+    )
+};
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+/*
+    创建媒体音频播放器对象 MediaAudioPlayer 对象,
+    可用于播放视频解码器 VideoDecoder 输出的音频。
+*/
+createMediaAudioPlayer: () =&gt; MediaAudioPlayer {
+    volume: number; // 音量。范围 0~1。默认为 1
+    启动播放器
+    Promise start()
+    添加音频源
+    Promise addAudioSource(VideoDecoder source)
+    移除音频源
+    Promise removeAudioSource(VideoDecoder source)
+    停止播放器
+    Promise stop()
+    销毁播放器
+    Promise destroy()
+};
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>InnerAudioContext createInnerAudioContext()</td>
+                <td><pre>
+createInnerAudioContext: () =&gt; InnerAudioContext {
+    src: string,
+    autoplay: boolean,
+    loop: boolean,
+    volume: number,
+    duration: number,       readonly
+    currentTime: number,    readonly
+    buffered: number,       readonly
+    paused: boolean,
+    <span class="redFont">obeyMuteSwitch: boolean
+    </span>// 播放
+    play()
+
+    // 暂停。暂停后的音频再播放会从暂停处开始播放
+    pause()
+
+    // 停止。停止后的音频再播放会从头开始播放。
+    stop()
+
+    // 跳转到指定位置, 单位 s。精确到小数点后 3 位
+    seek(number position)
+
+    // 销毁当前实例
+    destroy()
+
+    // 监听音频进入可以播放状态的事件。但不保证后面可以流畅播放
+    onCanplay(canplayCallback: function)
+
+    // 移除音频进入可以播放状态的事件的监听函数
+    offCanplay(canplayCallback: function)
+
+    // 监听音频播放事件
+    onPlay(playCallback: function)
+
+    // 移除音频播放事件的监听函数
+    offPlay(playCallback: function)
+
+    // 监听音频暂停事件
+    onPause(pauseCallback: function)
+
+    // 移除音频暂停事件的监听函数
+    offPause(pauseCallback: function)
+
+    // 监听音频停止事件
+    onStop(stopCallback: function)
+
+    // 移除音频停止事件的监听函数
+    offStop(stopCallback: function)
+
+    // 监听音频自然播放至结束的事件
+    onEnded(endedCallback: function)
+
+    // 移除音频自然播放至结束的事件的监听函数
+    offEnded(endedCallback: function)
+
+    // 监听音频播放进度更新事件
+    onTimeUpdate(timeUpdateCallback: function)
+
+    // 移除音频播放进度更新事件的监听函数
+    offTimeUpdate(timeUpdateCallback: function)
+
+    // 监听音频播放错误事件
+    onError(errorCallback: () =&gt; void )
+
+    // 移除音频播放错误事件的监听函数
+    offError(errorCallback: function)
+
+    // 监听音频加载中事件。当音频因为数据不足, 需要停下来加载时会触发
+    onWaiting(waitingCallback: function)
+
+    // 移除音频加载中事件的监听函数
+    offWaiting(waitingCallback: function)
+
+    // 监听音频进行跳转操作的事件
+    onSeeking(seekingCallback: function)
+
+    // 移除音频进行跳转操作的事件的监听函数
+    offSeeking(seekingCallback: function)
+
+    // 监听音频完成跳转操作的事件
+    onSeeked(seekedCallback: function)
+
+    // 移除音频完成跳转操作的事件的监听函数
+    offSeeked(seekedCallback: function)
+};
+                </pre></td>
+                <td><pre><code>
+createInnerAudioContext: (
+    /*
+        是否使用 WebAudio 作为底层音频驱动, 默认关闭。
+        对于短音频、播放频繁的音频建议开启此选项, 开启后将获得更优的性能表现。
+        由于开启此选项后也会带来一定的内存增长, 因此对于长音频建议关闭此选项。
+    */
+    useWebAudioImplement: boolean;
+) =&gt; InnerAudioContext {
+    // 音频资源的地址, 用于直接播放
+    src: string;
+    // 开始播放的位置 (单位: s) , 默认为 0
+    startTime: number ;
+    // 是否自动开始播放, 默认为 false
+    autoplay: boolean;
+    // 是否循环播放, 默认为 false
+    loop: boolean;
+    /*
+        是否遵循系统静音开关, 默认为 true。当此参数为 false 时,
+        即使用户打开了静音开关, 也能继续发出声音。从 2.3.0 版本开始此参数不生效,
+        使用 wx.setInnerAudioOption 接口统一设置。
+    */
+    obeyMuteSwitch: boolean;
+    // 音量。范围 0~1。默认为 1
+    number volume
+    // 播放速度。范围 0.5-2.0, 默认为 1。 (Android 需要 6 及以上版本)
+    number playbackRate
+    // 当前音频的长度 (单位 s) 。只有在当前有合法的 src 时返回 (只读)
+    number duration
+    /*
+        当前音频的播放位置 (单位 s) 。只有在当前有合法的 src 时返回,
+        时间保留小数点后 6 位 (currentTime 属性在基础库 2.26.2 之前只读,
+        基础库 2.26.2 开始可读可写, 改变 currentTime 值等同于调用 seek)
+    */
+    number currentTime
+    // 当前是是否暂停或停止状态 (只读)
+    boolean paused
+    // 音频缓冲的时间点, 仅保证当前播放时间点到此时间点内容已缓冲 (只读)
+    number buffered
+    string referrerPolicy
+
+    // 播放
+    play()
+    // 暂停。暂停后的音频再播放会从暂停处开始播放
+    pause()
+
+    // 停止。停止后的音频再播放会从头开始播放。
+    stop()
+
+    // 跳转到指定位置, 单位 s。精确到小数点后 3 位
+    seek(number position)
+
+    // 销毁当前实例
+    destroy()
+
+    // 监听音频进入可以播放状态的事件。但不保证后面可以流畅播放
+    onCanplay(canplayCallback: function)
+
+    // 移除音频进入可以播放状态的事件的监听函数
+    offCanplay(canplayCallback: function)
+
+    // 监听音频播放事件
+    onPlay(playCallback: function)
+
+    // 移除音频播放事件的监听函数
+    offPlay(playCallback: function)
+
+    // 监听音频暂停事件
+    onPause(pauseCallback: function)
+
+    // 移除音频暂停事件的监听函数
+    offPause(pauseCallback: function)
+
+    // 监听音频停止事件
+    onStop(stopCallback: function)
+
+    // 移除音频停止事件的监听函数
+    offStop(stopCallback: function)
+
+    // 监听音频自然播放至结束的事件
+    onEnded(endedCallback: function)
+
+    // 移除音频自然播放至结束的事件的监听函数
+    offEnded(endedCallback: function)
+
+    // 监听音频播放进度更新事件
+    onTimeUpdate(timeUpdateCallback: function)
+
+    // 移除音频播放进度更新事件的监听函数
+    offTimeUpdate(timeUpdateCallback: function)
+
+    // 监听音频播放错误事件
+    onError(errorCallback: ({
+        errMsg: string;
+        errCode: 10001 | // 系统错误
+                 10002 | // 网络错误
+                 10003 | // 文件错误
+                 10004 | // 格式错误
+                 -1       | // 未知错误
+    }) =&gt; void )
+
+    // 移除音频播放错误事件的监听函数
+    offError(errorCallback: function)
+
+    // 监听音频加载中事件。当音频因为数据不足, 需要停下来加载时会触发
+    onWaiting(waitingCallback: function)
+
+    // 移除音频加载中事件的监听函数
+    offWaiting(waitingCallback: function)
+
+    // 监听音频进行跳转操作的事件
+    onSeeking(seekingCallback: function)
+
+    // 移除音频进行跳转操作的事件的监听函数
+    offSeeking(seekingCallback: function)
+
+    // 监听音频完成跳转操作的事件
+    onSeeked(seekedCallback: function)
+
+    // 移除音频完成跳转操作的事件的监听函数
+    offSeeked(seekedCallback: function)
+};
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
                 <td>
                     InnerAudioContext {<pre>
     src: string,
@@ -2226,64 +3838,197 @@ void setStorageSync(key: string, data: any)
 
             <!-- type -->
             <tr class="type"><td colspan="4">图片</td></tr>
-            <tr class="redFont"><td></td>
+            <tr>
+                <td></td>
                 <td>-</td>
                 <td>
                     <pre>
-    /**
-     * 从本地相册选择图片或使用相机拍照。
-     */
-    function chooseImage(param: {
-        count: number;
-        /**
-         * 所选的图片的尺寸
-         */
-        sizeType: ["original"] | ["compressed"] |
-                  ["original", "compressed"];
-        /**
-         * 选择图片的来源
-         */
-        sourceType: ["album"] | ["camera"] | ["album", "camera"];
-        success?:(res: {
-            tempFilePaths: readonly string[];
-            tempFiles: readonly
-            ImageFile[]
-        }) =&gt; void;
-        fail?: (() =&gt; void) | undefined;
-        complete?: (() =&gt; void) | undefined;
-    }): void;
-    /**
-     * 预览图片, 调用之后会在新打开的页面中全屏预览传入的图片,
-     * 预览的过程中用户可以进行保存图片、发送给朋友等操作
-     */
-    function previewImage(param: {
-        /**
-         * 需要预览的图片链接列表
-         */
-        urls: string[];
-        /**
-         * 当前显示图片的链接, 默认为urls的第一张
-         */
-        current?: string | undefined;
-        success?: (() =&gt; void) | undefined;
-        fail?: (() =&gt; void) | undefined;
-        complete?: (() =&gt; void) | undefined;
-    }): void;
-    /**
-     * 保存图片到系统相册。需要用户授权 scope.writePhotosAlbum
-     */
-    function saveImageToPhotosAlbum(param: {
-        /**
-         * 图片文件路径, 可以是临时文件路径也可以是永久文件路径, 不支持网络图片路径
-         */
-        filePath: string;
-        success?: (() =&gt; void) | undefined;
-        fail?: (() =&gt; void) | undefined;
-        complete?: (() =&gt; void) | undefined;
-    }): void;
+/*
+    保存图片到系统相册。需要用户授权 scope.writePhotosAlbum
+*/
+function saveImageToPhotosAlbum(param: {
+    // 图片文件路径, 可以是临时文件路径也可以是永久文件路径, 不支持网络图片路径
+    filePath: string;
+    success?: (() =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
                     </pre>
                 </td>
+                <td><pre><code>
+// 保存图片到系统相册
+function saveImageToPhotosAlbum(param: {
+    // 图片文件路径, 可以是临时文件路径也可以是永久文件路径, 不支持网络图片路径
+    filePath: string;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}): void;
+                </code></pre></td>
+            </tr>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 预览图片和视频
+previewMedia: ({
+    sources: {
+        url: string; // 图片或视频的地址
+        // 资源的类型, 默认为图片
+        type?: "image" | // 图片
+               "video";  // 视频
+        poster?: string;    // 视频的封面图片
+    }[];
+    current?: number; // 当前显示的资源序号. 默认值 0
+    showmenu?: boolean; // 是否显示长按菜单。默认值 true
+    referrerPolicy?: string; // 默认值 no-referrer
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><pre>
+/**
+    * 预览图片, 调用之后会在新打开的页面中全屏预览传入的图片,
+    * 预览的过程中用户可以进行保存图片、发送给朋友等操作
+    */
+function previewImage(param: {
+    /**
+        * 需要预览的图片链接列表
+        */
+    urls: string[];
+    /**
+        * 当前显示图片的链接, 默认为urls的第一张
+        */
+    current?: string | undefined;
+    success?: (() =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </pre></td>
+                <td><pre><code>
+/*
+    预览图片, 调用之后会在新打开的页面中全屏预览传入的图片,
+    预览的过程中用户可以进行保存图片、发送给朋友等操作
+*/
+function previewImage(param: {
+    urls: string[]; // 需要预览的图片链接列表
+    showmenu?: boolean; // 是否显示长按菜单。默认值 true
+    current?: string; // 当前显示图片的链接, 默认值 urls 的第一张
+    referrerPolicy?: string; // 默认值 no-referrer
+    success?: (() =&gt; void) | undefined;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 压缩图片接口, 可选压缩质量。iOS 仅支持压缩 JPG 格式图片
+compressImage: ({
+    // 图片路径, 图片的路径, 支持本地路径、代码包路径
+    src: string;
+    // 压缩质量, 范围0~100, 数值越小, 质量越低, 压缩率越高 (仅对jpg有效). 默认值 80
+    quality?: number;
+    // 压缩后图片的宽度, 单位为px, 若不填写则默认以compressedHeight为准等比缩放
+    compressedWidth?: number;
+    // 压缩后图片的高度, 单位为px, 若不填写则默认以compressedWidth为准等比缩放
+    compressedHeight?: number;
+    success?: () =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+chooseMessageFile: ({
+    // 最多可以选择的文件个数, 可以 0~100
+    count: number;
+    type?: "all" |   // 从所有文件选择
+           "video" | // 只能选择视频文件
+           "image" | // 只能选择图片文件
+           "file";   // 可以选择除了图片和视频之外的其它的文件
+    /*
+        根据文件拓展名过滤, 仅 type==file 时有效。
+        每一项都不能是空字符串。默认不过滤。
+    */
+    extension?: string[];
+    success?: ({
+        tempFiles: {
+            path: string; // 本地临时文件路径 (本地路径)
+            size: number; // 本地临时文件大小, 单位 B
+            name: string; // 选择的文件名称
+            // 选择的文件类型
+            type: "video" | "image" | "file";
+        time: number; // 选择的文件的会话发送时间, Unix时间戳, 工具暂不支持此属性
+        }[];
+    }) =&gt; void;
+    fail?: () =&gt; void;
+    complete?: () =&gt; void;
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td><pre>
+/**
+    * 从本地相册选择图片或使用相机拍照。
+    */
+function chooseImage(param: {
+    count: number;
+    /**
+        * 所选的图片的尺寸
+        */
+    sizeType: ["original"] | ["compressed"] |
+                ["original", "compressed"];
+    /**
+        * 选择图片的来源
+        */
+    sourceType: ["album"] | ["camera"] | ["album", "camera"];
+    success?:(res: {
+        tempFilePaths: readonly string[];
+        tempFiles: readonly
+        ImageFile[]
+    }) =&gt; void;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </pre></td>
+                <td><pre><code>
+// 从本地相册选择图片或使用相机拍照。
+function chooseImage(param: {
+    count: number;
+    /**
+        * 所选的图片的尺寸
+        */
+    sizeType: ["original"] | ["compressed"] |
+                ["original", "compressed"];
+    /**
+        * 选择图片的来源
+        */
+    sourceType: ["album"] | ["camera"] | ["album", "camera"];
+    success?:(res: {
+        tempFilePaths: readonly string[];
+        tempFiles: readonly
+        ImageFile[]
+    }) =&gt; void;
+    fail?: (() =&gt; void) | undefined;
+    complete?: (() =&gt; void) | undefined;
+}): void;
+                </code></pre></td>
             </tr>
 
             <!-- type -->
@@ -2484,14 +4229,12 @@ function offVoIPChatInterrupted(callback: unknown): void;
                 <td>
                     <pre>
 /**
-* 加入 (创建) 实时语音通话, 更多信息可见,实时语音指南:
-* https://developers.weixin.qq.com/minigame/dev/guide/
-* open-ability/voip-chat.html
+* 加入 (创建) 实时语音通话, 更多信息可见,实时语音指南: <a href="https://developers.weixin.qq.com/minigame/dev/guide/open-ability/voip-chat.html">实时语音</a>
 * 错误码
 *    -1    当前已在房间内
 *    -2    录音设备被占用, 可能是当前正在使用微信内语音通话或系统通话
 *    -3    加入会话期间退出 (可能是用户主动退出,
-           或者退后台、来电等原因) , 因此加入失败
+*          或者退后台、来电等原因) , 因此加入失败
 *    -1000 系统错误
 * @param param 加入语音聊天时的初始化参数
 */
@@ -2711,7 +4454,198 @@ Video {
     controls: true</span>
 }</pre>
                 </td>
-                <td></td>
+                <td><pre><code class="language-typescript">
+createVideo: ({
+    x?: number; // 视频的左上角横坐标. 默认值 0
+    y?: number; // 视频的左上角纵坐标. 默认值 0
+    width?: number; // 视频的宽度. 默认值 300
+    height?: number; // 视频的高度. 默认值 150
+    src: string; // 视频的资源地址
+    poster?: string; // 视频的封面
+    initialTime?: number; // 视频的初始播放位置, 单位为 s 秒. 默认值 0
+    // 视频的播放速率, 有效值有 0.5、0.8、1.0、1.25、1.5. 默认值 1.0
+    playbackRate?: number;
+    live?: boolean; // 视频是否为直播. 默认值 false
+    // 视频的缩放模式. 默认值 'contain'
+    objectFit?: "fill" |    // 填充, 视频拉伸填满整个容器, 不保证保持原有长宽比例
+                /*
+                    包含, 保持原有长宽比例。保证视频尺寸一定可以在容器里面放得下。
+                    因此, 可能会有部分空白
+                */
+                "contain" |
+                /*
+                    覆盖, 保持原有长宽比例。保证视频尺寸一定大于容器尺寸,
+                    宽度和高度至少有一个和容器一致。因此, 视频有部分会看不见
+                */
+                "cover";
+    controls?: boolean; // 视频是否显示控件. 默认值 true
+    showProgress?: boolean; // 是否显示视频底部进度条. 默认值 true
+    showProgressInControlMode?: boolean; // 是否显示控制栏的进度条. 默认值 true
+    backgroundColor?: string; // 视频背景颜色. 默认值 '#000000'
+    autoplay?: boolean; // 视频是否自动播放. 默认值 false
+    loop?: boolean; // 视频是否是否循环播放. 默认值 false
+    muted?: boolean; // 视频是否禁音播放. 默认值 false
+    obeyMuteSwitch?: boolean; // 视频是否遵循系统静音开关设置 (仅iOS). 默认值 false
+    enableProgressGesture?: boolean; // 是否启用手势控制播放进度. 默认值 true
+    enablePlayGesture?: boolean; // 是否开启双击播放的手势. 默认值 false
+    showCenterPlayBtn?: boolean; // 是否显示视频中央的播放按钮. 默认值 true
+    /*
+        视频是否显示在游戏画布之下 (配合 Canvas.getContext('webgl', {alpha: true})
+        使主屏canvas实现透明效果). 默认值 false
+    */
+    underGameView?: boolean;
+    autoPauseIfNavigate?: boolean; // 视频跳转后自动暂停播放. 默认值 true
+    autoPauseIfOpenNative?: boolean; // 视频跳转原生页后自动暂停播放. 默认值 true
+}) => Video {
+    // 视频的左上角横坐标
+    number x
+
+    // 视频的左上角纵坐标
+    number y
+
+    // 视频的宽度
+    number width
+
+    // 视频的高度
+    number height
+
+    // 视频的资源地址
+    string src
+
+    // 视频的封面
+    string poster
+
+    // 视频的初始播放位置, 单位为 s 秒
+    number initialTime
+
+    // 视频的播放速率, 有效值有 0.5、0.8、1.0、1.25、1.5
+    number playbackRate
+
+    // 视频是否为直播
+    boolean live
+
+    // 视频的缩放模式
+    string objectFit
+
+    // 视频是否显示控件
+    boolean controls
+
+    // 是否显示视频底部进度条, controls为true时才生效
+    boolean showProgress
+
+    // 是否显示视频控制栏进度条, controls为true时才生效
+    boolean showProgressInControlMode
+
+    // 视频背景颜色
+    string backgroundColor
+
+    // 视频是否自动播放
+    boolean autoplay
+
+    // 视频是否是否循环播放
+    boolean loop
+
+    // 视频是否禁音播放
+    boolean muted
+
+    // 视频是否遵从系统静音开关设置 (仅iOS)
+    boolean obeyMuteSwitch
+
+
+    // 是否启用手势控制播放进度
+    boolean enableProgressGesture
+
+    // 是否启用手势控制播放进度
+    boolean enablePlayGesture
+
+    // 是否显示视频中央的播放按钮
+    boolean showCenterPlayBtn
+
+    // 视频由于需要缓冲下一帧而停止时触发的回调函数
+    function onwaiting
+
+    // 视频下载（缓冲）时周期性触发的回调函数
+    function onprogress
+
+    // 视频开始播放时触发的回调函数
+    function onplay
+
+    // 视频暂停时触发的回调函数
+    function onpause
+
+    // 视频播放到末尾时触发的回调函数
+    function onended
+
+    // 每当视频播放进度更新时触发的回调函数
+    function ontimeupdate
+
+    // 视频发生错误时触发的回调函数
+    function onerror
+
+    // 销毁视频
+    destroy()
+
+    // 播放视频
+    Promise play()
+
+    // 暂停视频
+    Promise pause()
+
+    // 停止视频
+    Promise stop()
+
+    // 视频跳转
+    Promise seek(number time)
+
+    // 视频全屏
+    Promise requestFullScreen(number direction)
+
+    // 视频退出全屏
+    Promise exitFullScreen()
+
+    // 监听视频由于需要缓冲下一帧而停止时触发
+    onWaiting(function listener)
+
+    // 移除视频由于需要缓冲下一帧而停止时触发的监听函数
+    offWaiting(function listener)
+
+    // 监听视频下载（缓冲）事件
+    onProgress(function listener)
+
+    // 移除视频下载（缓冲）事件的监听函数
+    offProgress(function listener)
+
+    // 监听视频播放事件
+    onPlay(function listener)
+
+    // 移除视频播放事件的监听函数
+    offPlay(function listener)
+
+    // 监听视频暂停事件
+    onPause(function listener)
+
+    // 移除视频暂停事件的监听函数
+    offPause(function listener)
+
+    // 监听视频播放到末尾事件
+    onEnded(function listener)
+
+    // 移除视频播放到末尾事件的监听函数
+    offEnded(function listener)
+
+    // 监听视频播放进度更新事件
+    onTimeUpdate(function listener)
+
+    // 移除视频播放进度更新事件的监听函数
+    offTimeUpdate(function listener)
+
+    // 监听视频错误事件
+    onError(function listener)
+
+    // 移除视频错误事件的监听函数
+    offError(function listener)
+}
+                </code></pre></td>
             </tr>
             <tr><td></td>
                 <td>
@@ -2857,8 +4791,8 @@ Video {
             <!-- type -->
             <tr class="type"><td colspan="4">location</td></tr>
             <tr><td></td>
-                <td>
-                    void getLocation(Object object: {<pre>
+                <td><pre>
+void getLocation(Object object: {
     type?: "wgs84" | "gcj02" <span class="redFont"> | "bd09"</span>,
     altitude?: boolean,<span class="redFont">
     isHighAccuracy?: boolean,
@@ -2873,11 +4807,11 @@ Video {
         horizontalAccuracy: number
     }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void getLocation(Object object: {<pre>
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre>
+void getLocation(Object object: {
     type?: "wgs84" | "gcj02",
     altitude?: boolean,
 
@@ -2892,442 +4826,1048 @@ Video {
         horizontalAccuracy: number
     }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre><code>
+// 获取当前的地理位置. 本接口停止维护, 请使用 wx.getFuzzyLocation 代替
+getLocation: ({
+    type?: "wgs84" |    // gps 坐标. 默认值
+           "gcj02";     // 可用于 wx.openLocation 的坐标
+    /*
+        传入 true 会返回高度信息, 由于获取高度需要较高精确度, 会减慢接口返回速度
+        默认值 false
+    */
+    altitude?: boolean;
+    isHighAccuracy?: boolean; // 开启高精度定位. 默认值 false
+    /*
+        高精度定位超时时间(ms), 指定时间内返回最高精度,
+        该值3000ms以上高精度定位才有效果
+    */
+    highAccuracyExpireTime?: number;
+    success?: ({
+        latitude: number; // 纬度, 范围为 -90~90, 负数表示南纬
+        longitude: number; // 经度, 范围为 -180~180, 负数表示西经
+        speed: number; // 速度, 单位 m/s
+        /*
+            位置的精确度, 反应与真实位置之间的接近程度,
+            可以理解成10即与真实位置相差10m, 越小越精确
+        */
+        accuracy: number;
+        // 高度, 单位 m
+        altitude: number;
+        // 垂直精度, 单位 m (Android 无法获取, 返回 0)
+        verticalAccuracy: number;
+        // 水平精度, 单位 m
+        horizontalAccuracy: number;
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 获取当前的模糊地理位置
+getFuzzyLocation: (
+    // 返回的坐标类型
+    type?: "wgs84" |    // 返回 gps 坐标
+           "gcj02";     // 返回 gcj02 坐标
+
+    success?: ({
+        // 纬度, 范围为 -90~90, 负数表示南纬
+        latitude: number;
+        // 经度, 范围为 -180~180, 负数表示西经
+        longitude: number;
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+) => void;
+            </code></pre></td>
             </tr>
 
             <!-- module -->
             <tr class="module"><td colspan="4"><span>文件系统</span></td></tr>
             <!-- type -->
             <tr class="type"><td colspan="4">FileSystemManager</td></tr>
-            <tr><td></td><td>FileSystemManager getFileSystemManager()</td><td>FileSystemManager getFileSystemManager()</td><td></td></tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.access(Object object: {<pre>
-    path: string,
-    success?: () =&gt; void,
-    fail?: (res: { errMsg: string }) =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.access(Object object: {<pre>
-    path: string,
-    success?: () =&gt; void,
-    fail?: (res: { errMsg: string }) =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
+            <tr>
                 <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.accessSync(string path)</td>
-                <td>void FileSystemManager.accessSync(string path)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.appendFile(Object object: {<pre>
-    filePath: string,
-    data: string | ArrayBuffer,
-    encoding?: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.appendFile(Object object: {<pre>
-    filePath: string,
-    data: string | ArrayBuffer,
-    encoding?: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    <pre>
-void FileSystemManager.appendFileSync(
-    string filePath,
-    string | ArrayBuffer data,
-    string encoding
-)
-                    </pre>
-                </td>
-                <td>
-                    <pre>
-void FileSystemManager.appendFileSync(
-    string filePath,
-    string | ArrayBuffer data,
-    string encoding
-)
-                    </pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.copyFile(Object object: {<pre>
-    srcPath: string,
-    destPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.copyFile(Object object: {<pre>
-    srcPath: string,
-    destPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td>
-                <td>void FileSystemManager.copyFileSync(string srcPath, string destPath)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.getFileInfo(Object object: {<pre>
-    filePath: string,
-    success?: (res: { size: number }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.getFileInfo(Object object: {<pre>
-    filePath: string,
-    success?: (res: { size: number }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.mkdir(Object object: {<pre>
-    dirPath: string,
-    recursive?: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.mkdir(Object object: {<pre>
-    dirPath: string,
-    recursive?: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td>
-                <td>void FileSystemManager.mkdirSync(string dirPath, boolean recursive)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.readdir(Object object: {<pre>
-    dirPath: string,
-    success?: (res: { files: string[] }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.readdir(Object object: {<pre>
-    dirPath: string,
-    success?: (res: { files: string[] }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>string[] FileSystemManager.readdirSync(string dirPath)</td>
-                <td>string[] FileSystemManager.readdirSync(string dirPath)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.readFile(Object object: {<pre>
-    filePath: string,
-    encoding?: string,
-    position?: number,
-    length?: number,
-    success?: (res: { data: string | ArrayBuffer }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.readFile(Object object: {<pre>
-    filePath: string,
-    encoding?: string,
-    position?: number,
-    length?: number,
-    success?: (res: { data: string | ArrayBuffer }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    string | ArrayBuffer FileSystemManager.readFileSync(<pre>
-    string filePath<span class="redFont">,
-    string encoding,
-    number position,
-    number length</span></pre>
-                    )
-                    </td>
-                <td>string | ArrayBuffer FileSystemManager.readFileSync(string filePath)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.rename(Object object: {<pre>
-    oldPath: string,
-    newPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.rename(Object object: {<pre>
-    oldPath: string,
-    newPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.renameSync(string oldPath, string newPath)</td>
-                <td>void FileSystemManager.renameSync(string oldPath, string newPath)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.rmdir(Object object: {<pre>
-    dirPath: string,
-    recursive?: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.rmdir(Object object: {<pre>
-    dirPath: string,
-    recursive?: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td>
-                <td>void FileSystemManager.rmdirSync(string dirPath, boolean recursive)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.saveFile(Object object: {<pre>
-    tempFilePath: string,
-    filePath: string,
-    success?: (res: { savedFilePath: string }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.saveFile(Object object: {<pre>
-    tempFilePath: string,
-    filePath: string,
-    success?: (res: { savedFilePath: string }) =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    <pre>
-string FileSystemManager.saveFileSync(
-    string tempFilePath,
-    string filePath
-)
-                    </pre>
-                </td>
-                <td>
-                    <pre>
-string FileSystemManager.saveFileSync(
-    string tempFilePath,
-    string filePath
-)
-                    </pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    FileSystemManager.stat({<br /><pre>
-    path: string,
-    <span class="redFont">recursive: boolean</span>,
-    success: function({<span class="redFont">stats: Stats | Object</span>}),
-    complete: function</pre>})
-                </td>
-                <td>
-                    FileSystemManager.stat({<br /><pre>
-    path: string,
-    success: function({<span class="redFont">stat: Stats</span>}),
-    complete: function</pre>})
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>Stats | Object FileSystemManager.statSync(path: string<span class="redFont">, recursive: boolean</span>)</td>
-                <td>Stats FileSystemManager.statSync(path: string)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    <pre>
-Stats {
-    isDirectory(): boolean,
-    isFile(): boolean,
-    size: number,
-    mode: string,
-    lastAccessedTime: number,
-    lastModifiedTime: number,
-}
-                    </pre>
-                </td>
-                <td>
-                    <pre>
-Stats {
-    isDirectory(): boolean,
-    isFile(): boolean,
-    size: number,
-    mode: string,
-    lastAccessedTime: number,
-    lastModifiedTime: number,
-}
-                    </pre>
-                </td>
-                <td></td>
-            </tr>
+                <td><pre>
+getFileSystemManager: () => FileSystemManager {
+    void access(Object object: {
+        path: string,
+        success?: () => void,
+        fail?: (res: { errMsg: string }) => void,
+        complete?: () => void}
+    )
 
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.unlink(Object object: {<pre>
+    void accessSync(string path)
+
+    void appendFile(Object object: {
+        filePath: string,
+        data: string | ArrayBuffer,
+        encoding?: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void appendFileSync(
+        string filePath,
+        string | ArrayBuffer data,
+        string encoding
+    )
+
+    void copyFile(Object object: {
+        srcPath: string,
+        destPath: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void copyFileSync(string srcPath, string destPath)
+
+    void getFileInfo(Object object: {
+        filePath: string,
+        success?: (res: { size: number }) => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void mkdir(Object object: {
+        dirPath: string,
+        recursive?: boolean,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void mkdirSync(string dirPath, boolean recursive)
+
+    void readdir(Object object: {
+        dirPath: string,
+        success?: (res: { files: string[] }) => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    string[] readdirSync(string dirPath)
+
+    void readFile(Object object: {
+        filePath: string,
+        encoding?: string,
+        position?: number,
+        length?: number,
+        success?: (res: { data: string | ArrayBuffer }) => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    readFileSync(
+        string filePath,
+        <span class="redFont">string encoding,
+        number position,
+        number length
+    </span>) => string | ArrayBuffer
+
+    void rename(Object object: {
+        oldPath: string,
+        newPath: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void renameSync(string oldPath, string newPath)
+
+    void rmdir(Object object: {
+        dirPath: string,
+        recursive?: boolean,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void rmdirSync(string dirPath, boolean recursive)
+
+    void saveFile(Object object: {
+        tempFilePath: string,
+        filePath: string,
+        success?: (res: { savedFilePath: string }) => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    string saveFileSync(
+        string tempFilePath,
+        string filePath
+    )
+
+    stat({
+        path: string,
+        <span class="redFont">recursive: boolean,
+        </span>success: function({
+            stats: {
+                isDirectory(): boolean,
+                isFile(): boolean,
+                size: number,
+                mode: string,
+                lastAccessedTime: number,
+                lastModifiedTime: number,
+            } <span class="redFont"> | {
+                path: string, // 文件/目录路径
+                stats: {
+                    // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+                    number mode
+                    // 文件大小, 单位: B, 对应 POSIX stat.st_size
+                    number size
+                    // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+                    number lastAccessedTime
+                    // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+                    number lastModifiedTime
+
+                    // 判断当前文件是否一个目录
+                    boolean isDirectory()
+
+                    // 判断当前文件是否一个普通文件
+                    boolean isFile()
+                }
+            }[]
+        </span>}),
+        complete: function
+    })
+
+    statSync(path: string<span class="redFont">, recursive: boolean</span>) => Stats {
+        isDirectory(): boolean,
+        isFile(): boolean,
+        size: number,
+        mode: string,
+        lastAccessedTime: number,
+        lastModifiedTime: number,
+    } <span class="redFont">| {
+        path: string, // 文件/目录路径
+        stats: {
+            // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+            number mode
+            // 文件大小, 单位: B, 对应 POSIX stat.st_size
+            number size
+            // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+            number lastAccessedTime
+            // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+            number lastModifiedTime
+
+            // 判断当前文件是否一个目录
+            boolean isDirectory()
+
+            // 判断当前文件是否一个普通文件
+            boolean isFile()
+        }
+    }[]</span>
+
+    void unlink(Object object: {
+        filePath: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void})
+
+    void unlinkSync(string filePath)
+
+    void unzip(Object object: {
+        zipFilePath: string,
+        targetPath: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void writeFile(Object object: {
+        filePath: string,
+        data: string | ArrayBuffer,
+        encoding?: string,
+        success?: () => void,
+        fail?: () => void,
+        complete?: () => void
+    })
+
+    void writeFileSync(
+        string filePath,
+        string | ArrayBuffer data,
+        string encoding
+    )
+}
+                </pre></td>
+                <td>FileSystemManager getFileSystemManager()</td>
+                <td><pre><code>
+// 获取全局唯一的文件管理器
+getFileSystemManager() => FileSystemManager {
+    // 判断文件/目录是否存在
+    access({
+        // 要判断是否存在的文件/目录路径 (本地路径)
+        path: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // access 的同步版本
+    accessSync: (
+        // 要判断是否存在的文件/目录路径 (本地路径)
+        string path
+    ) => void;
+
+    // 在文件结尾追加内容
+    appendFile({
+        // 要追加内容的文件路径 (本地路径)
+        filePath: string;
+        // 要追加的文本或二进制数据
+        data: string | ArrayBuffer;
+        // 指定写入文件的字符编码, 默认 'utf8'
+        encoding?: "ascii"    |
+                   "base64"   |
+                   "binary"   |
+                   "hex"      |
+                   "ucs2"     | // 以小端序读取
+                   "ucs-2"    | // 以小端序读取
+                   "utf16le"  | // 以小端序读取
+                   "utf-16le" | // 以小端序读取
+                   "utf-8"    |
+                   "utf8"     |
+                   "latin1";
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // appendFile 的同步版本
+    appendFileSync: (
+        // 要追加内容的文件路径 (本地路径)
+        filePath: string,
+        // 要追加的文本或二进制数据
+        data: string | ArrayBuffer,
+        // 指定写入文件的字符编码, 默认 'utf8'
+        encoding?: "ascii"    |
+                   "base64"   |
+                   "binary"   |
+                   "hex"      |
+                   "ucs2"     | // 以小端序读取
+                   "ucs-2"    | // 以小端序读取
+                   "utf16le"  | // 以小端序读取
+                   "utf-16le" | // 以小端序读取
+                   "utf-8"    |
+                   "utf8"     |
+                   "latin1"
+    ) => void;
+
+    /*
+        保存临时文件到本地。此接口会移动临时文件, 因此调用成功后,
+        tempFilePath 将不可用。
+    */
+    saveFile({
+        // 临时存储文件路径 (本地路径)
+        tempFilePath: string;
+        // 要存储的文件路径 (本地路径)
+        filePath?: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 获取该小程序下已保存的本地缓存文件列表
+    getSavedFileList({
+        success?: (result: {
+            fileList: {
+                // 文件路径 (本地路径)
+                filePath: string,
+                // 本地文件大小, 以字节为单位
+                size: number,
+                // 文件保存时的时间戳, 从1970/01/01 08:00:00 到当前时间的秒数
+                createTime: number
+            }[]
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 删除该小程序下已保存的本地缓存文件
+    removeSavedFile({
+        // 需要删除的文件路径 (本地路径)
+        filePath: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 关闭文件
+    close({
+         // 需要被关闭的文件描述符
+        fd: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步关闭文件
+    closeSync({
+        fd: string; // 需要被关闭的文件描述符
+    }): void;
+
+    // 复制文件
+    copyFile({
+        /** 源文件路径 */
+        srcPath: string;
+        /** 目标文件路径 */
+        destPath: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // copyFile 的同步版本
+    copyFileSync: (
+        /** 源文件路径 */
+        srcPath: string,
+        /** 目标文件路径 */
+        destPath: string
+    ) => void;
+
+    // 获取文件的状态信息
+    fstat({
+        /** 文件描述符 */
+        fd: string;
+        /** 成功回调, 返回 Stats 对象 */
+        success?: (result: {
+            // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+            number mode
+            // 文件大小, 单位: B, 对应 POSIX stat.st_size
+            number size
+            // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+            number lastAccessedTime
+            // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+            number lastModifiedTime
+
+            // 判断当前文件是否一个目录
+            boolean isDirectory()
+
+            // 判断当前文件是否一个普通文件
+            boolean isFile()
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步获取文件的状态信息
+    fstatSync({
+        fd: string; // 需要被关闭的文件描述符
+    }): Stats {
+        // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+        number mode
+        // 文件大小, 单位: B, 对应 POSIX stat.st_size
+        number size
+        // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+        number lastAccessedTime
+        // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+        number lastModifiedTime
+
+        // 判断当前文件是否一个目录
+        boolean isDirectory()
+
+        // 判断当前文件是否一个普通文件
+        boolean isFile()
+    };
+
+    // 对文件内容进行截断操作
+    ftruncate({
+        /** 文件描述符 */
+        fd: string;
+        /** 截断位置, 默认0, 即从文件开头截断 */
+        length?: number;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步对文件内容进行截断操作
+    ftruncateSync({
+        fd: string;     // 文件描述符
+        /*
+            截断位置, 默认0 如果 length 小于文件长度（单位：字节）,
+            则只有前面 length 个字节会保留在文件中, 其余内容会被删除；
+            如果 length 大于文件长度, 则会对其进行扩展,
+            并且扩展部分将填充空字节 ('\0')
+        */
+        length?: number
+    }): void;
+
+    // 获取该小程序下的 本地临时文件 或 本地缓存文件 信息
+    getFileInfo({
+        /** 本地文件路径 */
+        filePath: string;
+        // 计算文件摘要的算法. 默认值 md5
+        digestAlgorithm?: "md5"     | // md5 算法
+                          "sha1"    | // sha1 算法
+                          "sha256"; | // sha256 算法
+        /** 成功回调, 返回文件信息 */
+        success?: (result: {
+            size: number, // 文件大小, 以字节为单位
+            digest: string // 按照传入的 digestAlgorithm 计算得出的的文件摘要
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 创建目录
+    mkdir({
+        /** 创建的目录路径 */
+        dirPath: string;
+        /*
+            是否在递归创建该目录的上级目录后再创建该目录。
+            如果上级目录不存在, 则递归创建。默认 false
+        */
+        recursive?: boolean;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // mkdir 的同步版本
+    mkdirSync: (
+        /** 创建的目录路径 */
+        dirPath: string,
+        /*
+            是否在递归创建该目录的上级目录后再创建该目录。
+            如果上级目录不存在, 则递归创建。默认 false
+        */
+        recursive?: boolean
+    ) => void;
+
+    // 打开文件, 返回文件描述符
+    open({
+        /** 文件路径 */
+        filePath: string;
+        /*
+            文件系统标志, 默认 'r'。
+            常用值：
+                'a'   打开文件用于追加。 如果文件不存在, 则创建该文件
+                'ax'  类似于 'a', 但如果路径存在, 则失败
+                'a+'  打开文件用于读取和追加。 如果文件不存在, 则创建该文件
+                'ax+' 类似于 'a+', 但如果路径存在, 则失败
+                'as'  打开文件用于追加（在同步模式中）。 如果文件不存在, 则创建该文件
+                'as+' 打开文件用于读取和追加（在同步模式中）。 如果文件不存在, 则创建该文件
+                'r'.  打开文件用于读取。 如果文件不存在, 则会发生异常
+                'r+'  打开文件用于读取和写入。 如果文件不存在, 则会发生异常
+                'w'   打开文件用于写入。 如果文件不存在则创建文件, 如果文件存在则截断文件
+                'wx'  类似于 'w', 但如果路径存在, 则失败
+                'w+'  打开文件用于读取和写入。 如果文件不存在则创建文件, 如果文件存在则截断文件
+                'wx+' 类似于 'w+', 但如果路径存在, 则失败
+        */
+        flag?: string;
+        /** 成功回调, 返回文件描述符 */
+        success?: (result: { fd: string }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步打开文件, 返回文件描述符
+    openSync({
+        // 文件路径 (本地路径)
+        filePath: string;
+        /*
+            文件系统标志, 默认 'r'。
+            常用值：
+                'a'   打开文件用于追加。 如果文件不存在, 则创建该文件
+                'ax'  类似于 'a', 但如果路径存在, 则失败
+                'a+'  打开文件用于读取和追加。 如果文件不存在, 则创建该文件
+                'ax+' 类似于 'a+', 但如果路径存在, 则失败
+                'as'  打开文件用于追加（在同步模式中）。 如果文件不存在, 则创建该文件
+                'as+' 打开文件用于读取和追加（在同步模式中）。 如果文件不存在, 则创建该文件
+                'r'.  打开文件用于读取。 如果文件不存在, 则会发生异常
+                'r+'  打开文件用于读取和写入。 如果文件不存在, 则会发生异常
+                'w'   打开文件用于写入。 如果文件不存在则创建文件, 如果文件存在则截断文件
+                'wx'  类似于 'w', 但如果路径存在, 则失败
+                'w+'  打开文件用于读取和写入。 如果文件不存在则创建文件, 如果文件存在则截断文件
+                'wx+' 类似于 'w+', 但如果路径存在, 则失败
+        */
+        flag?: string;
+    }) =&gt; fd: string /* 文件描述符 */;
+
+    // 读文件
+    read({
+        /** 文件描述符 */
+        fd: string;
+        /** 数据写入的缓冲区 (ArrayBuffer), 将文件内容读到此缓冲区中 */
+        arrayBuffer: ArrayBuffer;
+        /** 缓冲区中开始写入的位置, 默认0 */
+        offset?: number;
+        /** 要读取的字节数, 默认 arrayBuffer 长度 */
+        length?: number;
+        /** 文件读取的起始位置, 默认当前文件指针位置 */
+        position?: number;
+        /** 成功回调, 返回读取结果 */
+        success?: ({
+            bytesRead: number; // 实际读取的字节数
+            arrayBuffer: ArrayBuffer; // 被写入的缓存区的对象, 即接口入参的 arrayBuffer
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步读文件
+    readSync({
+        // 文件描述符
+        fd: string;
+        // 数据写入的缓冲区
+        arrayBuffer: ArrayBuffer;
+        // 缓冲区中的写入偏移量, 默认0
+        offset?: number;
+        // 要从文件中读取的字节数, 默认0
+        length?: number;
+        /*
+            文件读取的起始位置, 如不传或传 null, 则会从当前文件指针的位置读取。
+            如果 position 是正整数, 则文件指针位置会保持不变并从 position 读取文件。
+        */
+        position?: number
+    }): ReadResult {
+        bytesRead: number; // 实际读取的字节数
+        arrayBuffer: ArrayBuffer; // 被写入的缓存区的对象, 即接口入参的 arrayBuffer
+    };
+
+    // 读取指定压缩类型的本地文件内容
+    readCompressedFile({
+        /** 要读取的文件路径 */
+        filePath: string;
+        // 文件压缩类型, 目前仅支持 'br'
+        compressionAlgorithm: 'br';
+        /** 成功回调, 返回文件内容 */
+        success?: (result: {
+            data: ArrayBuffer // 文件内容
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步读取指定压缩类型的本地文件内容
+    readCompressedFileSync({
+        // 要读取的文件的路径 (本地用户文件或代码包文件)
+        filePath: string;
+        // 文件压缩类型, 目前仅支持 'br'
+        compressionAlgorithm: 'br';
+    }): ArrayBuffer /* 文件读取结果 */;
+
+    // 读取本地文件内容。单个文件大小上限为100M。
+    readFile({
+        /** 要读取的文件路径 */
+        filePath: string;
+        /*
+            指定读取文件的字符编码, 不指定则返回 ArrayBuffer
+            合法值:
+                ascii
+                base64
+                binary
+                hex
+                ucs2        以小端序读取
+                ucs-2       以小端序读取
+                utf16le     以小端序读取
+                utf-16le    以小端序读取
+                utf-8
+                utf8
+                latin1
+        */
+        encoding?: string;
+        /*
+            从文件指定位置开始读, 如果不指定, 则从文件头开始读。
+            读取的范围应该是左闭右开区间 [position, position+length&rpar;。
+            有效范围: [0, fileLength - 1]。单位: byte
+        */
+        position?: number;
+        /*
+            指定文件的长度, 如果不指定, 则读到文件末尾。
+            有效范围：[1, fileLength]。单位： byte
+        */
+        length?: number;
+        /** 成功回调, 返回文件内容 */
+        success?: (result: { data: string | ArrayBuffer }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // readFile 的同步版本
+    readFileSync: (
+        /** 要读取的文件路径 */
+        filePath: string,
+        /*
+            指定读取文件的字符编码, 不指定则返回 ArrayBuffer
+            合法值:
+                ascii
+                base64
+                binary
+                hex
+                ucs2        以小端序读取
+                ucs-2       以小端序读取
+                utf16le     以小端序读取
+                utf-16le    以小端序读取
+                utf-8
+                utf8
+                latin1
+        */
+        encoding?: string,
+        /*
+            从文件指定位置开始读, 如果不指定, 则从文件头开始读。
+            读取的范围应该是左闭右开区间 [position, position+length&rpar;。
+            有效范围: [0, fileLength - 1]。单位: byte
+        */
+        position?: number,
+        /*
+            指定文件的长度, 如果不指定, 则读到文件末尾。
+            有效范围：[1, fileLength]。单位： byte
+        */
+        length?: number
+    ) => string | ArrayBuffer;
+
+    // 读取压缩包内的文件
+    readZipEntry({
+        /** 要解压的 ZIP 文件路径 */
+        filePath: string;
+        /*
+            指定读取文件的字符编码, 不指定则返回 ArrayBuffer
+            合法值:
+                ascii
+                base64
+                binary
+                hex
+                ucs2        以小端序读取
+                ucs-2       以小端序读取
+                utf16le     以小端序读取
+                utf-16le    以小端序读取
+                utf-8
+                utf8
+                latin1
+        */
+        encoding?: string;
+        // 要读取的条目数组, all 读取压缩包内所有文件
+        entries: "all" | {
+            path: string,       // 压缩包内文件路径
+            encoding?: string   // 指定读取文件的字符编码
+        }[];
+        /** 成功回调, 返回条目内容 */
+        success?: (result: {
+            entries: Record&lt;path: string, fileItem: {
+                data: string | ArrayBuffer, // 文件内容
+                errMsg: string              // 错误信息
+            }&gt;
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 读取目录内文件列表
+    readdir({
+        /** 要读取的目录路径 */
+        dirPath: string;
+        /** 成功回调, 返回文件列表 */
+        success?: (result: { files: string[] }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // readdir 的同步版本
+    readdirSync: (
+        /** 要读取的目录路径 */
+        dirPath: string;
+    ) => string[] /* 指定目录下的文件名数组 */;
+
+    // 重命名文件。可以把文件从 oldPath 移动到 newPath
+    rename({
+        /** 源文件路径 */
+        oldPath: string;
+        /** 新文件路径 */
+        newPath: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    renameSync: (
+        /** 源文件路径 */
+        oldPath: string;
+        /** 新文件路径 */
+        newPath: string;
+    ) => void;
+
+    // 删除目录
+    rmdir({
+        /** 要删除的目录路径 */
+        dirPath: string;
+        /*
+            是否递归删除目录。如果为 true, 则删除该目录及其下所有子目录和文件,
+            默认 false
+        */
+        recursive?: boolean;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // rmdir 的同步版本
+    rmdirSync: (
+        /** 要删除的目录路径 */
+        dirPath: string,
+        /*
+            是否递归删除目录。如果为 true, 则删除该目录及其下所有子目录和文件,
+            默认 false
+        */
+        recursive?: boolean
+    ) => void;
+
+    // 获取文件 Stats 对象
+    stat({
+        /** 文件/目录路径 */
+        path: string;
+        /** 是否递归获取目录下的每个文件的 Stats 信息, 默认 false */
+        recursive?: boolean;
+        /** 成功回调, 返回 Stats 对象。如果 path 是目录且 recursive 为 true, 则返回对象数组 */
+        success?: (result: {
+            stats: {
+                // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+                number mode
+                // 文件大小, 单位: B, 对应 POSIX stat.st_size
+                number size
+                // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+                number lastAccessedTime
+                // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+                number lastModifiedTime
+
+                // 判断当前文件是否一个目录
+                boolean isDirectory()
+
+                // 判断当前文件是否一个普通文件
+                boolean isFile()
+            } | {
+                path: string, // 文件/目录路径
+                stats: {
+                    // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+                    number mode
+                    // 文件大小, 单位: B, 对应 POSIX stat.st_size
+                    number size
+                    // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+                    number lastAccessedTime
+                    // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+                    number lastModifiedTime
+
+                    // 判断当前文件是否一个目录
+                    boolean isDirectory()
+
+                    // 判断当前文件是否一个普通文件
+                    boolean isFile()
+                }
+            }[]
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // stat 的同步版本
+    statSync: (
+        /** 文件/目录路径 */
+        path: string,
+        /** 是否递归获取目录下的每个文件的 Stats 信息, 默认 false */
+        recursive?: boolean
+    ) => Stats {
+        // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+        number mode
+        // 文件大小, 单位: B, 对应 POSIX stat.st_size
+        number size
+        // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+        number lastAccessedTime
+        // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+        number lastModifiedTime
+
+        // 判断当前文件是否一个目录
+        boolean isDirectory()
+
+        // 判断当前文件是否一个普通文件
+        boolean isFile()
+    } | {
+        path: string, // 文件/目录路径
+        stats: {
+            // 文件的类型和存取的权限, 对应 POSIX stat.st_mode
+            number mode
+            // 文件大小, 单位: B, 对应 POSIX stat.st_size
+            number size
+            // 文件最近一次被存取或被执行的时间, UNIX 时间戳, 对应 POSIX stat.st_atime
+            number lastAccessedTime
+            // 文件最后一次被修改的时间, UNIX 时间戳, 对应 POSIX stat.st_mtime
+            number lastModifiedTime
+
+            // 判断当前文件是否一个目录
+            boolean isDirectory()
+
+            // 判断当前文件是否一个普通文件
+            boolean isFile()
+        }
+    }[]
+
+    // 对文件内容进行截断操作
+    truncate({
+        /** 文件路径 */
+        filePath: string;
+        /*
+            截断位置, 默认0。如果 length 小于文件长度（字节）,
+            则只有前面 length 个字节会保留在文件中, 其余内容会被删除；
+            如果 length 大于文件长度, 则会对其进行扩展,
+            并且扩展部分将填充空字节 ('\0')
+        */
+        length?: number;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步对文件内容进行截断操作 (truncate 的同步版本)
+    truncateSync({
+        /** 文件路径 */
+        filePath: string;
+        /*
+            截断位置, 默认0。如果 length 小于文件长度（字节）,
+            则只有前面 length 个字节会保留在文件中, 其余内容会被删除；
+            如果 length 大于文件长度, 则会对其进行扩展,
+            并且扩展部分将填充空字节 ('\0')
+        */
+        length?: number;
+    }): void;
+
+    // 删除文件
+    unlink({
+        /** 要删除的文件路径 */
+        filePath: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // unlink 的同步版本
+    unlinkSync: (
+        /** 要删除的文件路径 */
+        filePath: string;
+    ) => void;
+
+    // 解压文件
+    unzip({
+        /** 源文件路径 (zip文件) */
+        zipFilePath: string;
+        /** 目标目录路径 */
+        targetPath: string;
+        success?: (result?: any) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 写入文件
+    write({
+        /** 文件描述符 */
+        fd: string;
+        /** 要写入的数据（文本或二进制） */
+        data: string | ArrayBuffer;
+        /** 数据中开始写入的位置, 默认0 */
+        offset?: number;
+        /** 要写入的字节数, 默认 data 长度 */
+        length?: number;
+        // 只在 data 类型是 String 时有效, 默认 'utf8'
+        encoding?: "ascii"    |
+                   "base64"   |
+                   "binary"   |
+                   "hex"      |
+                   "ucs2"     | // 以小端序读取
+                   "ucs-2"    | // 以小端序读取
+                   "utf16le"  | // 以小端序读取
+                   "utf-16le" | // 以小端序读取
+                   "utf-8"    |
+                   "utf8"     |
+                   "latin1";
+        /** 文件写入的起始位置, 默认当前文件指针位置 */
+        position?: number;
+        /** 成功回调, 返回写入结果 */
+        success?: (result: {
+            bytesWritten: number; // 实际被写入到文件中的字节数
+        }) => void;
+        fail?: (error: any) => void;
+        complete?: () => void;
+    }): void;
+
+    // 同步写入文件
+    writeSync({
+        /** 文件描述符 */
+        fd: string;
+        /** 要写入的数据（文本或二进制） */
+        data: string | ArrayBuffer;
+        /** 数据中开始写入的位置, 默认0 */
+        offset?: number;
+        /** 要写入的字节数, 默认 data 长度 */
+        length?: number;
+        // 只在 data 类型是 String 时有效, 默认 'utf8'
+        encoding?: "ascii"    |
+                   "base64"   |
+                   "binary"   |
+                   "hex"      |
+                   "ucs2"     | // 以小端序读取
+                   "ucs-2"    | // 以小端序读取
+                   "utf16le"  | // 以小端序读取
+                   "utf-16le" | // 以小端序读取
+                   "utf-8"    |
+                   "utf8"     |
+                   "latin1";
+        /** 文件写入的起始位置, 默认当前文件指针位置 */
+        position?: number;
+    }): WriteResult {
+        bytesWritten: number; // 实际被写入到文件中的字节数
+    };
+
+    // 写文件
+    writeFile({
+        /** 要写入的文件路径 */
+        filePath: string;
+        /** 要写入的文本或二进制数据 */
+        data: string | ArrayBuffer;
+        // 只在 data 类型是 String 时有效, 默认 'utf8'
+        encoding?: "ascii"    |
+                   "base64"   |
+                   "binary"   |
+                   "hex"      |
+                   "ucs2"     | // 以小端序读取
+                   "ucs-2"    | // 以小端序读取
+                   "utf16le"  | // 以小端序读取
+                   "utf-16le" | // 以小端序读取
+                   "utf-8"    |
+                   "utf8"     |
+                   "latin1";
+        /** 指定写入文件的字符编码, 默认 'utf8' */
+        encoding?: string;
+    }): void;
+}
+
+writeFileSync: (/** 要写入的文件路径 */
     filePath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td>
-                    void FileSystemManager.unlink(Object object: {<pre>
-    filePath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>void FileSystemManager.unlinkSync(string filePath)</td>
-                <td>void FileSystemManager.unlinkSync(string filePath)</td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.unzip(Object object: {<pre>
-    zipFilePath: string,
-    targetPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td>
-                    void FileSystemManager.unzip(Object object: {<pre>
-    zipFilePath: string,
-    targetPath: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.writeFile(Object object: {<pre>
-    filePath: string,
-    data: string | ArrayBuffer,
-    encoding?: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td>
-                    void FileSystemManager.writeFile(Object object: {<pre>
-    filePath: string,
-    data: string | ArrayBuffer,
-    encoding?: string,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td></td>
-            </tr>
-            <tr><td></td>
-                <td>
-                    void FileSystemManager.writeFileSync(<pre>
-    string filePath,
-    string | ArrayBuffer data,
-    string encoding</pre>
-                    )
-                    </td>
-                <td>
-                    void FileSystemManager.writeFileSync(<pre>
-    string filePath,
-    string | ArrayBuffer data,
-    string encoding</pre>
-                    )
-                    </td>
-                <td></td>
+    /** 要写入的文本或二进制数据 */
+    data: string | ArrayBuffer;
+    // 只在 data 类型是 String 时有效, 默认 'utf8'
+    encoding?: "ascii"    |
+                "base64"   |
+                "binary"   |
+                "hex"      |
+                "ucs2"     | // 以小端序读取
+                "ucs-2"    | // 以小端序读取
+                "utf16le"  | // 以小端序读取
+                "utf-16le" | // 以小端序读取
+                "utf-8"    |
+                "utf8"     |
+                "latin1",
+    /** 指定写入文件的字符编码, 默认 'utf8' */
+    encoding?: string
+) => void;
+                </code></pre></td>
             </tr>
 
             <!-- module -->
@@ -3351,7 +5891,11 @@ Stats {
     complete?: () =&gt; void
 })</pre>
                 </td>
-                <td></td>
+                <td><pre class="language-typescript">
+authorize: (
+    scope: string; // 需要获取权限的 scope, 详见 scope 列表
+) => void;
+                </pre></td>
             </tr>
 
             <!-- module -->
@@ -3391,6 +5935,48 @@ Stats {
                     }
                 </td>
             </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+Touch {
+  /**
+   * Touch 对象的唯一标识符。
+   * 一次触摸动作（指手指的触摸）在平面上移动的整个过程中, 该标识符不变。
+   * 可以根据它来判断跟踪的是否是同一次触摸过程。
+   */
+  identifier: number;
+
+  /**
+   * 触点相对于页面左边沿的 X 坐标。
+   */
+  pageX: number;
+
+  /**
+   * 触点相对于页面上边沿的 Y 坐标。
+   */
+  pageY: number;
+
+  /**
+   * 触点相对于可见视区左边沿的 X 坐标。
+   */
+  clientX: number;
+
+  /**
+   * 触点相对于可见视区上边沿的 Y 坐标。
+   */
+  clientY: number;
+
+  /**
+   * 手指挤压触摸平面的压力大小。
+   * 从 0.0 (没有压力) 到 1.0 (最大压力) 的浮点数。
+   * 注意：仅在支持 Force Touch 的设备上返回, 非必填属性。
+   */
+  force?: number;
+}
+                </code></pre></td>
+            </tr>
             <!-- type -->
             <tr class="type"><td colspan="4">电量</td></tr>
             <tr><td></td>
@@ -3429,7 +6015,24 @@ Stats {
     isCharging: boolean</pre>
                     }
                 </td>
-                <td></td>
+                <td><pre><code>
+// 获取设备电池信息。
+getBatteryInfo: ({
+    /** 接口调用成功的回调函数 */
+    success?: ({
+        /** 设备电量, 范围 1 - 100 */
+        level: number;
+        /** 是否正在充电中 */
+        isCharging: boolean;
+        /** 是否处于省电模式 */
+        isLowPowerModeEnabled: boolean;
+    }) => void;
+    /** 接口调用失败的回调函数 */
+    fail?: (err: any) => void;
+    /** 接口调用结束的回调函数（调用成功、失败都会执行） */
+    complete?: (res: any) => void;
+}) => void;
+                </code></pre></td>
             </tr>
             <!-- type -->
             <tr class="type"><td colspan="4">剪切板</td></tr>
@@ -3450,7 +6053,15 @@ Stats {
     complete?: () =&gt; void
 })</pre>
                 </td>
-                <td></td>
+                <td><pre><code>
+// 设置系统剪贴板的内容。调用成功后, 会弹出 toast 提示"内容已复制", 持续 1.5s
+setClipboardData: ({
+    data: string // 剪贴板的内容
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
             </tr>
             <tr><td></td>
                 <td>
@@ -3467,24 +6078,63 @@ Stats {
     complete?: () =&gt; void
 })</pre>
                 </td>
-                <td></td>
+                <td><pre><code>
+// 获取系统剪贴板的内容
+getClipboardData: ({
+    success?: (res: {
+        // 剪贴板的内容
+        data: string
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
             </tr>
             <!-- type -->
             <tr class="type"><td colspan="4">网络</td></tr>
-            <tr><td></td>
-                <td>
-                    void onNetworkStatusChange(callback: (res: {<pre>
-    isConnected: boolean,
-    networkType: types.NetworkType
-}) =&gt; void)</pre>
-                </td>
-                <td>
-                    void onNetworkStatusChange(callback: (res: {<pre>
-    isConnected: boolean,
-    networkType: types.NetworkType
-}) =&gt; void)</pre>
-                </td>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 监听弱网状态变化事件
+onNetworkWeakChange: (
+    networkWeakChangeCallback: ({
+        weakNet: boolean; // 当前是否处于弱网状态
+        networkType: boolean; // 当前网络类型
+    }) => void
+) => void;
+                </code></pre></td>
+            </tr>
+            <tr><td></td>
+                <td><pre>
+void onNetworkStatusChange(callback: (res: {
+    isConnected: boolean,
+    networkType: types.NetworkType
+}) =&gt; void)
+                </pre></td>
+                <td><pre>
+void onNetworkStatusChange(callback: (res: {
+    isConnected: boolean,
+    networkType: types.NetworkType
+}) =&gt; void)
+                </pre></td>
+                <td><pre><code>
+// 监听网络状态变化事件
+onNetworkStatusChange: (
+    networkStatusChangeCallback: ({
+        isConnected: boolean; // 当前是否有网络连接
+        // 网络类型
+        networkType: "wifi" | // wifi 网络
+                     "2g"   | // 2g 网络
+                     "3g"   | // 3g 网络
+                     "4g"   | // 4g 网络
+                     "5g"   | // 5g 网络
+                     "unknown"  // Android 下不常见的网络类型
+                     "none";    // 无网络
+    }) => void
+) => void;
+                </code></pre></td>
             </tr>
             <tr class="redFont"><td></td>
                 <td>
@@ -3508,39 +6158,125 @@ Stats {
     complete?: () =&gt; void</pre>
                     })
                 </td>
-                <td>
-                    void getNetworkType(Object object: {<pre>
+                <td><pre>
+void getNetworkType(Object object: {
     success?: (res: {
         isConnected: boolean,
         networkType: "wifi" | "2g" | "3g" | "4g" |
                      "unknown" | "none"
     }) =&gt; void,
     fail?: () =&gt; void,
-    complete?: () =&gt; void</pre>
-                    })
-                </td>
-                <td></td>
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre><code>
+// 获取网络类型
+getNetworkType: ({
+    success?: (res: {
+        networkType: "wifi" | "2g" | "3g" | "4g" | "5g"
+                     "unknown" | "none";
+        signalStrength: number;     // 信号强弱, 单位 dbm
+        hasSystemProxy: boolean;    // 设备是否使用了网络代理
+        weakNet: boolean;           // 是否处于弱网环境
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
             </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 获取局域网IP地址
+getLocalIPAddress: ({
+    success?: (res: {
+        errMsg: string; // 错误信息
+        localip: string; // 本机局域网IP地址
+        netmask: string; // 本机局域网子网掩码
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
+            </tr>
+
             <!-- type -->
             <tr class="type"><td colspan="4">屏幕</td></tr>
-            <tr><td></td>
-                <td>
-                    void setScreenBrightness(Object object: {<pre>
-    value: number,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td>
-                    void setScreenBrightness(Object object: {<pre>
-    value: number,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
+            <tr>
                 <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 设置截屏/录屏时屏幕表现
+setVisualEffectOnCapture: ({
+    // 截屏/录屏时的表现
+    visualEffect?: "none" |  // 默认值
+                   "hidden"; // 在截屏/录屏时隐藏屏幕
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr><td></td>
+                <td><pre>
+void setScreenBrightness(Object object: {
+    value: number,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre>
+void setScreenBrightness(Object object: {
+    value: number,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre><code>
+// 设置屏幕亮度
+setScreenBrightness: ({
+    /*
+        屏幕亮度值, 范围 0 ~ 1, 0 最暗, 1 最亮.
+        在安卓端支持传入特殊值 -1, 表示屏幕亮度跟随系统变化
+    */
+    value: number;
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
+            </tr>
+            <tr><td></td>
+                <td><pre>
+void setKeepScreenOn(Object object: {
+    keepScreenOn: boolean,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre>
+void setKeepScreenOn(Object object: {
+    keepScreenOn: boolean,
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                </pre></td>
+                <td><pre><code>
+// 设置是否保持常亮状态。仅在当前小程序生效，离开小程序后设置失效。
+setKeepScreenOn: ({
+    keepScreenOn: boolean; // 是否保持屏幕常亮
+    success?: () =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+}) => void;
+                </code></pre></td>
             </tr>
             <tr><td></td>
                 <td>
@@ -3559,26 +6295,44 @@ Stats {
                 </td>
                 <td></td>
             </tr>
-            <tr><td></td>
-                <td>
-                    void setKeepScreenOn(Object object: {<pre>
-    keepScreenOn: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
-                <td>
-                    void setKeepScreenOn(Object object: {<pre>
-    keepScreenOn: boolean,
-    success?: () =&gt; void,
-    fail?: () =&gt; void,
-    complete?: () =&gt; void
-})</pre>
-                </td>
+            <tr class="redFont">
+                <td></td>
+                <td>void onUserCaptureScreen((path: string) =&gt; void)</td>
+                <td>-</td>
                 <td></td>
             </tr>
-            <tr class="redFont"><td></td><td>void onUserCaptureScreen((path: string) =&gt; void)</td><td>-</td><td></td></tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 监听用户录屏事件
+void onScreenRecordingStateChanged(
+    screenRecordingStateChangedCallback: ({
+        // 录屏状态
+        state: "start" | // 开始录屏
+               "stop";   // 结束录屏
+    }) => void;
+);
+            </code></pre></tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td><pre><code>
+// 查询用户是否在录屏
+void getScreenRecordingState({
+    success?: (res: {
+        // 录屏状态
+        state: "start" | // 开始录屏
+               "stop";   // 结束录屏
+    }) =&gt; void,
+    fail?: () =&gt; void,
+    complete?: () =&gt; void
+})
+                </code></pre></td>
+            </tr>
+
             <!-- type -->
             <tr class="type"><td colspan="4">加速剂</td></tr>
             <tr><td></td>
@@ -3703,7 +6457,19 @@ Stats {
 
             <!-- type -->
             <tr class="type"><td colspan="4">设备方向</td></tr>
-            <tr class="redFont"><td></td>
+            <tr class="redFont">
+                <td><pre>
+// 监听屏幕转向切换事件
+void onDeviceOrientationChange(
+    callback: (res: {
+        // 切换后的屏幕方向
+        value: "portrait"           | // 竖屏正方向，以 HOME 键在屏幕下方为正方向
+               "landscape"          | // 横屏正方向，以 HOME 键在屏幕右侧为正方向
+               "landscapeReverse"   | // 横屏反方向，以 HOME 键在屏幕左侧为反方向
+               "portraitReverse"    | // 竖屏反方向，以 HOME 键在屏幕上方为反方向
+    }) => void
+)
+                </pre></td>
                 <td>-</td>
                 <td>
                     <pre>
@@ -3945,7 +6711,7 @@ callCustomCommandSync(
         number[] | null
     */
     ...
-) => [
+) =&gt; [
         /*
             number | string | boolean | Int8Array |
             Int16Array | Int32Array | Float32Array |
@@ -3965,7 +6731,7 @@ callCustomCommandSync(
         string[] | number[] | null
     */
     ...
-) => resultObject {
+) =&gt; resultObject {
     error: null | string
     longValue?: number,
     doubleValue?: number,
@@ -4145,7 +6911,7 @@ callCustomCommand(
             <tr class="greenFont"><td></td>
                 <td>-</td>
                 <td>
-                    <pre>
+                    <pre><code>
 /*
     在无须用户授权的情况下, 批量获取用户信息。该接口只在开放数据域下可用
     请注意!! 旧版本的该接口已过期, 微信不允许主动弹出授权框,
@@ -4173,7 +6939,7 @@ function getUserInfo(param: NewUserInfoParam {
     /**
     * 是否带上登录态信息。当 withCredentials 为 true 时,
     * 要求此前有调用过 wx.login 且登录态尚未过期,
-    * 此时返回的数据会包含 encryptedData, iv 等敏感信息；当
+    * 此时返回的数据会包含 encryptedData, iv 等敏感信息; 当
     * withCredentials 为 false 时, 不要求有登录态,
     * 返回的数据不包含 encryptedData, iv 等敏感信息。
     */
@@ -4228,14 +6994,14 @@ UserInfo {
     province: string;
     city: string;
 }
-                    </pre>
+                    </code></pre>
                 </td>
                 <td></td>
             </tr>
             <tr class="greenFont"><td></td>
                 <td>-</td>
                 <td>
-                    <pre>
+                    <pre><code>
 createUserInfoButton: (param: {
     /**
     * 按钮类型
@@ -4256,7 +7022,7 @@ createUserInfoButton: (param: {
     /**
     * 是否带上登录态信息。当 withCredentials 为 true 时,
     * 要求此前有调用过 wx.login 且登录态尚未过期,
-    * 此时返回的数据会包含 encryptedData, iv 等敏感信息；
+    * 此时返回的数据会包含 encryptedData, iv 等敏感信息;
     * 当 withCredentials 为 false 时, 不要求有登录态,
     * 返回的数据不包含 encryptedData, iv 等敏感信息。
     */
@@ -4307,7 +7073,7 @@ declare class CreatedButton {
     offTap(callback: (res?: any) =&gt; void): void;
     destroy(): void;
 }
-                    </pre>
+                    </code></pre>
                 </td>
                 <td></td>
             </tr>
